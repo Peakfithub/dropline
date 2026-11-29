@@ -165,6 +165,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .checks input{width:auto;min-height:0}
 .dealerbox{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px}
 @media(max-width:700px){.dstrip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* slider */
+.slider{position:relative;border-radius:20px;overflow:hidden;margin-bottom:32px;background:var(--deep)}
+.strack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.strack::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;min-height:clamp(260px,34vw,340px);display:flex;align-items:center;color:#fff}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,25,45,.88),rgba(4,25,45,.35) 70%,rgba(4,25,45,.15));z-index:1}
+.stext{position:relative;z-index:2;padding:28px clamp(56px,7vw,84px);max-width:620px;display:grid;gap:10px;justify-items:start}
+.stext h2{color:#fff}.stext p{margin:0;font-size:18px;color:#e3f0f7}
+.slide .credit{z-index:3}
+.sbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.9);color:#0a3d61;display:flex;align-items:center;justify-content:center}
+.sbtn.prev{left:10px}.sbtn.next{right:10px}
+.sdots{position:absolute;left:0;right:0;bottom:12px;z-index:4;display:flex;justify-content:center;gap:4px}
+.sdots button{width:30px;height:30px;min-height:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.sdots button::after{content:'';width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55);transition:width .2s}
+.sdots button.on::after{background:#fff;width:24px;border-radius:999px}
+@media(max-width:600px){.slide .credit{top:8px;bottom:auto}.stext{padding:36px 20px 56px}.sbtn{display:none}.stext p{font-size:16px}}
 /* import */
 .imp summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;list-style:revert}
 .imp textarea{min-height:140px}.found{display:flex;flex-wrap:wrap;gap:6px}.found span{background:var(--foam);border-radius:999px;padding:3px 10px;font-size:13px}
@@ -269,6 +285,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <main>
 <!-- BROWSE -->
 <section class="band" id="v-browse"><div class="wrap">
+  <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Dropline highlights">
+   <div class="strack" id="strack"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><img src="photos/lake2.jpg" alt="" loading="eager"><div class="stext"><h2>Sell your boat for free</h2><p>List it in minutes. Pick the make and model, set your city, and local buyers message you directly.</p><button class="coral" data-cta="sell">List a boat</button></div><a class="credit" href="https://unsplash.com/photos/51-j5BjLC2M" target="_blank" rel="noopener">Photo: Annie Lang / Unsplash</a></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><img src="photos/buying.jpg" alt="" loading="lazy"><div class="stext"><h2>Go Captain and sell faster</h2><p>Featured placement at the top of search, listing stats and price checks. Join the Captain list today.</p><button class="coral" data-cta="membership">See membership</button></div><a class="credit" href="https://unsplash.com/photos/98wn5oqwuoU" target="_blank" rel="noopener">Photo: Bill Kucera / Unsplash</a></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><img src="photos/fishing.jpg" alt="" loading="lazy"><div class="stext"><h2>Dealers, brokers and marinas</h2><p>Get your own dealer page and upload your whole inventory from a spreadsheet in one go.</p><button class="coral" data-cta="dealer">Create a dealer page</button></div><a class="credit" href="https://unsplash.com/photos/UivGzIDhVyw" target="_blank" rel="noopener">Photo: stephen momot / Unsplash</a></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5"><img src="photos/maintenance.jpg" alt="" loading="lazy"><div class="stext"><h2>New Boat articles every morning</h2><p>Buying checklists, maintenance how-tos and lake life, three fresh stories every day.</p><button class="coral" data-cta="talks">Read the articles</button></div><a class="credit" href="https://unsplash.com/photos/a0vixppyfC4" target="_blank" rel="noopener">Photo: Dmitrijs Safrans / Unsplash</a></div><div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><img src="photos/watersports.jpg" alt="" loading="lazy"><div class="stext"><h2>Ask the locals on Dock talk</h2><p>Ramps, marinas, fishing reports and the boat you're eyeing. Tag your state and get answers from boaters nearby.</p><button class="coral" data-cta="board">Open Dock talk</button></div><a class="credit" href="https://unsplash.com/photos/TzHl80vMzdk" target="_blank" rel="noopener">Photo: Luke Bender / Unsplash</a></div></div>
+   <button class="sbtn prev" type="button" id="sPrev" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <button class="sbtn next" type="button" id="sNext" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <div class="sdots" id="sDots"><button type="button" aria-label="Go to slide 1" data-dot="0"></button><button type="button" aria-label="Go to slide 2" data-dot="1"></button><button type="button" aria-label="Go to slide 3" data-dot="2"></button><button type="button" aria-label="Go to slide 4" data-dot="3"></button><button type="button" aria-label="Go to slide 5" data-dot="4"></button></div>
+  </div>
   <div id="modeNote" class="note" hidden></div>
   <div class="bar">
     <div><h2 id="resTitle">Fresh on the dock</h2><div class="mute" id="resCount"></div></div>
@@ -564,12 +586,7 @@ const OTHER="Other (type it)";
 const STATES=[["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
 const stName=c=>(STATES.find(s=>s[0]===c)||[,c])[1];
 const COLORS=["#ffffff","#1f2a36","#c8102e","#0e5a8a","#2e8b57","#f2c14e","#7a8c99","#ff5a3c"];
-const PREVIEW=[
- {id:"p1",type:"Bass boat",make:"Ranger",model:"Z520R",year:2021,len:20,price:58900,cond:"Excellent",engine:"Mercury 250 Pro XS",hours:140,city:"Lake Ozark",state:"MO",color:"#c8102e",desc:"Garage kept, Lowrance HDS units front and back, Power-Poles, custom cover and trailer.",t:Date.now()-864e5},
- {id:"p2",type:"Pontoon",make:"Bennington",model:"23 LX",year:2019,len:23,price:42500,cond:"Very good",engine:"Yamaha F150",hours:310,city:"Lake Travis",state:"TX",color:"#ffffff",desc:"Tritoon with ski tow bar, bimini and changing station. Lift kept, never trailered.",t:Date.now()-2*864e5},
- {id:"p3",type:"Center console",make:"Boston Whaler",model:"240 Dauntless",year:2018,len:24,price:89000,cond:"Excellent",engine:"Mercury Verado 300",hours:420,city:"Tampa",state:"FL",color:"#0e5a8a",desc:"Unsinkable and ready for the Gulf. Garmin electronics, livewell, T-top with rocket launchers.",t:Date.now()-3*864e5},
- {id:"p4",type:"Sailboat",make:"Catalina",model:"315",year:2015,len:31,price:119000,cond:"Very good",engine:"Yanmar 3YM30",hours:900,city:"Annapolis",state:"MD",color:"#ffffff",desc:"Roller-furling main and jib, autopilot, dodger and bimini. Slip available to transfer.",t:Date.now()-4*864e5}
-];
+const PREVIEW=[];
 const ICON_PIN='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 
 /* ---------- photo library (Unsplash, free to use) ---------- */
@@ -647,7 +664,7 @@ function renderBrowse(){
  $('#heroTitle').textContent=place?`Boats for sale near ${place}`:'Boats for sale on every coast, lake and river';
  $('#resTitle').textContent=place?`On the water near ${place}`:'Fresh on the dock';
  $('#resCount').textContent=`${r.length} boat${r.length===1?'':'s'} listed`;
- $('#results').innerHTML=r.length?r.map(cardHTML).join(''):`<div class="empty" style="grid-column:1/-1"><h3>No boats match yet</h3><p class="mute">Try a wider search, or be the first to list one here.</p><button class="coral" data-go="sell">List a boat</button></div>`;
+ $('#results').innerHTML=r.length?r.map(cardHTML).join(''):`<div class="empty" style="grid-column:1/-1"><h3>${listings.length?'No boats match yet':'No boats listed yet'}</h3><p class="mute">${listings.length?'Try a wider search, or be the first to list one here.':'Be the first to list a boat on Dropline.'}</p><button class="coral" data-go="sell">List a boat</button></div>`;
 }
 
 /* ---------- detail ---------- */
@@ -796,6 +813,24 @@ $('#dock').onsubmit=e=>{e.preventDefault();location.hash='browse';renderBrowse()
 ['#qType','#qMake','#qModel','#qState','#qMax','#qSort'].forEach(s=>$(s).addEventListener('change',renderBrowse));
 $('#qType').addEventListener('chg',renderBrowse);$('#qMake').addEventListener('chg',renderBrowse);
 $('#qCity').addEventListener('input',()=>{clearTimeout($('#qCity').h);$('#qCity').h=setTimeout(renderBrowse,250)});
+
+/* ---------- CTA slider ---------- */
+{
+ const tr=$('#strack'),n=tr.children.length;let cur=0,timer=null,paused=false;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=i=>{cur=(i+n)%n;tr.scrollTo({left:cur*tr.clientWidth,behavior:reduce?'auto':'smooth'});mark()};
+ const mark=()=>$$('#sDots button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.setAttribute('aria-current',j===cur?'true':'false')});
+ const tick=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>{if(!paused&&!document.hidden&&!$('#v-browse').hidden)go(cur+1)},6500)};
+ $('#sPrev').onclick=()=>{go(cur-1);tick()};$('#sNext').onclick=()=>{go(cur+1);tick()};
+ $('#sDots').onclick=e=>{const b=e.target.closest('[data-dot]');if(b){go(+b.dataset.dot);tick()}};
+ let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;mark()}},80)});
+ const sl=$('#slider');sl.addEventListener('mouseenter',()=>paused=true);sl.addEventListener('mouseleave',()=>paused=false);
+ sl.addEventListener('focusin',()=>paused=true);sl.addEventListener('focusout',()=>paused=false);
+ sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(cur-1);tick()}else if(e.key==='ArrowRight'){go(cur+1);tick()}});
+ addEventListener('resize',()=>tr.scrollTo({left:cur*tr.clientWidth}));
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-cta]');if(!b)return;const g=b.dataset.cta;if(g==='dealer'){location.hash='dashboard';showTab('dealer')}else location.hash=g});
+ mark();tick();
+}
 
 /* ---------- import a listing ---------- */
 const ALLMAKES=[...new Set(Object.values(BOATS).flatMap(Object.keys))];
@@ -1021,9 +1056,8 @@ function flatten(){listings=Object.entries(docs).flatMap(([owner,d])=>(Array.isA
  resolve(listings.map(l=>l.owner))}
 function preview(msg){live=false;listings=PREVIEW.map(p=>({...p,owner:'sample'}));const n=$('#modeNote');n.hidden=false;n.textContent=msg;renderAll()}
 async function staticMode(){
- preview('You\'re viewing sample boats. Member listings, chat and Dock talk aren\'t switched on for this version of the site yet.');
+ preview('Member accounts are coming soon to dropline.us. Until then, browse the site and read the Boat articles.');
  try{const r=await fetch('articles.json');const a=await r.json();if(Array.isArray(a)){articles=a.filter(x=>x&&x.title).sort((x,y)=>(y.t||0)-(x.t||0));renderTalks()}}catch(e){}
- try{const r=await fetch('sample-dealer.json');const d=await r.json();if(d&&d.dealer){dealers.sampledealer=d.dealer;verified.sampledealer=true;listings=listings.concat((d.items||[]).map(x=>({...x,owner:'sampledealer',id:'sampledealer~'+x.id,_raw:x.id})))}}catch(e){}
  renderAll();route();
 }
 async function connect(){
