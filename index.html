@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dropline Boat Listings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sunny marina noticeboard — friendly, confident, practical.
    IDEA: a harbour-side listing board; every boat is drawn on its own patch of water.
@@ -27,7 +27,8 @@ a{color:inherit}.mute{color:var(--mute)}.small{font-size:14px}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font:700 26px "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:#fff}
+.script{font-family:Pacifico,cursive;font-weight:400;font-size:27px;line-height:1.2;color:#fff;text-shadow:0 2px 0 #06263f;padding-bottom:2px}
 .nav nav{display:flex;flex-wrap:wrap;gap:4px}
 .nav nav a{color:#d6ebf5;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .nav nav a.on,.nav nav a:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -169,7 +170,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </head>
 <body>
 <header class="nav">
-  <a class="logo" href="#browse"><svg width="30" height="38" viewBox="0 0 64 80" aria-hidden="true"><defs><clipPath id="lgA"><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z"/></clipPath></defs><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z" fill="#1f8fd0"/><g clip-path="url(#lgA)"><path d="M33 24V50" stroke="#fff" stroke-width="2.4"/><path d="M30.5 27L30.5 48L19 48Z" fill="#fff"/><path d="M35.5 30L35.5 48L45 48Z" fill="#fff" opacity=".85"/><path d="M15 51L50 50Q46 59 39 60L23 60Q18 57 15 51Z" fill="#ff5a3c"/><path d="M2 67q6-4 12 0t12 0t12 0t12 0t12 0V82H2Z" fill="#06263f"/></g></svg>Dropline</a>
+  <a class="logo" href="#browse" aria-label="Dropline home"><svg width="46" height="29" viewBox="0 0 100 62" aria-hidden="true"><defs><clipPath id="lgK"><circle cx="50" cy="44" r="32"/></clipPath></defs><g clip-path="url(#lgK)"><rect x="10" y="8" width="80" height="36" fill="#ff5a3c"/><rect x="10" y="26" width="80" height="3.5" fill="#0a3d61"/><rect x="10" y="33" width="80" height="3" fill="#0a3d61"/><rect x="10" y="39" width="80" height="2.5" fill="#0a3d61"/></g><path d="M4 48q8-6 16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="#3fa9e0" stroke-width="5" stroke-linecap="round"/><path d="M18 58q8-6 16 0t16 0t16 0t16 0" fill="none" stroke="#bfe3f2" stroke-width="3.5" stroke-linecap="round"/></svg><span class="script">Dropline</span></a>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
   <nav aria-label="Main" id="mainNav">
     <a href="#browse" data-v="browse">Browse boats</a>
@@ -311,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <dialog id="dlg"><div style="position:relative"><div class="dpic" id="dPic"></div><button class="x" id="dClose" aria-label="Close">✕</button></div><div class="dbody" id="dBody"></div></dialog>
 
 <footer class="band"><div class="wrap">
-  <div><div style="display:flex;align-items:center;gap:10px;font:700 26px 'Barlow Condensed',sans-serif;color:#fff"><svg width="26" height="33" viewBox="0 0 64 80" aria-hidden="true"><defs><clipPath id="lgB"><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z"/></clipPath></defs><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z" fill="#1f8fd0"/><g clip-path="url(#lgB)"><path d="M33 24V50" stroke="#fff" stroke-width="2.4"/><path d="M30.5 27L30.5 48L19 48Z" fill="#fff"/><path d="M35.5 30L35.5 48L45 48Z" fill="#fff" opacity=".85"/><path d="M15 51L50 50Q46 59 39 60L23 60Q18 57 15 51Z" fill="#ff5a3c"/><path d="M2 67q6-4 12 0t12 0t12 0t12 0t12 0V82H2Z" fill="#06263f"/></g></svg>Dropline</div><div>A members' marketplace for boats, from bass lakes to blue water.</div></div>
+  <div><div style="display:flex;align-items:center;gap:10px;color:#fff"><svg width="44" height="27" viewBox="0 0 100 62" aria-hidden="true"><defs><clipPath id="lgK2"><circle cx="50" cy="44" r="32"/></clipPath></defs><g clip-path="url(#lgK2)"><rect x="10" y="8" width="80" height="36" fill="#ff5a3c"/><rect x="10" y="26" width="80" height="3.5" fill="#0a3d61"/><rect x="10" y="33" width="80" height="3" fill="#0a3d61"/><rect x="10" y="39" width="80" height="2.5" fill="#0a3d61"/></g><path d="M4 48q8-6 16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="#3fa9e0" stroke-width="5" stroke-linecap="round"/><path d="M18 58q8-6 16 0t16 0t16 0t16 0" fill="none" stroke="#bfe3f2" stroke-width="3.5" stroke-linecap="round"/></svg><span class="script" style="font-size:28px">Dropline</span></div><div>A members' marketplace for boats, from bass lakes to blue water.</div></div>
   <div>Browse · Boat articles · List a boat · Dock talk · Dashboard<br><span style="opacity:.75">Always inspect a boat and verify title and HIN before paying.</span><br><span style="opacity:.75;font-size:13px">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Rasmus Andersen, Bill Kucera, Dmitrijs Safrans, Miguel A Amutio, Jametlene Reskp, Annie Lang, Kristel Hayes, stephen momot, Luke Bender, Geranimo, Stig-Ove Pettersen and Steve Donoghue.</span></div>
 </div></footer>
 <div class="toast" id="toast"></div>
