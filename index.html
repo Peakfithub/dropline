@@ -165,6 +165,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .checks input{width:auto;min-height:0}
 .dealerbox{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px}
 @media(max-width:700px){.dstrip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* import */
+.imp summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;list-style:revert}
+.imp textarea{min-height:140px}.found{display:flex;flex-wrap:wrap;gap:6px}.found span{background:var(--foam);border-radius:999px;padding:3px 10px;font-size:13px}
+.bad td{background:light-dark(#fff1ee,#3a1a14)}
 /* admin */
 .atable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
 .atable th,.atable td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
@@ -430,6 +434,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <h2 id="sellTitle">List your boat</h2>
   <p class="mute">Pick the type, make and model from the lists, or choose “Other” to type your own. Your listing appears on the board the moment you save.</p>
   <div class="sell">
+    <div style="display:grid;gap:18px">
+    <details class="form imp" id="impBox">
+     <summary><b>Import my listing from another site</b><span class="small mute"> · Boat Trader, Facebook Marketplace, Craigslist and others</span></summary>
+     <p class="small mute" style="margin:0">Open your own listing on the other site, select all of its text, copy it, and paste it below. Dropline fills in what it can find. Check every field before you publish. Only import boats you own or are authorized to sell.</p>
+     <label for="impText">Your listing text</label>
+     <textarea id="impText" placeholder="2019 Bennington 23 LX tritoon, Yamaha F150, 210 hours, $42,500, Lake Travis, TX…"></textarea>
+     <div class="acts"><button class="coral" type="button" id="impGo">Fill in the form</button><button class="ghost" type="button" id="impClear">Clear</button></div>
+     <div class="small" id="impMsg" aria-live="polite"></div>
+    </details>
     <form class="form" id="sellForm">
       <div class="row">
         <div><label for="sType">Boat type</label><select id="sType" required></select></div>
@@ -460,6 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <div class="acts"><button class="coral" type="submit" id="sSave">Publish listing</button><button class="ghost" type="button" id="sReset">Clear form</button></div>
       <div class="small mute" id="sMsg"></div>
     </form>
+    </div>
     <div class="sticky"><div class="mute small" style="margin-bottom:6px">Live preview</div><div id="sPreview"></div></div>
   </div>
 </div></section>
@@ -508,6 +522,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="acts"><button class="coral" type="submit">Save dealer page</button><button class="ghost" type="button" id="dView" hidden>View my dealer page</button></div>
     <div class="small mute" id="dMsg"></div>
    </form>
+   <div class="form" id="bulkBox" style="max-width:760px;margin-top:18px">
+    <div><h3>Bulk upload your inventory</h3><p class="mute small" style="margin:4px 0 0">Upload a spreadsheet saved as CSV to add up to 50 boats at once. Columns, in any order:</p></div>
+    <pre class="small" id="csvCols" style="background:var(--foam);padding:10px 12px;border-radius:10px;margin:0;white-space:pre-wrap">type,make,model,year,length,price,condition,engine,hours,city,state,description</pre>
+    <div class="acts"><button class="ghost" type="button" id="csvCopy">Copy column headings</button></div>
+    <div><label for="csvFile">CSV file</label><input type="file" id="csvFile" accept=".csv,text/csv"></div>
+    <div id="csvPrev"></div>
+    <div class="acts"><button class="coral" type="button" id="csvAdd" hidden>Add boats</button></div>
+    <div class="small" id="csvMsg" aria-live="polite"></div>
+   </div>
   </div>
 </div></section>
 </main>
@@ -773,6 +796,92 @@ $('#dock').onsubmit=e=>{e.preventDefault();location.hash='browse';renderBrowse()
 ['#qType','#qMake','#qModel','#qState','#qMax','#qSort'].forEach(s=>$(s).addEventListener('change',renderBrowse));
 $('#qType').addEventListener('chg',renderBrowse);$('#qMake').addEventListener('chg',renderBrowse);
 $('#qCity').addEventListener('input',()=>{clearTimeout($('#qCity').h);$('#qCity').h=setTimeout(renderBrowse,250)});
+
+/* ---------- import a listing ---------- */
+const ALLMAKES=[...new Set(Object.values(BOATS).flatMap(Object.keys))];
+const TYPEWORDS=[['Pontoon',/pontoon|tritoon|party barge/i],['Bass boat',/bass boat|\bbass\b/i],['Center console',/center console|\bcc\b/i],['Bowrider',/bowrider|bow rider|runabout|deck boat/i],['Wake / ski boat',/wake|surf boat|ski boat|tower/i],['Cabin cruiser',/cruiser|cabin|express|sundancer/i],['Sailboat',/sailboat|sloop|ketch|sail\b|sails/i],['Catamaran',/catamaran|\bcat\b/i],['Personal watercraft',/jet ?ski|wave ?runner|sea-?doo|pwc|personal watercraft/i],['Jon / aluminum',/jon boat|jonboat|aluminum|utility boat/i]];
+function parseListing(t){
+ const r={},found=[];const txt=t.replace(/\s+/g,' ');
+ const lc=txt.toLowerCase();
+ let mk=ALLMAKES.filter(m=>lc.includes(m.toLowerCase())).sort((a,b)=>b.length-a.length)[0];
+ if(!mk&&/sea ?doo/i.test(txt))mk='Sea-Doo';
+ if(mk){r.make=mk;found.push('make');
+  const types=Object.keys(BOATS).filter(ty=>BOATS[ty][mk]);
+  let best=null,bt=null;types.forEach(ty=>BOATS[ty][mk].forEach(m=>{if(lc.includes(m.toLowerCase())&&(!best||m.length>best.length)){best=m;bt=ty}}));
+  if(best){r.model=best;r.type=bt;found.push('model')}else{r.modelOther=(txt.match(new RegExp(mk.replace(/[-]/g,'.?')+'\\s+([A-Za-z0-9][\\w\\- ]{1,20}?)(?=[,.;|]| \\d{2,4}|$)','i'))||[])[1];if(r.modelOther)found.push('model')}
+  if(!r.type&&types.length===1)r.type=types[0];
+ }
+ if(!r.type){const tw=TYPEWORDS.find(([,re])=>re.test(txt));if(tw)r.type=tw[0]}
+ if(r.type)found.push('type');
+ const y=txt.match(/\b(19[5-9]\d|20[0-3]\d)\b/);if(y){r.year=+y[1];found.push('year')}
+ const pr=txt.match(/\$\s?(\d{1,3}(?:,\d{3})+|\d{4,7})(?:\.\d{2})?/)||txt.match(/(?:price|asking)[:\s]*\$?\s?(\d{1,3}(?:,\d{3})+|\d{4,7})/i);if(pr){r.price=+pr[1].replace(/,/g,'');found.push('price')}
+ const ln=txt.match(/(\d{1,3})(?:\.\d)?\s?(?:ft|feet|foot|')(?![a-z])/i)||txt.match(/length[:\s]*(\d{1,3})/i);if(ln&&+ln[1]>=6&&+ln[1]<=200){r.len=+ln[1];found.push('length')}
+ const hr=txt.match(/(\d{1,5})\s?(?:engine )?(?:hours|hrs|hr)\b/i)||txt.match(/hours[:\s]*(\d{1,5})/i);if(hr){r.hours=+hr[1];found.push('hours')}
+ const en=txt.match(/\b((?:twin |dual )?(?:Mercury|Yamaha|Suzuki|Evinrude|Johnson|Honda|Tohatsu|Volvo Penta|MerCruiser|Rotax|Indmar|Ilmor|PCM|Yanmar|Westerbeke)\b[^,.;|]{0,30})/i);if(en){r.engine=en[1].replace(/\s+(with|and|w\/|outboard|inboard|engine|motor)\b.*$/i,'').trim();found.push('engine')}
+ const ab=STATES.map(x=>x[0]).join('|');
+ const loc=txt.match(new RegExp('([A-Z][A-Za-z.\' ]{1,30}?),\\s?('+ab+')\\b'));
+ if(loc){r.city=loc[1].trim().replace(/^((in|at|near|located|location|boat is|kept)\s+)+/i,'');r.state=loc[2];found.push('location')}
+ else{const st=STATES.find(([c,n])=>new RegExp('\\b'+n+'\\b').test(txt));if(st){r.state=st[0];found.push('state')}}
+ const cd=[['New',/\bbrand new\b|\bnew boat\b/i],['Excellent',/excellent|mint|like new|pristine/i],['Very good',/very good|great shape|great condition/i],['Good',/good condition|good shape/i],['Fair',/\bfair\b|needs work|as is/i],['Project boat',/project/i]].find(([,re])=>re.test(txt));if(cd){r.cond=cd[0];found.push('condition')}
+ r.desc=t.trim().slice(0,3000);
+ return{r,found};
+}
+$('#impGo').onclick=()=>{
+ const t=$('#impText').value.trim();const m=$('#impMsg');
+ if(!t){m.textContent='Paste your listing text first.';return}
+ if(/^https?:\/\/\S+$/.test(t)){m.textContent='Dropline can\'t open other websites. Open your listing there, copy the listing text itself, and paste that here.';return}
+ const {r,found}=parseListing(t);
+ resetForm();
+ if(r.type){$('#sType').value=r.type;sellChain.fill()}
+ if(r.make){const ok=[...$('#sMake').options].some(o=>o.value===r.make);$('#sMake').value=ok?r.make:OTHER;if(!ok)$('#sMakeO').value=r.make;sellChain.fillM()}
+ if(r.model){$('#sModel').value=r.model}else if(r.modelOther){$('#sModel').value=OTHER;$('#sModelO').value=r.modelOther}
+ if(r.year&&[...$('#sYear').options].some(o=>o.value==r.year))$('#sYear').value=r.year;
+ if(r.len)$('#sLen').value=r.len;if(r.price)$('#sPrice').value=r.price;if(r.hours)$('#sHours').value=r.hours;if(r.engine)$('#sEngine').value=r.engine;
+ if(r.cond)$('#sCond').value=r.cond;if(r.city)$('#sCity').value=r.city;if(r.state)$('#sState').value=r.state;$('#sDesc').value=r.desc;
+ renderPreview();
+ const missing=['type','make','model','year','price','location'].filter(k=>!found.includes(k)&&!(k==='location'&&found.includes('state')));
+ m.innerHTML=`<div class="found">${found.map(f=>`<span>Found ${esc(f)}</span>`).join('')}</div>${missing.length?`<p style="margin:8px 0 0">Couldn't find: <b>${esc(missing.join(', '))}</b>. Fill those in below.</p>`:'<p style="margin:8px 0 0">Everything key was found. Check the form below, then publish.</p>'}`;
+ $('#sellForm').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('#impClear').onclick=()=>{$('#impText').value='';$('#impMsg').textContent=''};
+
+/* ---------- dealer bulk upload ---------- */
+let csvRows=[];
+function parseCSV(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
+const TYPEKEYS=Object.keys(BOATS);
+function normType(v){v=(v||'').trim().toLowerCase();if(!v)return'';const exact=TYPEKEYS.find(t=>t.toLowerCase()===v);if(exact)return exact;const tw=TYPEWORDS.find(([,re])=>re.test(v));return tw?tw[0]:''}
+function normState(v){v=(v||'').trim();const s=STATES.find(([c,n])=>c.toLowerCase()===v.toLowerCase()||n.toLowerCase()===v.toLowerCase());return s?s[0]:''}
+const CONDS=['New','Excellent','Very good','Good','Fair','Project boat'];
+$('#csvCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#csvCols').textContent);toast('Column headings copied')}catch(e){toast('Select the headings above and copy them')}};
+$('#csvFile').onchange=async()=>{
+ const f=$('#csvFile').files[0];$('#csvMsg').textContent='';csvRows=[];$('#csvAdd').hidden=true;$('#csvPrev').innerHTML='';if(!f)return;
+ if(f.size>2e6){$('#csvMsg').textContent='That file is too big. Keep it under 2 MB.';return}
+ const rows=parseCSV(await f.text());if(rows.length<2){$('#csvMsg').textContent='The file needs a heading row and at least one boat.';return}
+ const head=rows[0].map(h=>h.trim().toLowerCase().replace(/[^a-z]/g,''));
+ const col=k=>head.findIndex(h=>h===k||(k==='length'&&h==='len')||(k==='description'&&h==='desc')||(k==='condition'&&h==='cond'));
+ if(col('make')<0||col('price')<0){$('#csvMsg').textContent='The file needs at least make and price columns. Use the column headings above.';return}
+ const get=(r,k)=>{const i=col(k);return i<0?'':(r[i]||'').trim()};
+ csvRows=rows.slice(1,51).map(r=>{
+  const type=normType(get(r,'type'))||(()=>{const mk=get(r,'make');const ts=TYPEKEYS.filter(t=>Object.keys(BOATS[t]).some(m=>m.toLowerCase()===mk.toLowerCase()));return ts.length===1?ts[0]:''})();
+  const b={type,make:get(r,'make'),model:get(r,'model'),year:+get(r,'year')||0,len:+get(r,'length')||0,price:+get(r,'price').replace(/[$,\s]/g,'')||0,cond:CONDS.find(c=>c.toLowerCase()===get(r,'condition').toLowerCase())||'Good',engine:get(r,'engine'),hours:+get(r,'hours').replace(/[,\s]/g,'')||0,city:get(r,'city'),state:normState(get(r,'state')),color:'#ffffff',title:'',desc:get(r,'description').slice(0,3000)};
+  const mk=ALLMAKES.find(m=>m.toLowerCase()===b.make.toLowerCase());if(mk)b.make=mk;
+  const probs=[];if(!b.type)probs.push('type');if(!b.make)probs.push('make');if(!b.model)probs.push('model');if(!b.price)probs.push('price');if(!b.city)probs.push('city');if(!b.state)probs.push('state');if(b.year&&(b.year<1950||b.year>yr))probs.push('year');
+  return{b,probs};
+ });
+ const ok=csvRows.filter(x=>!x.probs.length).length,more=rows.length-1>50;
+ $('#csvPrev').innerHTML=`<div class="scroll"><table class="atable stack"><thead><tr><th>Boat</th><th>Type</th><th>Price</th><th>Location</th><th>Check</th></tr></thead><tbody>${csvRows.map(({b,probs})=>`<tr class="${probs.length?'bad':''}"><td>${esc([b.year||'',b.make,b.model].join(' ').trim())}</td><td>${esc(b.type||'—')}</td><td class="num">${b.price?money(b.price):'—'}</td><td>${esc(b.city)}${b.state?', '+esc(b.state):''}</td><td>${probs.length?'Missing or invalid: '+esc(probs.join(', ')):'Ready'}</td></tr>`).join('')}</tbody></table></div>`;
+ $('#csvMsg').textContent=`${ok} of ${csvRows.length} boats are ready.${csvRows.length>ok?' Rows with problems will be skipped; fix them in your spreadsheet and upload again.':''}${more?' Only the first 50 rows were read.':''}`;
+ $('#csvAdd').hidden=!ok;$('#csvAdd').textContent=`Add ${ok} boat${ok===1?'':'s'}`;
+};
+$('#csvAdd').onclick=async()=>{
+ if(!live||!canWrite){$('#csvMsg').textContent='Open the member site while signed in to add boats.';return}
+ const add=csvRows.filter(x=>!x.probs.length).map((x,i)=>({...x.b,id:Math.random().toString(36).slice(2,10),t:Date.now()-i,sold:false}));
+ const items=myItems();if(items.length+add.length>200){$('#csvMsg').textContent='That would put you over 200 boats. Remove some first.';return}
+ $('#csvAdd').disabled=true;
+ try{await saveMine([...add,...items]);toast(`${add.length} boats added`);$('#csvMsg').textContent=`Added ${add.length} boats. They're live now under My listings and on your dealer page.`;csvRows=[];$('#csvPrev').innerHTML='';$('#csvAdd').hidden=true;$('#csvFile').value=''}
+ catch(e){$('#csvMsg').textContent=e&&e.code==='quota_exceeded'?'That\'s too much data for one save. Upload fewer boats at a time.':'Couldn\'t add the boats. Try again.'}
+ $('#csvAdd').disabled=false;
+};
 
 /* ---------- dealers ---------- */
 const SERVICES=['Financing','Trade-ins','Service department','Delivery','Storage','Boat rentals','Consignment','Warranty'];
