@@ -148,6 +148,23 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .back{margin-bottom:8px}
 .teaser{background:var(--foam)}
 @media(max-width:800px){.feat{grid-template-columns:1fr}}
+/* dealers */
+.dhero{position:relative;min-height:300px;display:flex;align-items:flex-end;background:#0a3d61 url(photos/hero.jpg) center/cover;color:#fff}
+.dhero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,25,45,.15),rgba(4,25,45,.88))}
+.dhero .wrap{position:relative;width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px;padding:28px max(5vw,16px)}
+.dlogo{width:104px;height:104px;border-radius:22px;background:#fff;color:#0e5a8a;display:flex;align-items:center;justify-content:center;font:700 52px "Barlow Condensed",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);flex:none}
+.dhero h1{color:#fff}.dhero p{margin:6px 0 0;font-size:18px;color:#e3f0f7}
+.vbig{background:#ff5a3c;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.dstrip{background:var(--card);border-bottom:1px solid var(--line)}.dstrip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px max(5vw,16px)}
+.dstrip b{display:block;font:700 28px "Barlow Condensed",sans-serif;line-height:1.05}.dstrip span{font-size:14px;color:var(--mute)}
+.dbody{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}.dbody>section{flex:999 1 600px;min-width:0}.dbody>aside{flex:1 1 300px;min-width:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.dbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px}.dbox h3{margin:0}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;cursor:pointer;text-align:left;color:var(--ink)}
+.dcard .dl{width:56px;height:56px;border-radius:14px;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;font:700 30px "Barlow Condensed",sans-serif}
+.checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);font-weight:500;margin:0;min-height:40px}
+.checks input{width:auto;min-height:0}
+.dealerbox{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+@media(max-width:700px){.dstrip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* admin */
 .atable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
 .atable th,.atable td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
@@ -219,6 +236,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <nav aria-label="Main" id="mainNav">
     <a href="#browse" data-v="browse">Browse boats</a>
     <a href="#talks" data-v="talks">Boat articles</a>
+    <a href="#dealers" data-v="dealers">Dealers</a>
     <a href="#board" data-v="board">Dock talk</a>
     <a href="#dashboard" data-v="dashboard">My dashboard</a>
     <a href="#membership" data-v="membership">Membership</a>
@@ -282,12 +300,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <article class="reader" id="reader" hidden></article>
 </div></section>
 
+<!-- DEALERS -->
+<section id="v-dealers" hidden>
+ <div id="dealerDir" class="band"><div class="wrap">
+  <div class="bar"><div><h2>Dealers</h2><div class="mute">Boat dealers, brokers and marinas selling on Dropline.</div></div><div class="f"><div><label for="dirState">State</label><select id="dirState"></select></div></div></div>
+  <div class="grid" id="dirGrid"></div>
+  <div class="mcta" style="margin-top:28px"><h3>Are you a dealer?</h3><p class="mute">Set up a free dealer page from your dashboard while the Dealer plan is in preview.</p><button class="coral" id="becomeDealer">Create a dealer page</button></div>
+ </div></div>
+ <div id="dealerPage" hidden></div>
+</section>
+
 <!-- ADMIN -->
 <section class="band" id="v-admin" hidden><div class="wrap">
  <div class="bar"><div><h2>Admin</h2><div class="mute">Only you, the site owner, can see this page.</div></div></div>
  <div class="stats" id="aStats"></div>
  <div class="tabs" role="tablist" id="aTabs">
-  <button class="on" data-at="listings">Listings</button><button data-at="waitlist">Waitlist</button><button data-at="articles">Articles</button><button data-at="posts">Dock talk</button>
+  <button class="on" data-at="listings">Listings</button><button data-at="waitlist">Waitlist</button><button data-at="articles">Articles</button><button data-at="posts">Dock talk</button><button data-at="dealers">Dealers</button>
  </div>
  <div id="aBody"></div>
  <p class="small mute" style="margin-top:16px">Members' private messages aren't shown here.</p>
@@ -453,10 +481,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <section class="band" id="v-dashboard" hidden><div class="wrap">
   <h2 id="dashTitle">Your dashboard</h2>
   <div class="stats" id="stats" style="margin-top:16px"></div>
-  <div class="tabs" role="tablist">
+  <div class="tabs" role="tablist" id="dashTabs">
     <button class="on" data-t="mine">My listings</button>
     <button data-t="msgs">Messages</button>
     <button data-t="saved">Saved boats</button>
+    <button data-t="dealer">Dealer page</button>
   </div>
   <div id="t-mine"><div class="mine" id="mineList"></div></div>
   <div id="t-msgs" hidden>
@@ -467,6 +496,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     </div>
   </div>
   <div id="t-saved" hidden><div class="grid" id="savedList"></div></div>
+  <div id="t-dealer" hidden>
+   <form class="form" id="dealerForm" style="max-width:760px">
+    <div><h3>Your dealer page</h3><p class="mute small" style="margin:4px 0 0">For dealers, brokers and marinas. Your page shows your profile and every boat you list. Dealer pages are free while the Dealer plan is in preview.</p></div>
+    <div class="row"><div><label for="dName">Business name</label><input id="dName" maxlength="60" required placeholder="Lakeside Marine"></div><div><label for="dPhone">Phone (optional)</label><input id="dPhone" maxlength="30" placeholder="(555) 555-0100"></div></div>
+    <div><label for="dTag">Tagline</label><input id="dTag" maxlength="120" placeholder="New and pre-owned pontoons, bass boats and runabouts"></div>
+    <div class="row"><div><label for="dCity">City</label><input id="dCity" maxlength="60" required></div><div><label for="dState">State</label><select id="dState" required></select></div></div>
+    <div class="row"><div><label for="dHw">Hours, Mon–Fri</label><input id="dHw" maxlength="40" placeholder="8 AM – 5 PM"></div><div><label for="dHs">Saturday</label><input id="dHs" maxlength="40" placeholder="9 AM – 3 PM"></div><div><label for="dHu">Sunday</label><input id="dHu" maxlength="40" placeholder="Closed"></div></div>
+    <div><label for="dAbout">About your business</label><textarea id="dAbout" maxlength="1200"></textarea></div>
+    <div><label>Services</label><div class="checks" id="dSvc"></div></div>
+    <div class="acts"><button class="coral" type="submit">Save dealer page</button><button class="ghost" type="button" id="dView" hidden>View my dealer page</button></div>
+    <div class="small mute" id="dMsg"></div>
+   </form>
+  </div>
 </div></section>
 </main>
 
@@ -474,7 +516,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <footer class="band"><div class="wrap">
   <div><div style="display:flex;align-items:center;gap:10px;color:#fff"><svg width="44" height="27" viewBox="0 0 100 62" aria-hidden="true"><defs><clipPath id="lgK2"><circle cx="50" cy="44" r="32"/></clipPath></defs><g clip-path="url(#lgK2)"><rect x="10" y="8" width="80" height="36" fill="#ff5a3c"/><rect x="10" y="26" width="80" height="3.5" fill="#0a3d61"/><rect x="10" y="33" width="80" height="3" fill="#0a3d61"/><rect x="10" y="39" width="80" height="2.5" fill="#0a3d61"/></g><path d="M4 48q8-6 16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="#3fa9e0" stroke-width="5" stroke-linecap="round"/><path d="M18 58q8-6 16 0t16 0t16 0t16 0" fill="none" stroke="#bfe3f2" stroke-width="3.5" stroke-linecap="round"/></svg><span class="script" style="font-size:28px">Dropline</span></div><div>A members' marketplace for boats, from bass lakes to blue water.</div></div>
-  <div>Browse · Boat articles · Membership · List a boat · Dock talk · Dashboard<br><span style="opacity:.75">Always inspect a boat and verify title and HIN before paying.</span><br><span style="opacity:.75;font-size:13px">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Rasmus Andersen, Bill Kucera, Dmitrijs Safrans, Miguel A Amutio, Jametlene Reskp, Annie Lang, Kristel Hayes, stephen momot, Luke Bender, Geranimo, Stig-Ove Pettersen and Steve Donoghue.</span></div>
+  <div>Browse · Boat articles · Dealers · Membership · List a boat · Dock talk · Dashboard<br><span style="opacity:.75">Always inspect a boat and verify title and HIN before paying.</span><br><span style="opacity:.75;font-size:13px">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Rasmus Andersen, Bill Kucera, Dmitrijs Safrans, Miguel A Amutio, Jametlene Reskp, Annie Lang, Kristel Hayes, stephen momot, Luke Bender, Geranimo, Stig-Ove Pettersen and Steve Donoghue.</span></div>
 </div></footer>
 <div class="toast" id="toast"></div>
 
@@ -548,10 +590,10 @@ function scene(){
 }
 
 /* ---------- state ---------- */
-let db=null,user=null,me=null,canWrite=false,live=false,isOwner=false,aTab='listings',aQ='',wlist=[],aSubs=false;
+let db=null,user=null,me=null,canWrite=false,live=false,isOwner=false,dealers={},verified={},curDealer=null,dirSt='',dType='',aTab='listings',aQ='',wlist=[],aSubs=false;
 let docs={},listings=[],threads=[],board=[],saved=[],names={},curThread=null,editing=null,sColor="#ffffff",tab="mine";
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
-function nameOf(id){if(id==='sample')return'Dropline sample';if(id===me)return'You';return names[id]||'Member'}
+function nameOf(id){if(dealers[id]&&dealers[id].name)return dealers[id].name;if(id==='sample')return'Dropline sample';if(id===me)return'You';return names[id]||'Member'}
 async function resolve(ids){if(!user)return;const need=[...new Set(ids)].filter(i=>i&&i!=='sample'&&!(i in names));if(!need.length)return;try{const ps=await user.profiles(need);need.forEach(i=>names[i]=(ps&&ps[i]&&ps[i].name)||'Member');renderAll()}catch(e){}}
 
 /* ---------- selects ---------- */
@@ -575,7 +617,7 @@ function filtered(){
  const k={new:(a,b)=>b.t-a.t,lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,yr:(a,b)=>b.year-a.year}[so];return r.sort((a,b)=>(!!b.featured-!!a.featured)||k(a,b));
 }
 const title=l=>l.title||`${l.year} ${l.make} ${l.model}`;
-function cardHTML(l){return `<article class="card" tabindex="0" data-id="${esc(l.id)}"><div class="pic">${boat(l.type,l.color)}<span class="tag ${l.sold?'sold':''}" ${l.featured&&!l.sold?'style="background:#ff5a3c"':''}>${l.sold?'Sold':l.featured?'Featured · '+esc(l.type):esc(l.type)}</span></div><div class="b"><div class="price">${money(l.price)}</div><h3>${esc(title(l))}</h3><div class="mute small">${esc(l.len)} ft · ${esc(l.cond)}${l.hours?` · ${esc(l.hours)} hrs`:''}</div><div class="loc">${ICON_PIN}${esc(l.city)}, ${esc(l.state)}</div></div></article>`}
+function cardHTML(l){return `<article class="card" tabindex="0" data-id="${esc(l.id)}"><div class="pic">${boat(l.type,l.color)}<span class="tag ${l.sold?'sold':''}" ${l.featured&&!l.sold?'style="background:#ff5a3c"':''}>${l.sold?'Sold':l.featured?'Featured · '+esc(l.type):esc(l.type)}</span>${dealers[l.owner]&&!l.sold?'<span class="tag" style="left:auto;right:10px;background:#fff;color:#0a3d61">Dealer</span>':''}</div><div class="b"><div class="price">${money(l.price)}</div><h3>${esc(title(l))}</h3><div class="mute small">${esc(l.len)} ft · ${esc(l.cond)}${l.hours?` · ${esc(l.hours)} hrs`:''}</div><div class="loc">${ICON_PIN}${esc(l.city)}, ${esc(l.state)}</div></div></article>`}
 function renderBrowse(){
  const r=filtered(),ct=$('#qCity').value.trim(),st=$('#qState').value;
  const place=ct&&st?`${ct}, ${st}`:ct||(st?stName(st):'');
@@ -593,8 +635,9 @@ function openDetail(id){
  $('#dBody').innerHTML=`<div><div class="price">${money(l.price)}${l.sold?' <span class="chip">Sold</span>':''}</div><h2>${esc(title(l))}</h2><div class="loc">${ICON_PIN}${esc(l.city)}, ${esc(stName(l.state))}</div></div>
  <p style="margin:0;white-space:pre-wrap">${esc(l.desc||'No description yet.')}</p>
  <table><tbody>${[['Type',l.type],['Make',l.make],['Model',l.model],['Year',l.year],['Length',l.len+' ft'],['Condition',l.cond],['Engine',l.engine||'—'],['Engine hours',l.hours||'—'],['Seller',nameOf(l.owner)]].map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
- <div class="acts">${isMine?`<button data-edit="${esc(l.id)}">Edit listing</button>`:`<button class="coral" data-msg="${esc(l.id)}" ${!live||l.owner==='sample'?'disabled':''}>Message seller</button>`}<button class="ghost" data-save="${esc(l.id)}" ${!live?'disabled':''}>${isSaved?'Saved ✓':'Save boat'}</button></div>
- ${l.owner==='sample'?'<div class="small mute">Sample listing for the launch board.</div>':''}`;
+ <div class="acts">${isMine?`<button data-edit="${esc(l.id)}">Edit listing</button>`:`<button class="coral" data-msg="${esc(l.id)}" ${!live||['sample','sampledealer'].includes(l.owner)?'disabled':''}>Message seller</button>`}<button class="ghost" data-save="${esc(l.id)}" ${!live?'disabled':''}>${isSaved?'Saved ✓':'Save boat'}</button></div>
+ ${dealers[l.owner]?`<div class="dealerbox"><div class="dl" style="width:48px;height:48px;border-radius:12px;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px 'Barlow Condensed',sans-serif">${esc((dealers[l.owner].name||'D')[0].toUpperCase())}</div><div style="flex:1"><b>${esc(dealers[l.owner].name)}</b> ${verified[l.owner]?'<span class="vbadge">Verified dealer</span>':''}<div class="small mute">${esc(dealers[l.owner].city||'')}${dealers[l.owner].state?', '+esc(dealers[l.owner].state):''}</div></div><button class="ghost" data-dealer="${esc(l.owner)}">Dealer page</button></div>`:''}
+ ${['sample','sampledealer'].includes(l.owner)?'<div class="small mute">Sample listing for the launch board.</div>':''}`;
  $('#dlg').showModal();
 }
 $('#dClose').onclick=()=>$('#dlg').close();
@@ -648,8 +691,8 @@ function renderDash(){
  $('#savedList').innerHTML=sv.length?sv.map(cardHTML).join(''):`<div class="empty" style="grid-column:1/-1"><h3>Nothing saved</h3><p class="mute">Tap “Save boat” on any listing to keep it here.</p></div>`;
  renderThreads();
 }
-$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['mine','msgs','saved'].forEach(t=>$('#t-'+t).hidden=t!==tab)});
-const showTab=t=>$(`.tabs button[data-t="${t}"]`).click();
+$$('#dashTabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$('#dashTabs button').forEach(x=>x.classList.toggle('on',x===b));['mine','msgs','saved','dealer'].forEach(t=>$('#t-'+t).hidden=t!==tab)});
+const showTab=t=>$(`#dashTabs button[data-t="${t}"]`).click();
 function renderThreads(){
  const ts=[...threads].sort((a,b)=>(b.updated||0)-(a.updated||0));
  $('#threads').innerHTML=ts.length?ts.map(t=>{const o=(t.members||[]).find(m=>m!==me);const last=(t.msgs||[]).slice(-1)[0];return `<button class="thr ${t.id===curThread?'on':''}" data-thr="${esc(t.id)}"><b>${esc(nameOf(o))}</b><div class="small mute">${esc((t.listing||{}).title||'Boat')}</div><div class="small">${esc(last?last.x.slice(0,60):'No messages yet')}</div></button>`}).join(''):'<p class="mute">No conversations yet.</p>';
@@ -731,12 +774,64 @@ $('#dock').onsubmit=e=>{e.preventDefault();location.hash='browse';renderBrowse()
 $('#qType').addEventListener('chg',renderBrowse);$('#qMake').addEventListener('chg',renderBrowse);
 $('#qCity').addEventListener('input',()=>{clearTimeout($('#qCity').h);$('#qCity').h=setTimeout(renderBrowse,250)});
 
+/* ---------- dealers ---------- */
+const SERVICES=['Financing','Trade-ins','Service department','Delivery','Storage','Boat rentals','Consignment','Warranty'];
+$('#dState').innerHTML=opts(STATES,'Choose state');$('#dirState').innerHTML=opts(STATES,'All states');
+$('#dSvc').innerHTML=SERVICES.map((v,i)=>`<label><input type="checkbox" value="${esc(v)}" id="svc${i}">${esc(v)}</label>`).join('');
+const dInit=d=>esc((d&&d.name||'D').trim()[0]||'D').toUpperCase();
+function dealerBoats(uid){return listings.filter(l=>l.owner===uid&&!l.sold).sort((a,b)=>(!!b.featured-!!a.featured)||b.t-a.t)}
+function renderDealers(){
+ const ids=Object.keys(dealers).filter(id=>dealers[id]&&dealers[id].name&&(!dirSt||dealers[id].state===dirSt)).sort((a,b)=>(!!verified[b]-!!verified[a])||dealerBoats(b).length-dealerBoats(a).length);
+ $('#dirGrid').innerHTML=ids.map(id=>{const d=dealers[id];return `<button class="dcard" data-dealer="${esc(id)}"><div style="display:flex;gap:12px;align-items:center"><div class="dl">${dInit(d)}</div><div><b style="font-size:18px">${esc(d.name)}</b><div class="small mute">${esc(d.city||'')}${d.state?', '+esc(d.state):''}</div></div></div>${verified[id]?'<span class="vbadge" style="justify-self:start">Verified dealer</span>':''}<div class="small">${esc(d.tagline||'')}</div><div class="small mute">${dealerBoats(id).length} boats listed</div></button>`}).join('')||`<div class="empty" style="grid-column:1/-1"><h3>No dealers here yet</h3><p class="mute">${live?'Be the first to set up a dealer page.':'Dealer pages appear here once dealers join.'}</p></div>`;
+ renderDealerPage();renderDealerForm();
+}
+function renderDealerPage(){
+ const d=curDealer&&dealers[curDealer];$('#dealerDir').hidden=!!d;$('#dealerPage').hidden=!d;if(!d)return;
+ const boats=dealerBoats(curDealer),types=[...new Set(boats.map(b=>b.type))];
+ const shown=boats.filter(b=>!dType||b.type===dType);
+ const day=new Date().getDay(),hrs=d.hours||{},today=day===0?hrs.sun:day===6?hrs.sat:hrs.wk;
+ $('#dealerPage').innerHTML=`<div class="dhero"><div class="wrap"><div class="dlogo">${dInit(d)}</div><div style="flex:1 1 360px;min-width:0"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${verified[curDealer]?'<span class="vbig">Verified dealer</span>':''}<span class="chip" style="background:rgba(255,255,255,.18);color:#fff">Dropline dealer</span></div><h1>${esc(d.name)}</h1><p>${esc(d.tagline||'')}${d.city?' · '+esc(d.city):''}${d.state?', '+esc(stName(d.state)):''}</p></div><div class="acts"><button class="coral" data-dmsg="${esc(curDealer)}" ${!live||curDealer===me||curDealer==='sampledealer'?'disabled':''}>Message dealer</button><button class="ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" data-dback="1">All dealers</button></div></div></div>
+ <div class="dstrip"><div class="wrap"><div><b>${boats.length}</b><span>Boats listed</span></div><div><b>${esc(today||'—')}</b><span>Hours today</span></div><div><b>${esc(d.city||'—')}</b><span>${esc(stName(d.state)||'Location')}</span></div><div><b>${(d.services||[]).length}</b><span>Services offered</span></div></div></div>
+ <div class="band"><div class="wrap dbody"><section><div class="bar"><h2>Inventory</h2></div><div class="chips">${['',...types].map(t=>`<button data-dtype="${esc(t)}" class="${t===dType?'on':''}">${esc(t||'All boats')} ${t?boats.filter(b=>b.type===t).length:boats.length}</button>`).join('')}</div><div class="grid">${shown.map(cardHTML).join('')||'<div class="empty" style="grid-column:1/-1"><h3>No boats listed yet</h3></div>'}</div></section>
+ <aside><div class="dbox"><h3>About ${esc(d.name)}</h3><p style="margin:0;white-space:pre-wrap">${esc(d.about||'No description yet.')}</p>${(d.services||[]).length?`<ul style="margin:0;padding-left:18px">${d.services.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}</div>
+ <div class="dbox"><h3>Hours</h3><table><tbody><tr><td>Mon – Fri</td><td>${esc(hrs.wk||'—')}</td></tr><tr><td>Saturday</td><td>${esc(hrs.sat||'—')}</td></tr><tr><td>Sunday</td><td>${esc(hrs.sun||'—')}</td></tr></tbody></table>${d.phone?`<div>Phone: <b>${esc(d.phone)}</b></div>`:''}</div></aside></div></div>
+ ${curDealer==='sampledealer'?'<p class="small mute" style="text-align:center;margin:0 0 24px">Sample dealer for preview. Name, inventory and hours are placeholders.</p>':''}`;
+}
+function renderDealerForm(){
+ if(!me||$('#dealerForm').dataset.filled==='1')return;const d=dealers[me];if(!d)return;
+ $('#dName').value=d.name||'';$('#dPhone').value=d.phone||'';$('#dTag').value=d.tagline||'';$('#dCity').value=d.city||'';$('#dState').value=d.state||'';
+ $('#dHw').value=(d.hours||{}).wk||'';$('#dHs').value=(d.hours||{}).sat||'';$('#dHu').value=(d.hours||{}).sun||'';$('#dAbout').value=d.about||'';
+ $$('#dSvc input').forEach(c=>c.checked=(d.services||[]).includes(c.value));$('#dView').hidden=false;$('#dealerForm').dataset.filled='1';
+}
+function openDealer(id){curDealer=id;dType='';$('#dlg').open&&$('#dlg').close();if(location.hash!=='#dealers')location.hash='dealers';else route();renderDealerPage();scrollTo(0,0)}
+$('#dirState').onchange=()=>{dirSt=$('#dirState').value;renderDealers()};
+$('#becomeDealer').onclick=()=>{location.hash='dashboard';showTab('dealer')};
+$('#dView').onclick=()=>openDealer(me);
+$('#dealerForm').onsubmit=async e=>{
+ e.preventDefault();if(!live){$('#dMsg').textContent='Open the member site while signed in to save a dealer page.';return}
+ if(!canWrite){$('#dMsg').textContent='Your access is view-only, so the page can\'t be saved.';return}
+ const d={name:$('#dName').value.trim(),phone:$('#dPhone').value.trim(),tagline:$('#dTag').value.trim(),city:$('#dCity').value.trim(),state:$('#dState').value,hours:{wk:$('#dHw').value.trim(),sat:$('#dHs').value.trim(),sun:$('#dHu').value.trim()},about:$('#dAbout').value.trim(),services:$$('#dSvc input').filter(c=>c.checked).map(c=>c.value),updated:Date.now()};
+ if(!d.name||!d.city||!d.state){$('#dMsg').textContent='Add your business name, city and state.';return}
+ try{await db.doc('dealers/'+me).set(d);$('#dMsg').textContent='Saved. Your boats now show your dealer name.';$('#dView').hidden=false;toast('Dealer page saved')}catch(err){$('#dMsg').textContent='Couldn\'t save. Try again.'}
+};
+async function startDealerChat(id){
+ if(!live||!dealers[id])return;const tid=safe([me,id].sort().join('__')+'__dealer');
+ if(!threads.find(t=>t.id===tid)){try{await db.doc('chats/'+tid).set({members:[me,id],listing:{id:'dealer',title:'Question for '+dealers[id].name},msgs:[],updated:Date.now()});threads.push({id:tid,members:[me,id],listing:{id:'dealer',title:'Question for '+dealers[id].name},msgs:[]})}catch(e){toast('Couldn\'t open the chat');return}}
+ curThread=tid;location.hash='dashboard';showTab('msgs');renderThreads();$('#cText').focus();
+}
+document.addEventListener('click',e=>{const g=k=>e.target.closest(`[data-${k}]`);let el;
+ if(el=g('dealer'))openDealer(el.dataset.dealer);
+ else if(el=g('dback')){curDealer=null;renderDealerPage();scrollTo(0,0)}
+ else if(el=g('dtype')){dType=el.dataset.dtype;renderDealerPage()}
+ else if(el=g('dmsg'))startDealerChat(el.dataset.dmsg);
+});
+
 /* ---------- admin ---------- */
 const fmtD=t=>t?new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
 function renderAdmin(){
  if(!isOwner)return;
  const members=new Set([...listings.map(l=>l.owner),...board.map(m=>m.f),...wlist.map(w=>w.id)].filter(x=>x&&x!=='sample'));
- $('#aStats').innerHTML=[[listings.filter(l=>!l.sold).length,'Active listings'],[listings.filter(l=>l.featured&&!l.sold).length,'Featured'],[members.size,'Active members'],[wlist.length,'On the waitlist'],[articles.length,'Articles'],[board.length,'Dock talk posts']].map(x=>`<div class="stat"><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $('#aStats').innerHTML=[[listings.filter(l=>!l.sold).length,'Active listings'],[listings.filter(l=>l.featured&&!l.sold).length,'Featured'],[members.size,'Active members'],[Object.keys(dealers).length,'Dealers'],[wlist.length,'On the waitlist'],[articles.length,'Articles'],[board.length,'Dock talk posts']].map(x=>`<div class="stat"><b>${x[0]}</b>${x[1]}</div>`).join('');
  $$('#aTabs button').forEach(b=>b.classList.toggle('on',b.dataset.at===aTab));
  const q=aQ.toLowerCase();let h='';
  if(aTab==='listings'){
@@ -747,6 +842,9 @@ function renderAdmin(){
   h=`<div class="scroll"><table class="atable stack"><thead><tr><th>Member</th><th>Plan</th><th>Billing</th><th>Joined the list</th></tr></thead><tbody>${W.map(w=>`<tr><td>${esc(nameOf(w.id))}</td><td>${w.plan==='dealer'?'Dealer':'Captain'}</td><td>${w.billing==='month'?'Monthly':'Yearly'}</td><td>${esc(fmtD(w.t))}</td></tr>`).join('')||'<tr><td colspan="4">Nobody has joined a list yet.</td></tr>'}</tbody></table></div><p class="small mute">Captain: ${wlist.filter(w=>w.plan!=='dealer').length} · Dealer: ${wlist.filter(w=>w.plan==='dealer').length}</p>`;
  }else if(aTab==='articles'){
   h=`<div class="scroll"><table class="atable stack"><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Actions</th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#talks" data-art="${esc(a.id)}">${esc(a.title)}</a></td><td>${esc(a.cat||'')}</td><td>${esc(fmtDate(a.date))}</td><td><div class="acts"><button class="ghost" data-aart="${esc(a.id)}">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4">No articles yet.</td></tr>'}</tbody></table></div><p class="small mute">New articles are added every morning by the daily scheduled task.</p>`;
+ }else if(aTab==='dealers'){
+  const D=Object.keys(dealers).filter(id=>dealers[id]&&dealers[id].name);
+  h=`<div class="scroll"><table class="atable stack"><thead><tr><th>Dealer</th><th>Location</th><th>Boats</th><th>Status</th><th>Actions</th></tr></thead><tbody>${D.map(id=>`<tr><td><a href="#dealers" data-dealer="${esc(id)}">${esc(dealers[id].name)}</a></td><td>${esc(dealers[id].city||'')}, ${esc(dealers[id].state||'')}</td><td class="num">${dealerBoats(id).length}</td><td>${verified[id]?'<span class="vbadge">Verified</span>':'Not verified'}</td><td><div class="acts"><button class="ghost" data-aver="${esc(id)}">${verified[id]?'Unverify':'Verify'}</button><button class="ghost" data-adealer="${esc(id)}">Remove page</button></div></td></tr>`).join('')||'<tr><td colspan="5">No dealer pages yet.</td></tr>'}</tbody></table></div><p class="small mute">Only verify a dealer after checking their business. The Verified badge shows on their page and listings.</p>`;
  }else{
   h=`<div class="scroll"><table class="atable stack"><thead><tr><th>Member</th><th>Post</th><th>State</th><th>Date</th><th>Actions</th></tr></thead><tbody>${board.map(m=>`<tr><td>${esc(nameOf(m.f))}</td><td style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.x)}</td><td>${esc(m.st||'')}</td><td>${esc(fmtD(m.t))}</td><td><div class="acts"><button class="ghost" data-apost="${esc(m.id)}">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="5">No posts yet.</td></tr>'}</tbody></table></div>`;
  }
@@ -767,6 +865,8 @@ document.addEventListener('click',async e=>{
   else if(el=g('asold')){await editListing2(el.dataset.asold,(it,i)=>{it[i].sold=!it[i].sold;return it});toast('Listing updated')}
   else if(el=g('adel')){if(!confirm2(el,'Tap to remove'))return;await editListing2(el.dataset.adel,(it,i)=>it.filter((_,j)=>j!==i));toast('Listing removed')}
   else if(el=g('aart')){if(!confirm2(el,'Tap to delete'))return;await db.doc('articles/'+el.dataset.aart).delete();toast('Article deleted')}
+  else if(el=g('aver')){const id=el.dataset.aver;if(verified[id])await db.doc('verified/'+id).delete();else await db.doc('verified/'+id).set({v:true,t:Date.now()});toast('Dealer updated')}
+  else if(el=g('adealer')){if(!confirm2(el,'Tap to remove'))return;await db.doc('dealers/'+el.dataset.adealer).delete();toast('Dealer page removed')}
   else if(el=g('apost')){if(!confirm2(el,'Tap to delete'))return;await db.doc('board/'+el.dataset.apost).delete();toast('Post deleted')}
  }catch(err){toast('That change didn\'t save. Try again.')}
 });
@@ -801,10 +901,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.nav').classList
 document.addEventListener('click',e=>{if($('.nav').classList.contains('open')&&!e.target.closest('.nav'))setMenu(false)});
 
 /* ---------- routing ---------- */
-const VIEWS=['browse','talks','membership','sell','board','dashboard','admin'];
-function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'browse';if(v==='admin'&&!isOwner)v='browse';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='browse';$('#talksTeaser').hidden=v!=='browse'||!articles.length;$('#tilesBand').hidden=v!=='browse';$('#sellBand').hidden=v!=='browse';if(v!=='talks'&&reading){reading=null;renderReader()}$$('.nav nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='browse')scrollTo(0,0)}
+const VIEWS=['browse','talks','dealers','membership','sell','board','dashboard','admin'];
+function route(){if($('#dlg').open)$('#dlg').close();let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'browse';if(v==='admin'&&!isOwner)v='browse';if(v!=='dealers'&&curDealer){curDealer=null;renderDealerPage()}VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='browse';$('#talksTeaser').hidden=v!=='browse'||!articles.length;$('#tilesBand').hidden=v!=='browse';$('#sellBand').hidden=v!=='browse';if(v!=='talks'&&reading){reading=null;renderReader()}$$('.nav nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='browse')scrollTo(0,0)}
 addEventListener('hashchange',route);
-function renderAll(){renderBrowse();renderDash();renderBoard();renderTalks();renderAdmin()}
+function renderAll(){renderBrowse();renderDash();renderBoard();renderTalks();renderDealers();renderAdmin()}
 
 /* ---------- data ---------- */
 function flatten(){listings=Object.entries(docs).flatMap(([owner,d])=>(Array.isArray(d.items)?d.items:[]).filter(x=>x&&x.id).map(x=>({...x,owner,id:owner+'~'+x.id,_raw:x.id,price:+x.price||0,year:+x.year||0,t:+x.t||0})));
@@ -813,7 +913,9 @@ function flatten(){listings=Object.entries(docs).flatMap(([owner,d])=>(Array.isA
 function preview(msg){live=false;listings=PREVIEW.map(p=>({...p,owner:'sample'}));const n=$('#modeNote');n.hidden=false;n.textContent=msg;renderAll()}
 async function staticMode(){
  preview('You\'re viewing sample boats. Member listings, chat and Dock talk aren\'t switched on for this version of the site yet.');
- try{const r=await fetch('articles.json');const a=await r.json();if(Array.isArray(a)){articles=a.filter(x=>x&&x.title).sort((x,y)=>(y.t||0)-(x.t||0));renderTalks();route()}}catch(e){}
+ try{const r=await fetch('articles.json');const a=await r.json();if(Array.isArray(a)){articles=a.filter(x=>x&&x.title).sort((x,y)=>(y.t||0)-(x.t||0));renderTalks()}}catch(e){}
+ try{const r=await fetch('sample-dealer.json');const d=await r.json();if(d&&d.dealer){dealers.sampledealer=d.dealer;verified.sampledealer=true;listings=listings.concat((d.items||[]).map(x=>({...x,owner:'sampledealer',id:'sampledealer~'+x.id,_raw:x.id})))}}catch(e){}
+ renderAll();route();
 }
 async function connect(){
  if(!window.claude||typeof claude.use!=='function'){staticMode();return}
@@ -827,6 +929,8 @@ async function connect(){
  db.collection('chats').where('members','array-contains',me).onSnapshot(s=>{threads=s.docs.map(d=>({id:d.id,...d.data()}));resolve(threads.flatMap(t=>t.members||[]));renderDash()},()=>{});
  db.collection('articles').orderBy('t','desc').limit(90).onSnapshot(s=>{articles=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.title);renderTalks();renderAdmin();$('#talksTeaser').hidden=!(location.hash.slice(1)||'browse').match(/^browse$/)||!articles.length},()=>{});
  db.collection('board').orderBy('t','desc').limit(100).onSnapshot(s=>{board=s.docs.map(d=>({id:d.id,...d.data()}));resolve(board.map(m=>m.f));renderBoard();renderAdmin()},()=>{});
+ db.collection('dealers').onSnapshot(s=>{dealers={};s.docs.forEach(d=>dealers[d.id]=d.data()||{});renderAll()},()=>{});
+ db.collection('verified').onSnapshot(s=>{verified={};s.docs.forEach(d=>{if((d.data()||{}).v)verified[d.id]=true});renderAll()},()=>{});
  startAdmin();
  db.doc('waitlist/'+me).onSnapshot(s=>{wl=s.exists?s.data():null;renderPlans();renderDash()},()=>{});
  db.doc('data/users/'+me+'/prefs').onSnapshot(s=>{saved=(s.exists&&Array.isArray(s.data().saved))?s.data().saved:[];renderDash()},()=>{});
