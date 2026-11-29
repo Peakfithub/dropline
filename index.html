@@ -32,6 +32,16 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .nav nav a{color:#d6ebf5;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .nav nav a.on,.nav nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .nav nav a.cta{background:var(--coral);color:#fff}
+.burger{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;width:46px;height:46px;padding:0;border-radius:12px;align-items:center;justify-content:center}
+.burger svg path{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+.nav.open .burger .b1{transform:translateY(5px) rotate(45deg)}.nav.open .burger .b2{opacity:0}.nav.open .burger .b3{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:900px){
+ .burger{display:inline-flex}
+ .nav nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deep);flex-direction:column;flex-wrap:nowrap;gap:4px;padding:8px max(5vw,16px) 18px;box-shadow:0 18px 30px rgba(4,25,45,.35)}
+ .nav.open nav{display:flex}
+ .nav nav a{border-radius:12px;font-size:18px;padding:12px 16px}
+ .nav nav a.cta{justify-content:center;margin-top:6px}
+}
 /* hero */
 .hero{position:relative;min-height:clamp(460px,66vh,620px);display:flex;flex-direction:column;justify-content:space-between;background:#0a3d61 url(photos/hero.jpg) center 60%/cover;overflow:hidden;color:#fff}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,25,45,.72),rgba(4,25,45,.25) 55%,rgba(4,25,45,.1))}
@@ -154,15 +164,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 @keyframes drift{to{transform:translateX(-1440px)}}@keyframes bob{50%{transform:translateY(4px) rotate(-.6deg)}}
 @media (prefers-reduced-motion:reduce){.swell,.bob{animation:none}.card{transition:none}}
 @media(max-width:900px){.dock{grid-template-columns:repeat(2,minmax(0,1fr))}.dock button{grid-column:1/-1}.sell{grid-template-columns:1fr}.sticky{position:static}.inbox{grid-template-columns:1fr}}
-@media(max-width:600px){.nav nav a{padding:8px 10px}.compose{grid-template-columns:1fr}.mrow{grid-template-columns:80px minmax(0,1fr)}.mrow svg{width:80px;height:46px}.mrow .acts{grid-column:1/-1}.bar .f>div{width:calc(50% - 5px)}.hero h1{max-width:none}}
+@media(max-width:600px){.compose{grid-template-columns:1fr}.mrow{grid-template-columns:80px minmax(0,1fr)}.mrow svg{width:80px;height:46px}.mrow .acts{grid-column:1/-1}.bar .f>div{width:calc(50% - 5px)}.hero h1{max-width:none}}
 </style>
 </head>
 <body>
 <header class="nav">
   <a class="logo" href="#browse"><svg width="30" height="38" viewBox="0 0 64 80" aria-hidden="true"><defs><clipPath id="lgA"><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z"/></clipPath></defs><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z" fill="#1f8fd0"/><g clip-path="url(#lgA)"><path d="M33 24V50" stroke="#fff" stroke-width="2.4"/><path d="M30.5 27L30.5 48L19 48Z" fill="#fff"/><path d="M35.5 30L35.5 48L45 48Z" fill="#fff" opacity=".85"/><path d="M15 51L50 50Q46 59 39 60L23 60Q18 57 15 51Z" fill="#ff5a3c"/><path d="M2 67q6-4 12 0t12 0t12 0t12 0t12 0V82H2Z" fill="#06263f"/></g></svg>Dropline</a>
-  <nav aria-label="Main">
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
+  <nav aria-label="Main" id="mainNav">
     <a href="#browse" data-v="browse">Browse boats</a>
-    <a href="#talks" data-v="talks">Boat talks</a>
+    <a href="#talks" data-v="talks">Boat articles</a>
     <a href="#board" data-v="board">Dock talk</a>
     <a href="#dashboard" data-v="dashboard">My dashboard</a>
     <a href="#sell" data-v="sell" class="cta">List a boat</a>
@@ -208,14 +219,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <section class="photoband" id="sellBand"><img src="photos/lake2.jpg" alt="Fishing boat on a misty morning lake" loading="lazy"><div class="wrap band"><h2>Ready to sell yours?</h2><p>List it in a few minutes. Pick the make and model, set your city, and local buyers can message you directly.</p><button class="coral" data-go="sell" style="margin-top:14px">List a boat</button></div><a class="credit" href="https://unsplash.com/photos/51-j5BjLC2M" target="_blank" rel="noopener">Photo: Annie Lang / Unsplash</a></section>
 
 <section class="band teaser" id="talksTeaser" hidden><div class="wrap">
-  <div class="bar"><div><h2>Fresh from Boat talks</h2><div class="mute">Buying advice, maintenance how-tos and life on the water, three new stories every day.</div></div><button class="ghost" data-go="talks">All articles</button></div>
+  <div class="bar"><div><h2>Fresh from Boat articles</h2><div class="mute">Buying advice, maintenance how-tos and life on the water, three new stories every day.</div></div><button class="ghost" data-go="talks">All articles</button></div>
   <div class="grid" id="teaserList"></div>
 </div></section>
 
 <!-- TALKS -->
 <section class="band" id="v-talks" hidden><div class="wrap">
   <div id="talksList">
-    <h2>Boat talks</h2>
+    <h2>Boat articles</h2>
     <p class="mute" style="max-width:60ch">Stories and practical guides for owners, buyers and sellers. Three new articles land every morning.</p>
     <div class="chips" id="talkCats"></div>
     <div id="talksFeat"></div>
@@ -301,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <footer class="band"><div class="wrap">
   <div><div style="display:flex;align-items:center;gap:10px;font:700 26px 'Barlow Condensed',sans-serif;color:#fff"><svg width="26" height="33" viewBox="0 0 64 80" aria-hidden="true"><defs><clipPath id="lgB"><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z"/></clipPath></defs><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z" fill="#1f8fd0"/><g clip-path="url(#lgB)"><path d="M33 24V50" stroke="#fff" stroke-width="2.4"/><path d="M30.5 27L30.5 48L19 48Z" fill="#fff"/><path d="M35.5 30L35.5 48L45 48Z" fill="#fff" opacity=".85"/><path d="M15 51L50 50Q46 59 39 60L23 60Q18 57 15 51Z" fill="#ff5a3c"/><path d="M2 67q6-4 12 0t12 0t12 0t12 0t12 0V82H2Z" fill="#06263f"/></g></svg>Dropline</div><div>A members' marketplace for boats, from bass lakes to blue water.</div></div>
-  <div>Browse · Boat talks · List a boat · Dock talk · Dashboard<br><span style="opacity:.75">Always inspect a boat and verify title and HIN before paying.</span><br><span style="opacity:.75;font-size:13px">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Rasmus Andersen, Bill Kucera, Dmitrijs Safrans, Miguel A Amutio, Jametlene Reskp, Annie Lang, Kristel Hayes, stephen momot, Luke Bender, Geranimo, Stig-Ove Pettersen and Steve Donoghue.</span></div>
+  <div>Browse · Boat articles · List a boat · Dock talk · Dashboard<br><span style="opacity:.75">Always inspect a boat and verify title and HIN before paying.</span><br><span style="opacity:.75;font-size:13px">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Rasmus Andersen, Bill Kucera, Dmitrijs Safrans, Miguel A Amutio, Jametlene Reskp, Annie Lang, Kristel Hayes, stephen momot, Luke Bender, Geranimo, Stig-Ove Pettersen and Steve Donoghue.</span></div>
 </div></footer>
 <div class="toast" id="toast"></div>
 
@@ -501,12 +512,12 @@ const CATCOL={"Buying & selling":"#0e5a8a","Maintenance":"#c8102e","Safety":"#f2
 const artKey=a=>PHOTOS[a.img]?a.img:CATIMG[a.cat];
 const artPic=(a,credit)=>artKey(a)?photo(artKey(a),credit):boat(BOATS[a.boat]?a.boat:(CATBOAT[a.cat]||'Bowrider'),/^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:(CATCOL[a.cat]||'#ffffff'));
 const fmtDate=d=>{const x=new Date((d||'')+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
-const artCard=(a,big)=>`<article class="art" tabindex="0" data-art="${esc(a.id)}"><div class="pic">${artPic(a)}<span class="tag">${esc(a.cat||'Boat talks')}</span></div><div class="b"><h3>${esc(a.title)}</h3><div class="meta">${esc(fmtDate(a.date))} · ${esc(a.mins||4)} min read</div>${big||true?`<p>${esc(a.excerpt||'')}</p>`:''}</div></article>`;
+const artCard=(a,big)=>`<article class="art" tabindex="0" data-art="${esc(a.id)}"><div class="pic">${artPic(a)}<span class="tag">${esc(a.cat||'Boat articles')}</span></div><div class="b"><h3>${esc(a.title)}</h3><div class="meta">${esc(fmtDate(a.date))} · ${esc(a.mins||4)} min read</div>${big||true?`<p>${esc(a.excerpt||'')}</p>`:''}</div></article>`;
 function renderTalks(){
  const cats=[...new Set(articles.map(a=>a.cat).filter(Boolean))].sort();
  $('#talkCats').innerHTML=['',...cats].map(c=>`<button data-cat="${esc(c)}" class="${c===talkCat?'on':''}">${esc(c||'All stories')}</button>`).join('');
  const list=articles.filter(a=>!talkCat||a.cat===talkCat);
- if(!list.length){$('#talksFeat').innerHTML='';$('#talksGrid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>${live?'First stories are on the way':'Open the shared page to read Boat talks'}</h3><p class="mute">New articles are published every morning.</p></div>`}
+ if(!list.length){$('#talksFeat').innerHTML='';$('#talksGrid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>${live?'First stories are on the way':'Open the shared page to read Boat articles'}</h3><p class="mute">New articles are published every morning.</p></div>`}
  else{const [f,...rest]=list;const side=rest.slice(0,2);
   $('#talksFeat').innerHTML=`<div class="feat">${artCard(f,true)}<div class="side">${side.map(a=>artCard(a)).join('')}</div></div>`;
   $('#talksGrid').innerHTML=rest.slice(2).map(a=>artCard(a)).join('')}
@@ -519,7 +530,7 @@ function renderReader(){
  if(!a){r.hidden=true;$('#talksList').hidden=false;return}
  $('#talksList').hidden=true;r.hidden=false;
  const more=articles.filter(x=>x.id!==a.id&&x.cat===a.cat).concat(articles.filter(x=>x.id!==a.id&&x.cat!==a.cat)).slice(0,3);
- r.innerHTML=`<button class="ghost back" data-back="1">← All Boat talks</button><div class="meta"><span class="chip">${esc(a.cat||'Boat talks')}</span> ${esc(fmtDate(a.date))} · ${esc(a.mins||4)} min read</div><h1 style="margin-top:10px">${esc(a.title)}</h1><div class="pic">${artPic(a,true)}</div><p class="lede">${esc(a.excerpt||'')}</p>${(Array.isArray(a.body)?a.body:[]).map(blockHTML).join('')}
+ r.innerHTML=`<button class="ghost back" data-back="1">← All boat articles</button><div class="meta"><span class="chip">${esc(a.cat||'Boat articles')}</span> ${esc(fmtDate(a.date))} · ${esc(a.mins||4)} min read</div><h1 style="margin-top:10px">${esc(a.title)}</h1><div class="pic">${artPic(a,true)}</div><p class="lede">${esc(a.excerpt||'')}</p>${(Array.isArray(a.body)?a.body:[]).map(blockHTML).join('')}
  <div class="note" style="margin-top:28px">General information only. Always follow your boat and engine manufacturer's manual and local regulations.</div>
  ${more.length?`<h2>Keep reading</h2><div class="grid">${more.map(x=>artCard(x)).join('')}</div>`:''}`;
 }
@@ -557,6 +568,13 @@ $('#dock').onsubmit=e=>{e.preventDefault();location.hash='browse';renderBrowse()
 ['#qType','#qMake','#qModel','#qState','#qMax','#qSort'].forEach(s=>$(s).addEventListener('change',renderBrowse));
 $('#qType').addEventListener('chg',renderBrowse);$('#qMake').addEventListener('chg',renderBrowse);
 $('#qCity').addEventListener('input',()=>{clearTimeout($('#qCity').h);$('#qCity').h=setTimeout(renderBrowse,250)});
+
+/* ---------- menu ---------- */
+const setMenu=o=>{$('.nav').classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',String(o));$('#burger').setAttribute('aria-label',o?'Close menu':'Open menu')};
+$('#burger').onclick=()=>setMenu(!$('.nav').classList.contains('open'));
+$('#mainNav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.nav').classList.contains('open')){setMenu(false);$('#burger').focus()}});
+document.addEventListener('click',e=>{if($('.nav').classList.contains('open')&&!e.target.closest('.nav'))setMenu(false)});
 
 /* ---------- routing ---------- */
 const VIEWS=['browse','talks','sell','board','dashboard'];
