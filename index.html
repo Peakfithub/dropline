@@ -148,6 +148,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .back{margin-bottom:8px}
 .teaser{background:var(--foam)}
 @media(max-width:800px){.feat{grid-template-columns:1fr}}
+/* admin */
+.atable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.atable th,.atable td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.atable thead th{background:var(--foam);font-size:14px;color:var(--mute);font-weight:600}
+.atable td.num{text-align:right;white-space:nowrap}.atable .acts button{padding:6px 12px;min-height:36px;font-size:14px}
+.atable tr.off td{opacity:.55}
+@media(max-width:600px){.atable thead{display:none}.atable,.atable tbody,.atable tr,.atable td{display:block;width:100%}.atable tr{padding:10px 0;border-bottom:1px solid var(--line)}.atable td{border:0;padding:3px 14px}.atable td.num{text-align:left}}
+.afilter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.afilter input{max-width:320px}
 /* membership */
 .mhero{background:linear-gradient(90deg,rgba(4,25,45,.88),rgba(4,25,45,.45)),#0a3d61 url(photos/destinations.jpg) center/cover;color:#fff}
 .mhero h1{max-width:18ch}.mhero p{font-size:19px;max-width:56ch;color:#e3f0f7}
@@ -214,6 +222,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a href="#board" data-v="board">Dock talk</a>
     <a href="#dashboard" data-v="dashboard">My dashboard</a>
     <a href="#membership" data-v="membership">Membership</a>
+    <a href="#admin" data-v="admin" id="navAdmin" hidden>Admin</a>
     <a href="#sell" data-v="sell" class="cta">List a boat</a>
   </nav>
 </header>
@@ -271,6 +280,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="grid" id="talksGrid"></div>
   </div>
   <article class="reader" id="reader" hidden></article>
+</div></section>
+
+<!-- ADMIN -->
+<section class="band" id="v-admin" hidden><div class="wrap">
+ <div class="bar"><div><h2>Admin</h2><div class="mute">Only you, the site owner, can see this page.</div></div></div>
+ <div class="stats" id="aStats"></div>
+ <div class="tabs" role="tablist" id="aTabs">
+  <button class="on" data-at="listings">Listings</button><button data-at="waitlist">Waitlist</button><button data-at="articles">Articles</button><button data-at="posts">Dock talk</button>
+ </div>
+ <div id="aBody"></div>
+ <p class="small mute" style="margin-top:16px">Members' private messages aren't shown here.</p>
 </div></section>
 
 <!-- MEMBERSHIP -->
@@ -528,7 +548,7 @@ function scene(){
 }
 
 /* ---------- state ---------- */
-let db=null,user=null,me=null,canWrite=false,live=false;
+let db=null,user=null,me=null,canWrite=false,live=false,isOwner=false,aTab='listings',aQ='',wlist=[],aSubs=false;
 let docs={},listings=[],threads=[],board=[],saved=[],names={},curThread=null,editing=null,sColor="#ffffff",tab="mine";
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 function nameOf(id){if(id==='sample')return'Dropline sample';if(id===me)return'You';return names[id]||'Member'}
@@ -552,10 +572,10 @@ $('#sColor').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style=
 function filtered(){
  const ty=$('#qType').value,mk=$('#qMake').value,mo=$('#qModel').value,st=$('#qState').value,ct=$('#qCity').value.trim().toLowerCase(),mx=+$('#qMax').value||0,so=$('#qSort').value;
  let r=listings.filter(l=>(!ty||l.type===ty)&&(!mk||l.make===mk)&&(!mo||l.model===mo)&&(!st||l.state===st)&&(!ct||(l.city||'').toLowerCase().includes(ct))&&(!mx||+l.price<=mx));
- const k={new:(a,b)=>b.t-a.t,lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,yr:(a,b)=>b.year-a.year}[so];return r.sort(k);
+ const k={new:(a,b)=>b.t-a.t,lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,yr:(a,b)=>b.year-a.year}[so];return r.sort((a,b)=>(!!b.featured-!!a.featured)||k(a,b));
 }
 const title=l=>l.title||`${l.year} ${l.make} ${l.model}`;
-function cardHTML(l){return `<article class="card" tabindex="0" data-id="${esc(l.id)}"><div class="pic">${boat(l.type,l.color)}<span class="tag ${l.sold?'sold':''}">${l.sold?'Sold':esc(l.type)}</span></div><div class="b"><div class="price">${money(l.price)}</div><h3>${esc(title(l))}</h3><div class="mute small">${esc(l.len)} ft · ${esc(l.cond)}${l.hours?` · ${esc(l.hours)} hrs`:''}</div><div class="loc">${ICON_PIN}${esc(l.city)}, ${esc(l.state)}</div></div></article>`}
+function cardHTML(l){return `<article class="card" tabindex="0" data-id="${esc(l.id)}"><div class="pic">${boat(l.type,l.color)}<span class="tag ${l.sold?'sold':''}" ${l.featured&&!l.sold?'style="background:#ff5a3c"':''}>${l.sold?'Sold':l.featured?'Featured · '+esc(l.type):esc(l.type)}</span></div><div class="b"><div class="price">${money(l.price)}</div><h3>${esc(title(l))}</h3><div class="mute small">${esc(l.len)} ft · ${esc(l.cond)}${l.hours?` · ${esc(l.hours)} hrs`:''}</div><div class="loc">${ICON_PIN}${esc(l.city)}, ${esc(l.state)}</div></div></article>`}
 function renderBrowse(){
  const r=filtered(),ct=$('#qCity').value.trim(),st=$('#qState').value;
  const place=ct&&st?`${ct}, ${st}`:ct||(st?stName(st):'');
@@ -711,6 +731,51 @@ $('#dock').onsubmit=e=>{e.preventDefault();location.hash='browse';renderBrowse()
 $('#qType').addEventListener('chg',renderBrowse);$('#qMake').addEventListener('chg',renderBrowse);
 $('#qCity').addEventListener('input',()=>{clearTimeout($('#qCity').h);$('#qCity').h=setTimeout(renderBrowse,250)});
 
+/* ---------- admin ---------- */
+const fmtD=t=>t?new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+function renderAdmin(){
+ if(!isOwner)return;
+ const members=new Set([...listings.map(l=>l.owner),...board.map(m=>m.f),...wlist.map(w=>w.id)].filter(x=>x&&x!=='sample'));
+ $('#aStats').innerHTML=[[listings.filter(l=>!l.sold).length,'Active listings'],[listings.filter(l=>l.featured&&!l.sold).length,'Featured'],[members.size,'Active members'],[wlist.length,'On the waitlist'],[articles.length,'Articles'],[board.length,'Dock talk posts']].map(x=>`<div class="stat"><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $$('#aTabs button').forEach(b=>b.classList.toggle('on',b.dataset.at===aTab));
+ const q=aQ.toLowerCase();let h='';
+ if(aTab==='listings'){
+  const L=listings.filter(l=>!q||[title(l),l.city,l.state,nameOf(l.owner)].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.t-a.t);
+  h=`<div class="afilter"><input id="aSearch" placeholder="Search listings, sellers or places" value="${esc(aQ)}" aria-label="Search listings"></div><div class="scroll"><table class="atable stack"><thead><tr><th>Boat</th><th>Seller</th><th>Location</th><th>Price</th><th>Listed</th><th>Status</th><th>Actions</th></tr></thead><tbody>${L.map(l=>`<tr class="${l.sold?'off':''}"><td><a href="#browse" data-open="${esc(l.id)}">${esc(title(l))}</a></td><td>${esc(nameOf(l.owner))}</td><td>${esc(l.city)}, ${esc(l.state)}</td><td class="num">${money(l.price)}</td><td>${esc(fmtD(l.t))}</td><td>${l.sold?'Sold':l.featured?'<span class="vbadge">Featured</span>':'Active'}</td><td><div class="acts"><button class="ghost" data-afeat="${esc(l.id)}">${l.featured?'Unfeature':'Feature'}</button><button class="ghost" data-asold="${esc(l.id)}">${l.sold?'Relist':'Mark sold'}</button><button class="ghost" data-adel="${esc(l.id)}">Remove</button></div></td></tr>`).join('')||'<tr><td colspan="7">No listings match.</td></tr>'}</tbody></table></div>`;
+ }else if(aTab==='waitlist'){
+  const W=[...wlist].sort((a,b)=>(b.t||0)-(a.t||0));
+  h=`<div class="scroll"><table class="atable stack"><thead><tr><th>Member</th><th>Plan</th><th>Billing</th><th>Joined the list</th></tr></thead><tbody>${W.map(w=>`<tr><td>${esc(nameOf(w.id))}</td><td>${w.plan==='dealer'?'Dealer':'Captain'}</td><td>${w.billing==='month'?'Monthly':'Yearly'}</td><td>${esc(fmtD(w.t))}</td></tr>`).join('')||'<tr><td colspan="4">Nobody has joined a list yet.</td></tr>'}</tbody></table></div><p class="small mute">Captain: ${wlist.filter(w=>w.plan!=='dealer').length} · Dealer: ${wlist.filter(w=>w.plan==='dealer').length}</p>`;
+ }else if(aTab==='articles'){
+  h=`<div class="scroll"><table class="atable stack"><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Actions</th></tr></thead><tbody>${articles.map(a=>`<tr><td><a href="#talks" data-art="${esc(a.id)}">${esc(a.title)}</a></td><td>${esc(a.cat||'')}</td><td>${esc(fmtDate(a.date))}</td><td><div class="acts"><button class="ghost" data-aart="${esc(a.id)}">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4">No articles yet.</td></tr>'}</tbody></table></div><p class="small mute">New articles are added every morning by the daily scheduled task.</p>`;
+ }else{
+  h=`<div class="scroll"><table class="atable stack"><thead><tr><th>Member</th><th>Post</th><th>State</th><th>Date</th><th>Actions</th></tr></thead><tbody>${board.map(m=>`<tr><td>${esc(nameOf(m.f))}</td><td style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.x)}</td><td>${esc(m.st||'')}</td><td>${esc(fmtD(m.t))}</td><td><div class="acts"><button class="ghost" data-apost="${esc(m.id)}">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="5">No posts yet.</td></tr>'}</tbody></table></div>`;
+ }
+ $('#aBody').innerHTML=h;
+ const si=$('#aSearch');if(si){si.oninput=()=>{aQ=si.value;const pos=si.selectionStart;renderAdmin();const n=$('#aSearch');n.focus();n.setSelectionRange(pos,pos)}}
+}
+$('#aTabs').onclick=e=>{const b=e.target.closest('button');if(b){aTab=b.dataset.at;renderAdmin()}};
+const confirm2=(el,label)=>{if(el.dataset.confirm==='1')return true;el.dataset.confirm='1';const t=el.textContent;el.textContent=label||'Tap to confirm';setTimeout(()=>{el.dataset.confirm='';el.textContent=t},3000);return false};
+async function editListing2(id,fn){
+ const l=listings.find(x=>x.id===id);if(!l)return;
+ const ref=db.doc('listings/'+l.owner);const snap=await ref.get();const items=((snap.data()||{}).items||[]).map(x=>({...x}));
+ const i=items.findIndex(x=>x.id===l._raw);if(i<0)return;const out=fn(items,i);await ref.set({items:out});
+}
+document.addEventListener('click',async e=>{
+ if(!isOwner)return;const g=k=>e.target.closest(`[data-${k}]`);let el;
+ try{
+  if(el=g('afeat')){await editListing2(el.dataset.afeat,(it,i)=>{it[i].featured=!it[i].featured;return it});toast('Listing updated')}
+  else if(el=g('asold')){await editListing2(el.dataset.asold,(it,i)=>{it[i].sold=!it[i].sold;return it});toast('Listing updated')}
+  else if(el=g('adel')){if(!confirm2(el,'Tap to remove'))return;await editListing2(el.dataset.adel,(it,i)=>it.filter((_,j)=>j!==i));toast('Listing removed')}
+  else if(el=g('aart')){if(!confirm2(el,'Tap to delete'))return;await db.doc('articles/'+el.dataset.aart).delete();toast('Article deleted')}
+  else if(el=g('apost')){if(!confirm2(el,'Tap to delete'))return;await db.doc('board/'+el.dataset.apost).delete();toast('Post deleted')}
+ }catch(err){toast('That change didn\'t save. Try again.')}
+});
+function startAdmin(){
+ if(aSubs||!isOwner)return;aSubs=true;$('#navAdmin').hidden=false;
+ db.collection('waitlist').onSnapshot(s=>{wlist=s.docs.map(d=>({id:d.id,...d.data()}));resolve(wlist.map(w=>w.id));renderAdmin()},()=>{});
+ renderAdmin();if(location.hash==='#admin')route();
+}
+
 /* ---------- membership ---------- */
 let bill='year',wl=null;
 const PRICES={year:{cap:['$79','/ year','or $9.99 / month. Yearly saves 34%.'],deal:['$490','/ year','or $49 / month. For dealers, brokers and marinas.']},month:{cap:['$9.99','/ month','or $79 / year and save 34%.'],deal:['$49','/ month','or $490 / year and save 2 months.']}};
@@ -736,10 +801,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.nav').classList
 document.addEventListener('click',e=>{if($('.nav').classList.contains('open')&&!e.target.closest('.nav'))setMenu(false)});
 
 /* ---------- routing ---------- */
-const VIEWS=['browse','talks','membership','sell','board','dashboard'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'browse';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='browse';$('#talksTeaser').hidden=v!=='browse'||!articles.length;$('#tilesBand').hidden=v!=='browse';$('#sellBand').hidden=v!=='browse';if(v!=='talks'&&reading){reading=null;renderReader()}$$('.nav nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='browse')scrollTo(0,0)}
+const VIEWS=['browse','talks','membership','sell','board','dashboard','admin'];
+function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'browse';if(v==='admin'&&!isOwner)v='browse';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='browse';$('#talksTeaser').hidden=v!=='browse'||!articles.length;$('#tilesBand').hidden=v!=='browse';$('#sellBand').hidden=v!=='browse';if(v!=='talks'&&reading){reading=null;renderReader()}$$('.nav nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='browse')scrollTo(0,0)}
 addEventListener('hashchange',route);
-function renderAll(){renderBrowse();renderDash();renderBoard();renderTalks()}
+function renderAll(){renderBrowse();renderDash();renderBoard();renderTalks();renderAdmin()}
 
 /* ---------- data ---------- */
 function flatten(){listings=Object.entries(docs).flatMap(([owner,d])=>(Array.isArray(d.items)?d.items:[]).filter(x=>x&&x.id).map(x=>({...x,owner,id:owner+'~'+x.id,_raw:x.id,price:+x.price||0,year:+x.year||0,t:+x.t||0})));
@@ -756,11 +821,13 @@ async function connect(){
  if(!db||!user){preview('Preview mode: showing sample boats. Open the shared page while signed in to list boats, chat and post.');return}
  me=await user.id();if(!me){preview('Sign in to list boats, chat with sellers and post on Dock talk. Showing sample boats for now.');return}
  live=true;const cw=await user.can('data.write');canWrite=cw!==false;
+ try{isOwner=!!(await user.isOwner())}catch(e){isOwner=false}
  const n=$('#modeNote'),timer=setTimeout(()=>{n.hidden=false;n.textContent='Still reaching the listing board… listings may be out of date.'},10000);
  db.collection('listings').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);n.hidden=true}docs={};s.docs.forEach(d=>docs[d.id]=d.data()||{});flatten();renderAll()},()=>{clearTimeout(timer);n.hidden=false;n.textContent='The listing board can\'t be reached right now.'});
  db.collection('chats').where('members','array-contains',me).onSnapshot(s=>{threads=s.docs.map(d=>({id:d.id,...d.data()}));resolve(threads.flatMap(t=>t.members||[]));renderDash()},()=>{});
- db.collection('articles').orderBy('t','desc').limit(90).onSnapshot(s=>{articles=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.title);renderTalks();$('#talksTeaser').hidden=!(location.hash.slice(1)||'browse').match(/^browse$/)||!articles.length},()=>{});
- db.collection('board').orderBy('t','desc').limit(100).onSnapshot(s=>{board=s.docs.map(d=>({id:d.id,...d.data()}));resolve(board.map(m=>m.f));renderBoard()},()=>{});
+ db.collection('articles').orderBy('t','desc').limit(90).onSnapshot(s=>{articles=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.title);renderTalks();renderAdmin();$('#talksTeaser').hidden=!(location.hash.slice(1)||'browse').match(/^browse$/)||!articles.length},()=>{});
+ db.collection('board').orderBy('t','desc').limit(100).onSnapshot(s=>{board=s.docs.map(d=>({id:d.id,...d.data()}));resolve(board.map(m=>m.f));renderBoard();renderAdmin()},()=>{});
+ startAdmin();
  db.doc('waitlist/'+me).onSnapshot(s=>{wl=s.exists?s.data():null;renderPlans();renderDash()},()=>{});
  db.doc('data/users/'+me+'/prefs').onSnapshot(s=>{saved=(s.exists&&Array.isArray(s.data().saved))?s.data().saved:[];renderDash()},()=>{});
  if(user.me){try{const p=await user.me();if(p&&p.name)$('#dashTitle').textContent=`Ahoy, ${p.name.split(' ')[0]}`}catch(e){}}
