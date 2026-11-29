@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropline Boat Listings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sunny marina noticeboard — friendly, confident, practical.
+   IDEA: a harbour-side listing board; every boat is drawn on its own patch of water.
+   PICTURE: layered sea scene with a moving swell, shoreline and lighthouse; headline adapts to the member's city/state.
+   COLOUR and TYPE: ocean blue dominant, white/sea-foam support, signal-flag coral accent; Barlow Condensed hull-number titles + Barlow body.
+   LAYOUT: full-bleed hero with docked search, then board views (browse, sell, dock talk, dashboard), stacked under 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f9fb,#06192a);--card:light-dark(#ffffff,#0c2740);--ink:light-dark(#0b2236,#e6f1f7);--mute:light-dark(#4f6678,#9bb5c7);
+--sea:light-dark(#0e5a8a,#0b4a73);--sea2:light-dark(#1478b0,#0f5d8f);--deep:light-dark(#0a3d61,#04223a);--foam:light-dark(#d9eef6,#123754);
+--coral:#ff5a3c;--coral-ink:light-dark(#d23b1f,#ff7a60);--line:light-dark(#d3e2ea,#1c3d58);--sky1:light-dark(#8fd3f4,#0b1d3a);--sky2:light-dark(#e8f6fc,#24406a);--sun:light-dark(#ffd36b,#f3f0dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px}
+a{color:inherit}.mute{color:var(--mute)}.small{font-size:14px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav nav a{color:#d6ebf5;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a.on,.nav nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav nav a.cta{background:var(--coral);color:#fff}
+/* hero */
+.hero{position:relative;min-height:clamp(460px,66vh,620px);display:flex;flex-direction:column;justify-content:space-between;background:#0a3d61 url(photos/hero.jpg) center 60%/cover;overflow:hidden;color:#fff}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,25,45,.72),rgba(4,25,45,.25) 55%,rgba(4,25,45,.1))}
+.credit{position:absolute;right:10px;bottom:8px;font-size:12px;color:#fff;background:rgba(4,25,45,.55);padding:2px 8px;border-radius:999px;text-decoration:none;z-index:2}.credit:hover{text-decoration:underline}
+.hero svg.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;opacity:.55}
+.hero .txt{position:relative;padding:clamp(28px,5vw,64px) max(5vw,16px) 0;max-width:1240px;width:100%;margin:0 auto}
+.hero h1{color:#fff;max-width:16ch;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero p{font-size:18px;max-width:52ch;color:#e3f0f7;margin:12px 0 0;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.dock{position:relative;margin:0 auto clamp(18px,3vw,36px);width:min(1240px,calc(100% - 2*max(5vw,16px)));background:var(--card);border-radius:18px;box-shadow:0 18px 40px rgba(4,34,58,.28);padding:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end;color:var(--ink)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:light-dark(#f7fbfd,#0a2034);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;cursor:pointer;background:var(--sea);color:#fff}
+button.coral{background:var(--coral)}button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+/* browse */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.bar .f{display:flex;flex-wrap:wrap;gap:10px}.bar .f>div{width:170px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .pic{background:linear-gradient(var(--foam),light-dark(#bfe3f2,#0d3352));aspect-ratio:16/9;position:relative}
+.card .pic svg{width:100%;height:100%;display:block}
+.tag{position:absolute;top:10px;left:10px;background:var(--deep);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.sold{background:var(--coral)}
+.card .b{padding:14px 16px 16px;display:grid;gap:4px}
+.price{font:700 26px "Barlow Condensed",sans-serif;white-space:nowrap}
+.loc{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:15px}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:36px;text-align:center}
+.note{background:light-dark(#fff4e5,#2a2410);border:1px solid light-dark(#ffd59c,#5a4a1d);padding:10px 14px;border-radius:12px;font-size:15px;margin-bottom:16px}
+/* sell */
+.sell{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid transparent}.sw button.on{border-color:var(--ink)}
+.sticky{position:sticky;top:84px}
+/* board + chat */
+.chatlist{display:grid;gap:10px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.msg .h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:14px;color:var(--mute)}
+.msg .h b{color:var(--ink);font-size:16px}
+.msg p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.chip{display:inline-block;background:var(--foam);color:var(--ink);font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px}
+.compose{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:10px;margin-bottom:18px}
+/* dashboard */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.tabs button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--sea);color:#fff;border-radius:16px;padding:16px}.stat b{display:block;font:700 40px "Barlow Condensed",sans-serif;line-height:1}
+.mine{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.mrow svg{width:120px;height:68px;border-radius:10px;background:var(--foam)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts button{padding:8px 12px;font-size:15px}
+.inbox{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;min-height:420px}
+.threads{display:grid;gap:8px;align-content:start}
+.thr{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);display:block;width:100%}
+.thr.on{border-color:var(--coral);box-shadow:inset 4px 0 0 var(--coral)}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:420px}
+.pane .log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;max-height:52vh}
+.bub{max-width:78%;padding:8px 12px;border-radius:14px;background:var(--foam);white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--sea);color:#fff}
+.bub small{display:block;opacity:.7;font-size:13px}
+.pane form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+/* photos */
+.art .pic img,.reader .pic img,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reader .pic{position:relative;aspect-ratio:16/9}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;text-align:left;background:var(--deep);color:#fff;min-height:0}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,25,45,0) 40%,rgba(4,25,45,.85))}
+.tile img{transition:transform .5s}.tile:hover img{transform:scale(1.05)}
+.tile span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:grid;gap:2px}
+.tile b{font:700 26px "Barlow Condensed",sans-serif;line-height:1.05}.tile small{font-size:14px;opacity:.9}
+.photoband{position:relative;min-height:320px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.photoband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photoband::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,25,45,.82),rgba(4,25,45,.2));z-index:1}
+.photoband .wrap{position:relative;z-index:2;width:100%}.photoband p{max-width:46ch;font-size:18px;color:#e3f0f7}
+.photoband .credit{z-index:3}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tile b{font-size:21px}.tile small{display:none}}
+@media (prefers-reduced-motion:reduce){.tile img{transition:none}}
+/* boat talks */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.chips button{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;min-height:40px;padding:6px 16px}
+.chips button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.art{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s}
+.art:hover{transform:translateY(-3px)}
+.art .pic{aspect-ratio:2/1;background:linear-gradient(var(--foam),light-dark(#bfe3f2,#0d3352));position:relative}.art .pic svg{width:100%;height:100%;display:block}
+.art .b{padding:14px 16px 18px;display:grid;gap:6px}
+.art .meta,.reader .meta{font-size:14px;color:var(--mute)}
+.art p{margin:0;color:var(--mute);font-size:15px}
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.feat>.art{align-self:start}.feat .art .pic{aspect-ratio:16/9}.feat .art h3{font-size:30px}
+.feat .side{display:grid;gap:18px;align-content:start}
+.reader{max-width:720px;margin:0 auto}
+.reader .pic{border-radius:18px;overflow:hidden;background:linear-gradient(var(--foam),light-dark(#bfe3f2,#0d3352));margin:18px 0}.reader .pic svg{width:100%;display:block;aspect-ratio:16/7}
+.reader h1{font-size:clamp(32px,5vw,48px)}
+.reader h2{font-size:26px;margin:28px 0 8px}
+.reader p,.reader li{font-size:17px;line-height:1.7}
+.reader ul,.reader ol{padding-left:22px}
+.reader .lede{font-size:20px;color:var(--mute)}
+.reader .tip{background:var(--foam);border-left:4px solid var(--coral);padding:12px 16px;border-radius:0 12px 12px 0;margin:18px 0}
+.back{margin-bottom:8px}
+.teaser{background:var(--foam)}
+@media(max-width:800px){.feat{grid-template-columns:1fr}}
+/* modal */
+dialog{border:0;border-radius:20px;padding:0;width:min(860px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(3,20,34,.6)}
+.dpic{background:linear-gradient(var(--foam),light-dark(#bfe3f2,#0d3352))}.dpic svg{width:100%;display:block;aspect-ratio:16/8}
+.dbody{padding:20px clamp(16px,3vw,28px) 24px;display:grid;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.x{position:absolute;top:10px;right:10px;background:rgba(4,34,58,.7);border-radius:50%;width:44px;padding:0}
+footer{background:var(--deep);color:#cfe3ee;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+.swell{animation:drift 18s linear infinite}.swell.s2{animation-duration:26s}.swell.s3{animation-duration:34s}
+.bob{animation:bob 4s ease-in-out infinite;transform-origin:center}
+@keyframes drift{to{transform:translateX(-1440px)}}@keyframes bob{50%{transform:translateY(4px) rotate(-.6deg)}}
+@media (prefers-reduced-motion:reduce){.swell,.bob{animation:none}.card{transition:none}}
+@media(max-width:900px){.dock{grid-template-columns:repeat(2,minmax(0,1fr))}.dock button{grid-column:1/-1}.sell{grid-template-columns:1fr}.sticky{position:static}.inbox{grid-template-columns:1fr}}
+@media(max-width:600px){.nav nav a{padding:8px 10px}.compose{grid-template-columns:1fr}.mrow{grid-template-columns:80px minmax(0,1fr)}.mrow svg{width:80px;height:46px}.mrow .acts{grid-column:1/-1}.bar .f>div{width:calc(50% - 5px)}.hero h1{max-width:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#browse"><svg width="30" height="38" viewBox="0 0 64 80" aria-hidden="true"><defs><clipPath id="lgA"><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z"/></clipPath></defs><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z" fill="#1f8fd0"/><g clip-path="url(#lgA)"><path d="M33 24V50" stroke="#fff" stroke-width="2.4"/><path d="M30.5 27L30.5 48L19 48Z" fill="#fff"/><path d="M35.5 30L35.5 48L45 48Z" fill="#fff" opacity=".85"/><path d="M15 51L50 50Q46 59 39 60L23 60Q18 57 15 51Z" fill="#ff5a3c"/><path d="M2 67q6-4 12 0t12 0t12 0t12 0t12 0V82H2Z" fill="#06263f"/></g></svg>Dropline</a>
+  <nav aria-label="Main">
+    <a href="#browse" data-v="browse">Browse boats</a>
+    <a href="#talks" data-v="talks">Boat talks</a>
+    <a href="#board" data-v="board">Dock talk</a>
+    <a href="#dashboard" data-v="dashboard">My dashboard</a>
+    <a href="#sell" data-v="sell" class="cta">List a boat</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <svg class="scene" id="scene" viewBox="0 300 1440 260" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <a class="credit" href="https://unsplash.com/photos/NMzzl8lzkUU" target="_blank" rel="noopener">Photo: Rasmus Andersen / Unsplash</a>
+  <div class="txt">
+    <h1 id="heroTitle">Boats for sale on every coast, lake and river</h1>
+    <p id="heroSub">Members list their boats, browse by type, make and model, and chat with sellers. Set your city to see what's tied up near you.</p>
+  </div>
+  <form class="dock" id="dock">
+    <div><label for="qType">Boat type</label><select id="qType"></select></div>
+    <div><label for="qMake">Make</label><select id="qMake"></select></div>
+    <div><label for="qModel">Model</label><select id="qModel"></select></div>
+    <div><label for="qState">State</label><select id="qState"></select></div>
+    <div><label for="qCity">City or lake</label><input id="qCity" placeholder="e.g. Austin, Lake Travis"></div>
+    <button class="coral" type="submit">Search boats</button>
+  </form>
+</section>
+
+<main>
+<!-- BROWSE -->
+<section class="band" id="v-browse"><div class="wrap">
+  <div id="modeNote" class="note" hidden></div>
+  <div class="bar">
+    <div><h2 id="resTitle">Fresh on the dock</h2><div class="mute" id="resCount"></div></div>
+    <div class="f">
+      <div><label for="qMax">Max price</label><select id="qMax"><option value="">Any price</option><option>10000</option><option>25000</option><option>50000</option><option>100000</option><option>250000</option><option>500000</option></select></div>
+      <div><label for="qSort">Sort by</label><select id="qSort"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="yr">Year: newest</option></select></div>
+    </div>
+  </div>
+  <div class="grid" id="results"></div>
+</div></section>
+
+<section class="band" id="tilesBand"><div class="wrap">
+  <div class="bar"><div><h2>Shop by boat type</h2><div class="mute">Pick a style to see every listing of that kind.</div></div></div>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="photoband" id="sellBand"><img src="photos/lake2.jpg" alt="Fishing boat on a misty morning lake" loading="lazy"><div class="wrap band"><h2>Ready to sell yours?</h2><p>List it in a few minutes. Pick the make and model, set your city, and local buyers can message you directly.</p><button class="coral" data-go="sell" style="margin-top:14px">List a boat</button></div><a class="credit" href="https://unsplash.com/photos/51-j5BjLC2M" target="_blank" rel="noopener">Photo: Annie Lang / Unsplash</a></section>
+
+<section class="band teaser" id="talksTeaser" hidden><div class="wrap">
+  <div class="bar"><div><h2>Fresh from Boat talks</h2><div class="mute">Buying advice, maintenance how-tos and life on the water, three new stories every day.</div></div><button class="ghost" data-go="talks">All articles</button></div>
+  <div class="grid" id="teaserList"></div>
+</div></section>
+
+<!-- TALKS -->
+<section class="band" id="v-talks" hidden><div class="wrap">
+  <div id="talksList">
+    <h2>Boat talks</h2>
+    <p class="mute" style="max-width:60ch">Stories and practical guides for owners, buyers and sellers. Three new articles land every morning.</p>
+    <div class="chips" id="talkCats"></div>
+    <div id="talksFeat"></div>
+    <div class="grid" id="talksGrid"></div>
+  </div>
+  <article class="reader" id="reader" hidden></article>
+</div></section>
+
+<!-- SELL -->
+<section class="band" id="v-sell" hidden><div class="wrap">
+  <h2 id="sellTitle">List your boat</h2>
+  <p class="mute">Pick the type, make and model from the lists, or choose “Other” to type your own. Your listing appears on the board the moment you save.</p>
+  <div class="sell">
+    <form class="form" id="sellForm">
+      <div class="row">
+        <div><label for="sType">Boat type</label><select id="sType" required></select></div>
+        <div><label for="sMake">Make</label><select id="sMake" required></select></div>
+        <div><label for="sModel">Model</label><select id="sModel" required></select></div>
+      </div>
+      <div class="row" id="otherRow" hidden>
+        <div><label for="sMakeO">Make (other)</label><input id="sMakeO"></div>
+        <div><label for="sModelO">Model (other)</label><input id="sModelO"></div>
+      </div>
+      <div class="row">
+        <div><label for="sYear">Year</label><select id="sYear"></select></div>
+        <div><label for="sLen">Length (ft)</label><input id="sLen" type="number" min="6" max="200" step="1" value="21"></div>
+        <div><label for="sPrice">Asking price ($)</label><input id="sPrice" type="number" min="0" step="100" required placeholder="45000"></div>
+      </div>
+      <div class="row">
+        <div><label for="sCond">Condition</label><select id="sCond"><option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option><option>Project boat</option><option>New</option></select></div>
+        <div><label for="sEngine">Engine / power</label><input id="sEngine" placeholder="Mercury 250 Pro XS"></div>
+        <div><label for="sHours">Engine hours</label><input id="sHours" type="number" min="0" placeholder="180"></div>
+      </div>
+      <div class="row">
+        <div><label for="sCity">City or marina</label><input id="sCity" required placeholder="Lake Ozark"></div>
+        <div><label for="sState">State</label><select id="sState" required></select></div>
+      </div>
+      <div><label>Hull colour</label><div class="sw" id="sColor"></div></div>
+      <div><label for="sTitle">Listing title</label><input id="sTitle" maxlength="80" placeholder="Filled in from year, make and model"></div>
+      <div><label for="sDesc">Description</label><textarea id="sDesc" maxlength="3000" placeholder="Trailer, electronics, upgrades, service history, where it's been kept…"></textarea></div>
+      <div class="acts"><button class="coral" type="submit" id="sSave">Publish listing</button><button class="ghost" type="button" id="sReset">Clear form</button></div>
+      <div class="small mute" id="sMsg"></div>
+    </form>
+    <div class="sticky"><div class="mute small" style="margin-bottom:6px">Live preview</div><div id="sPreview"></div></div>
+  </div>
+</div></section>
+
+<!-- BOARD -->
+<section class="band" id="v-board" hidden><div class="wrap">
+  <h2>Dock talk</h2>
+  <p class="mute">The member message board: ask about ramps, marinas, fishing reports or a boat you're eyeing. Tag a state so locals see it.</p>
+  <form class="compose" id="boardForm">
+    <input id="bText" maxlength="600" placeholder="Anyone know a good ramp near Lake Lanier?" aria-label="Message">
+    <select id="bState" aria-label="State tag"></select>
+    <button class="coral" type="submit">Post</button>
+  </form>
+  <div class="bar"><div class="f"><div><label for="bFilter">Show</label><select id="bFilter"></select></div></div></div>
+  <div class="chatlist" id="boardList"></div>
+</div></section>
+
+<!-- DASHBOARD -->
+<section class="band" id="v-dashboard" hidden><div class="wrap">
+  <h2 id="dashTitle">Your dashboard</h2>
+  <div class="stats" id="stats" style="margin-top:16px"></div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-t="mine">My listings</button>
+    <button data-t="msgs">Messages</button>
+    <button data-t="saved">Saved boats</button>
+  </div>
+  <div id="t-mine"><div class="mine" id="mineList"></div></div>
+  <div id="t-msgs" hidden>
+    <div class="inbox">
+      <div class="threads" id="threads"></div>
+      <div class="pane" id="pane"><div class="log" id="log"><p class="mute">Pick a conversation, or open any listing and tap “Message seller”.</p></div>
+        <form id="chatForm" hidden><input id="cText" maxlength="1000" placeholder="Write a message…" aria-label="Message"><button class="coral" type="submit">Send</button></form></div>
+    </div>
+  </div>
+  <div id="t-saved" hidden><div class="grid" id="savedList"></div></div>
+</div></section>
+</main>
+
+<dialog id="dlg"><div style="position:relative"><div class="dpic" id="dPic"></div><button class="x" id="dClose" aria-label="Close">✕</button></div><div class="dbody" id="dBody"></div></dialog>
+
+<footer class="band"><div class="wrap">
+  <div><div style="display:flex;align-items:center;gap:10px;font:700 26px 'Barlow Condensed',sans-serif;color:#fff"><svg width="26" height="33" viewBox="0 0 64 80" aria-hidden="true"><defs><clipPath id="lgB"><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z"/></clipPath></defs><path d="M32 2C32 2 6 33 6 51a26 26 0 0 0 52 0C58 33 32 2 32 2Z" fill="#1f8fd0"/><g clip-path="url(#lgB)"><path d="M33 24V50" stroke="#fff" stroke-width="2.4"/><path d="M30.5 27L30.5 48L19 48Z" fill="#fff"/><path d="M35.5 30L35.5 48L45 48Z" fill="#fff" opacity=".85"/><path d="M15 51L50 50Q46 59 39 60L23 60Q18 57 15 51Z" fill="#ff5a3c"/><path d="M2 67q6-4 12 0t12 0t12 0t12 0t12 0V82H2Z" fill="#06263f"/></g></svg>Dropline</div><div>A members' marketplace for boats, from bass lakes to blue water.</div></div>
+  <div>Browse · Boat talks · List a boat · Dock talk · Dashboard<br><span style="opacity:.75">Always inspect a boat and verify title and HIN before paying.</span><br><span style="opacity:.75;font-size:13px">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Rasmus Andersen, Bill Kucera, Dmitrijs Safrans, Miguel A Amutio, Jametlene Reskp, Annie Lang, Kristel Hayes, stephen momot, Luke Bender, Geranimo, Stig-Ove Pettersen and Steve Donoghue.</span></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('en-US');
+const BOATS={
+ "Bass boat":{"Ranger":["Z520R","Z519","RT188","Z185"],"Skeeter":["FXR20 Apex","ZXR21","ZX250"],"Nitro":["Z18 Pro","Z19","Z21 XL"],"Phoenix":["819 Pro","920 Elite","721 ProXP"],"Bass Cat":["Puma FTD","Cougar FTD"]},
+ "Pontoon":{"Bennington":["22 SX","23 LX","25 QX Sport"],"Sun Tracker":["Party Barge 22 DLX","Fishin' Barge 20","Sportfish 22 XP3"],"Avalon":["Catalina 2385","LSZ 2585","Excalibur 27"],"Harris":["Cruiser 230","Solstice 250","Crowne 270"],"Barletta":["Corsa 23","Lusso 25","Cabrio 22"]},
+ "Center console":{"Boston Whaler":["210 Montauk","240 Dauntless","280 Outrage"],"Grady-White":["Fisherman 216","Canyon 306","Fisherman 257"],"Sea Hunt":["Ultra 235","Gamefish 27","BX 22 Pro"],"Robalo":["R222","R272","R302"],"Yellowfin":["26 Hybrid","36","42"]},
+ "Bowrider":{"Sea Ray":["SPX 190","SPX 210","SDX 250"],"Bayliner":["VR5","VR6","Element E21"],"Chaparral":["21 SSi","23 SSi","267 SSX"],"Four Winns":["HD3","HD5","H2"],"Regal":["19 OBX","2300","26 FasDeck"]},
+ "Wake / ski boat":{"MasterCraft":["NXT22","X24","XStar"],"Malibu":["Wakesetter 23 LSV","Wakesetter 25 LSV","Response TXi"],"Nautique":["G23","Super Air 210","Ski Nautique"],"Supra":["SA 550","SE 450"],"Centurion":["Ri237","Fi23","Vr5"]},
+ "Cabin cruiser":{"Sea Ray":["Sundancer 320","Sundancer 370"],"Regal":["28 Express","33 SAV"],"Formula":["31 PC","37 PC"],"Chris-Craft":["Catalina 30","Launch 35"]},
+ "Sailboat":{"Catalina":["22 Sport","315","425"],"Beneteau":["First 24","Oceanis 30.1","Oceanis 40.1"],"Jeanneau":["Sun Odyssey 349","Sun Odyssey 410"],"Hunter":["27","33","41 DS"],"Hobie":["Getaway","Wave","Mirage Island 16"]},
+ "Catamaran":{"Lagoon":["40","42","46"],"Leopard":["42","45","50"],"Fountaine Pajot":["Isla 40","Tanna 47"],"Aquila":["36","44"]},
+ "Personal watercraft":{"Sea-Doo":["Spark","GTI 130","Fish Pro","RXP-X 325"],"Yamaha":["EX","VX Cruiser","FX SVHO"],"Kawasaki":["Jet Ski STX 160","Ultra 310LX"]},
+ "Jon / aluminum":{"Lowe":["L1652","Roughneck 1860","Skorpion 16"],"Tracker":["Grizzly 1754","Topper 1436","Pro Guide V-16"],"Alumacraft":["Competitor 165","Escape 165","MV 1648"],"Crestliner":["Fish Hawk 1650","1860 Retriever"]}
+};
+const OTHER="Other (type it)";
+const STATES=[["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
+const stName=c=>(STATES.find(s=>s[0]===c)||[,c])[1];
+const COLORS=["#ffffff","#1f2a36","#c8102e","#0e5a8a","#2e8b57","#f2c14e","#7a8c99","#ff5a3c"];
+const PREVIEW=[
+ {id:"p1",type:"Bass boat",make:"Ranger",model:"Z520R",year:2021,len:20,price:58900,cond:"Excellent",engine:"Mercury 250 Pro XS",hours:140,city:"Lake Ozark",state:"MO",color:"#c8102e",desc:"Garage kept, Lowrance HDS units front and back, Power-Poles, custom cover and trailer.",t:Date.now()-864e5},
+ {id:"p2",type:"Pontoon",make:"Bennington",model:"23 LX",year:2019,len:23,price:42500,cond:"Very good",engine:"Yamaha F150",hours:310,city:"Lake Travis",state:"TX",color:"#ffffff",desc:"Tritoon with ski tow bar, bimini and changing station. Lift kept, never trailered.",t:Date.now()-2*864e5},
+ {id:"p3",type:"Center console",make:"Boston Whaler",model:"240 Dauntless",year:2018,len:24,price:89000,cond:"Excellent",engine:"Mercury Verado 300",hours:420,city:"Tampa",state:"FL",color:"#0e5a8a",desc:"Unsinkable and ready for the Gulf. Garmin electronics, livewell, T-top with rocket launchers.",t:Date.now()-3*864e5},
+ {id:"p4",type:"Sailboat",make:"Catalina",model:"315",year:2015,len:31,price:119000,cond:"Very good",engine:"Yanmar 3YM30",hours:900,city:"Annapolis",state:"MD",color:"#ffffff",desc:"Roller-furling main and jib, autopilot, dodger and bimini. Slip available to transfer.",t:Date.now()-4*864e5}
+];
+const ICON_PIN='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
+
+/* ---------- photo library (Unsplash, free to use) ---------- */
+const PHOTOS={
+ hero:["Rasmus Andersen","NMzzl8lzkUU","Marina at sunset"],buying:["Bill Kucera","98wn5oqwuoU","Harbor full of boats at sunset"],
+ maintenance:["Dmitrijs Safrans","a0vixppyfC4","Outboard motors tilted up at the dock"],safety:["Miguel A Amutio","efc_wvilRs4","Life jackets on a rack"],
+ lake:["Jametlene Reskp","24BfncHJbw4","Boats at a lake pier below mountains"],lake2:["Annie Lang","51-j5BjLC2M","Fishing boat on a misty morning lake"],
+ sailing:["Kristel Hayes","-BcnpZHZJx4","Sailboat heeling on blue water"],fishing:["stephen momot","UivGzIDhVyw","Fishing rods on the stern of a sportfisher"],
+ watersports:["Luke Bender","TzHl80vMzdk","Wakeboarder in the air at sunset"],destinations:["Geranimo","AXSoVgLaHmc","Aerial view of a boat on open water"],
+ gear:["Stig-Ove Pettersen","cIdcOJaWuy0","Helm with a chartplotter"],pwc:["Steve Donoghue","ynRImHi8LnY","Rider jumping a personal watercraft"]};
+const CATIMG={"Buying & selling":"buying","Maintenance":"maintenance","Safety":"safety","Lake life":"lake","Sailing":"sailing","Fishing":"fishing","Watersports":"watersports","Destinations":"destinations","Gear":"gear"};
+const photo=(k,credit)=>{const p=PHOTOS[k];if(!p)return'';return `<img src="photos/${k}.jpg" alt="${esc(p[2])}" loading="lazy" decoding="async">${credit?`<a class="credit" href="https://unsplash.com/photos/${p[1]}" target="_blank" rel="noopener">Photo: ${esc(p[0])} / Unsplash</a>`:''}`};
+const TILES=[["Center console","fishing","Offshore and inshore fishing","Center consoles"],["Pontoon","lake","Lake days for the whole crew","Pontoons"],["Sailboat","sailing","Cruisers, daysailers and racers","Sailboats"],["Wake / ski boat","watersports","Surf, wake and ski","Wake & ski boats"],["Personal watercraft","pwc","Jet skis and PWCs","Personal watercraft"],["Cabin cruiser","buying","Weekenders and family cruisers","Cabin cruisers"]];
+
+/* ---------- boat drawings ---------- */
+function shade(hex,a){const n=parseInt((hex||'#ffffff').slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(v+a)));return `rgb(${f(r)},${f(g)},${f(b)})`}
+function boat(type,color){
+ const c=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#ffffff',dk=shade(c,-60),lt=shade(c,30),trim='#0b2236',glass='#7cc6e8',canvas='#2b3a48';
+ const hull=(x1=50,x2=286,top=98,bot=130)=>`<path d="M${x1},${top+2} L${x2},${top-4} Q${x2-18},${bot-6} ${x2-50},${bot} L${x1+10},${bot} Q${x1+2},${bot-12} ${x1},${top+2}Z" fill="${c}" stroke="${dk}" stroke-width="2"/><path d="M${x1+4},${top+12} L${x2-10},${top+6}" stroke="${trim}" stroke-width="4" opacity=".85"/><path d="M${x1+14},${bot-4} L${x2-60},${bot-4}" stroke="${dk}" stroke-width="3" opacity=".4"/>`;
+ const motor=(x=36,y=90,h=42)=>`<rect x="${x}" y="${y}" width="18" height="${h}" rx="5" fill="#2b2f36"/><rect x="${x-2}" y="${y}" width="22" height="16" rx="6" fill="#1b1e23"/>`;
+ let f='';
+ switch(type){
+  case'Sailboat':f=hull(60,280,104,132)+`<path d="M168,104 V18" stroke="#5c6b78" stroke-width="3"/><path d="M164,24 L164,98 L96,98Z" fill="#fbfdff" stroke="#c9d6df"/><path d="M172,22 L172,98 L258,100Z" fill="#eef4f8" stroke="#c9d6df"/><rect x="120" y="94" width="70" height="10" rx="4" fill="${lt}"/>`;break;
+  case'Catamaran':f=hull(50,286,100,130)+`<path d="M90,100 L110,74 L230,74 L250,100Z" fill="${lt}" stroke="${dk}"/><rect x="118" y="80" width="104" height="10" rx="4" fill="${glass}"/><path d="M168,74 V14" stroke="#5c6b78" stroke-width="3"/><path d="M164,20 L164,70 L104,72Z" fill="#fbfdff" stroke="#c9d6df"/>`;break;
+  case'Pontoon':f=`<rect x="56" y="112" width="226" height="16" rx="8" fill="#c7d0d8" stroke="#8d9aa6"/><rect x="48" y="98" width="240" height="14" rx="3" fill="${c}" stroke="${dk}"/><rect x="58" y="76" width="216" height="22" rx="4" fill="${lt}" stroke="${dk}"/><path d="M58,86 H274" stroke="${trim}" stroke-width="3"/><path d="M100,76 V52 M200,76 V52" stroke="#5c6b78" stroke-width="3"/><path d="M90,54 Q150,38 210,54Z" fill="${canvas}"/>`+motor(34,92,38);break;
+  case'Center console':f=hull()+`<rect x="150" y="76" width="34" height="22" rx="4" fill="${lt}" stroke="${dk}"/><path d="M152,76 L160,66 L182,66 L184,76Z" fill="${glass}"/><path d="M140,96 V54 M196,96 V54" stroke="#9aa7b2" stroke-width="3"/><rect x="128" y="48" width="80" height="8" rx="3" fill="${canvas}"/>`+motor(20,88,42)+motor(30,90,42);break;
+  case'Bass boat':f=hull(50,290,104,126)+`<path d="M150,104 L160,92 L188,92 L194,104Z" fill="${glass}" opacity=".9"/><rect x="104" y="96" width="30" height="8" rx="3" fill="#20262d"/>`+motor(34,92,40);break;
+  case'Wake / ski boat':f=hull()+`<path d="M164,96 L176,80 L214,82 L222,96Z" fill="${glass}"/><path d="M120,96 L142,48 L196,48 L214,94" stroke="#2a2f36" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="138" y="44" width="62" height="8" rx="4" fill="#2a2f36"/>`;break;
+  case'Cabin cruiser':f=hull(44,290,98,132)+`<path d="M96,96 L124,64 L234,62 L258,94Z" fill="${lt}" stroke="${dk}"/><path d="M134,72 L228,70 L238,84 L126,86Z" fill="#1f3446"/><path d="M200,62 L210,48 L236,48 L238,60Z" fill="${glass}"/><circle cx="110" cy="108" r="4" fill="#1f3446"/><circle cx="126" cy="108" r="4" fill="#1f3446"/>`;break;
+  case'Personal watercraft':f=`<path d="M100,110 L236,104 Q224,128 200,130 L110,130 Q100,122 100,110Z" fill="${c}" stroke="${dk}" stroke-width="2"/><path d="M118,104 Q160,94 200,98 L210,106 L120,110Z" fill="#20262d"/><path d="M196,96 L214,80 M206,80 H222" stroke="#20262d" stroke-width="5" stroke-linecap="round"/><path d="M104,118 L230,112" stroke="${trim}" stroke-width="3"/>`;break;
+  case'Jon / aluminum':f=`<path d="M60,104 L276,102 L270,126 L66,128Z" fill="${c}" stroke="${dk}" stroke-width="2"/><path d="M64,112 L272,110 M64,120 L270,118" stroke="${dk}" stroke-width="1.5" opacity=".5"/><rect x="120" y="98" width="20" height="6" fill="#6b5640"/><rect x="200" y="98" width="20" height="6" fill="#6b5640"/>`+motor(44,92,38);break;
+  default:f=hull()+`<path d="M150,98 L164,82 L196,82 L204,98Z" fill="${glass}"/>`;
+ }
+ return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(type)} illustration"><ellipse cx="170" cy="134" rx="130" ry="8" fill="#04223a" opacity=".18"/><g class="bob">${f}</g><path d="M0,136 Q20,130 40,136 T80,136 T120,136 T160,136 T200,136 T240,136 T280,136 T320,136 V180 H0Z" fill="#1478b0" opacity=".85"/><path d="M0,150 Q25,144 50,150 T100,150 T150,150 T200,150 T250,150 T300,150 T350,150 V180 H0Z" fill="#0e5a8a"/></svg>`;
+}
+
+/* ---------- hero scene ---------- */
+function wave(y,a,l){let d=`M0,${y}`;for(let x=0;x<2880;x+=l)d+=` q${l/4},${-a} ${l/2},0 t${l/2},0`;return d+` V560 H0Z`}
+function scene(){
+ $('#scene').innerHTML=`<path class="swell s2" d="${wave(430,12,220)}" fill="#1478b0"/><path class="swell" d="${wave(490,16,300)}" fill="#0e5a8a"/>`;
+}
+
+/* ---------- state ---------- */
+let db=null,user=null,me=null,canWrite=false,live=false;
+let docs={},listings=[],threads=[],board=[],saved=[],names={},curThread=null,editing=null,sColor="#ffffff",tab="mine";
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+function nameOf(id){if(id==='sample')return'Dropline sample';if(id===me)return'You';return names[id]||'Member'}
+async function resolve(ids){if(!user)return;const need=[...new Set(ids)].filter(i=>i&&i!=='sample'&&!(i in names));if(!need.length)return;try{const ps=await user.profiles(need);need.forEach(i=>names[i]=(ps&&ps[i]&&ps[i].name)||'Member');renderAll()}catch(e){}}
+
+/* ---------- selects ---------- */
+const opts=(arr,any)=>(any?`<option value="">${any}</option>`:'')+arr.map(v=>Array.isArray(v)?`<option value="${v[0]}">${esc(v[1])}</option>`:`<option>${esc(v)}</option>`).join('');
+function chain(t,m,mo,any){
+ const fill=()=>{const mk=BOATS[t.value]?Object.keys(BOATS[t.value]):[...new Set(Object.values(BOATS).flatMap(Object.keys))].sort();const keep=m.value;m.innerHTML=opts(any?mk:[...mk,OTHER],any?'Any make':'');if([...m.options].some(o=>o.value===keep))m.value=keep;fillM()};
+ const fillM=()=>{let md=[];if(BOATS[t.value]&&BOATS[t.value][m.value])md=BOATS[t.value][m.value];else if(any&&m.value)md=Object.values(BOATS).flatMap(x=>x[m.value]||[]);const keep=mo.value;mo.innerHTML=opts(any?md:[...md,OTHER],any?'Any model':'');if([...mo.options].some(o=>o.value===keep))mo.value=keep};
+ t.innerHTML=opts(Object.keys(BOATS),any?'Any type':'');t.onchange=()=>{fill();t.dispatchEvent(new Event('chg'))};m.onchange=()=>{fillM();m.dispatchEvent(new Event('chg'))};fill();return{fill,fillM};
+}
+const dockChain=chain($('#qType'),$('#qMake'),$('#qModel'),true);
+const sellChain=chain($('#sType'),$('#sMake'),$('#sModel'),false);
+$('#qState').innerHTML=opts(STATES,'Any state');$('#sState').innerHTML=opts(STATES,'Choose state');
+$('#bState').innerHTML=opts(STATES,'No state tag');$('#bFilter').innerHTML=opts(STATES,'All states');
+const yr=new Date().getFullYear()+1;$('#sYear').innerHTML=Array.from({length:60},(_,i)=>`<option>${yr-i}</option>`).join('');$('#sYear').value=yr-4;
+$('#sColor').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Hull colour ${c}"></button>`).join('');
+
+/* ---------- browse ---------- */
+function filtered(){
+ const ty=$('#qType').value,mk=$('#qMake').value,mo=$('#qModel').value,st=$('#qState').value,ct=$('#qCity').value.trim().toLowerCase(),mx=+$('#qMax').value||0,so=$('#qSort').value;
+ let r=listings.filter(l=>(!ty||l.type===ty)&&(!mk||l.make===mk)&&(!mo||l.model===mo)&&(!st||l.state===st)&&(!ct||(l.city||'').toLowerCase().includes(ct))&&(!mx||+l.price<=mx));
+ const k={new:(a,b)=>b.t-a.t,lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,yr:(a,b)=>b.year-a.year}[so];return r.sort(k);
+}
+const title=l=>l.title||`${l.year} ${l.make} ${l.model}`;
+function cardHTML(l){return `<article class="card" tabindex="0" data-id="${esc(l.id)}"><div class="pic">${boat(l.type,l.color)}<span class="tag ${l.sold?'sold':''}">${l.sold?'Sold':esc(l.type)}</span></div><div class="b"><div class="price">${money(l.price)}</div><h3>${esc(title(l))}</h3><div class="mute small">${esc(l.len)} ft · ${esc(l.cond)}${l.hours?` · ${esc(l.hours)} hrs`:''}</div><div class="loc">${ICON_PIN}${esc(l.city)}, ${esc(l.state)}</div></div></article>`}
+function renderBrowse(){
+ const r=filtered(),ct=$('#qCity').value.trim(),st=$('#qState').value;
+ const place=ct&&st?`${ct}, ${st}`:ct||(st?stName(st):'');
+ $('#heroTitle').textContent=place?`Boats for sale near ${place}`:'Boats for sale on every coast, lake and river';
+ $('#resTitle').textContent=place?`On the water near ${place}`:'Fresh on the dock';
+ $('#resCount').textContent=`${r.length} boat${r.length===1?'':'s'} listed`;
+ $('#results').innerHTML=r.length?r.map(cardHTML).join(''):`<div class="empty" style="grid-column:1/-1"><h3>No boats match yet</h3><p class="mute">Try a wider search, or be the first to list one here.</p><button class="coral" data-go="sell">List a boat</button></div>`;
+}
+
+/* ---------- detail ---------- */
+function openDetail(id){
+ const l=listings.find(x=>x.id===id);if(!l)return;
+ $('#dPic').innerHTML=boat(l.type,l.color);
+ const isMine=l.owner===me,isSaved=saved.includes(l.id);
+ $('#dBody').innerHTML=`<div><div class="price">${money(l.price)}${l.sold?' <span class="chip">Sold</span>':''}</div><h2>${esc(title(l))}</h2><div class="loc">${ICON_PIN}${esc(l.city)}, ${esc(stName(l.state))}</div></div>
+ <p style="margin:0;white-space:pre-wrap">${esc(l.desc||'No description yet.')}</p>
+ <table><tbody>${[['Type',l.type],['Make',l.make],['Model',l.model],['Year',l.year],['Length',l.len+' ft'],['Condition',l.cond],['Engine',l.engine||'—'],['Engine hours',l.hours||'—'],['Seller',nameOf(l.owner)]].map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+ <div class="acts">${isMine?`<button data-edit="${esc(l.id)}">Edit listing</button>`:`<button class="coral" data-msg="${esc(l.id)}" ${!live||l.owner==='sample'?'disabled':''}>Message seller</button>`}<button class="ghost" data-save="${esc(l.id)}" ${!live?'disabled':''}>${isSaved?'Saved ✓':'Save boat'}</button></div>
+ ${l.owner==='sample'?'<div class="small mute">Sample listing for the launch board.</div>':''}`;
+ $('#dlg').showModal();
+}
+$('#dClose').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+
+/* ---------- sell ---------- */
+function formData(){
+ const other=v=>v===OTHER;const make=other($('#sMake').value)?$('#sMakeO').value.trim():$('#sMake').value;const model=other($('#sModel').value)||other($('#sMake').value)?$('#sModelO').value.trim():$('#sModel').value;
+ return{type:$('#sType').value,make,model,year:+$('#sYear').value,len:+$('#sLen').value||0,price:+$('#sPrice').value||0,cond:$('#sCond').value,engine:$('#sEngine').value.trim(),hours:+$('#sHours').value||0,city:$('#sCity').value.trim(),state:$('#sState').value,color:sColor,title:$('#sTitle').value.trim(),desc:$('#sDesc').value.trim()};
+}
+function renderPreview(){
+ $('#otherRow').hidden=!($('#sMake').value===OTHER||$('#sModel').value===OTHER);
+ const d=formData();$('#sTitle').placeholder=`${d.year} ${d.make||'Make'} ${d.model||'Model'}`;
+ $('#sPreview').innerHTML=cardHTML({...d,id:'preview',city:d.city||'Your city',state:d.state||'ST',make:d.make||'Make',model:d.model||'Model'});
+ $$('#sColor button').forEach(b=>b.classList.toggle('on',b.dataset.c===sColor));
+}
+$('#sellForm').addEventListener('input',renderPreview);['#sType','#sMake'].forEach(s=>$(s).addEventListener('chg',renderPreview));
+$('#sColor').onclick=e=>{const b=e.target.closest('button');if(b){sColor=b.dataset.c;renderPreview()}};
+function resetForm(){editing=null;$('#sellForm').reset();$('#sYear').value=yr-4;sColor='#ffffff';sellChain.fill();$('#sellTitle').textContent='List your boat';$('#sSave').textContent='Publish listing';$('#sMsg').textContent='';renderPreview()}
+$('#sReset').onclick=resetForm;
+function editListing(id){
+ const l=listings.find(x=>x.id===id);if(!l)return;editing=id;
+ $('#sType').value=l.type;sellChain.fill();const known=BOATS[l.type]&&BOATS[l.type][l.make];
+ $('#sMake').value=known?l.make:OTHER;sellChain.fillM();$('#sModel').value=known&&known.includes(l.model)?l.model:OTHER;
+ if(!known){$('#sMakeO').value=l.make}$('#sModelO').value=l.model;
+ $('#sYear').value=l.year;$('#sLen').value=l.len;$('#sPrice').value=l.price;$('#sCond').value=l.cond;$('#sEngine').value=l.engine||'';$('#sHours').value=l.hours||'';$('#sCity').value=l.city;$('#sState').value=l.state;$('#sTitle').value=l.title||'';$('#sDesc').value=l.desc||'';sColor=l.color||'#ffffff';
+ $('#sellTitle').textContent='Edit your listing';$('#sSave').textContent='Save changes';$('#dlg').open&&$('#dlg').close();location.hash='sell';renderPreview();
+}
+async function saveMine(items){if(!live)throw new Error('offline');await db.doc('listings/'+me).set({items})}
+const rawId=id=>{const l=listings.find(x=>x.id===id);return l?l._raw:id};
+const myItems=()=>((docs[me]||{}).items||[]).map(x=>({...x}));
+$('#sellForm').onsubmit=async e=>{
+ e.preventDefault();const d=formData();
+ if(!live){$('#sMsg').textContent='Sign in to the shared page to publish listings. This preview can\'t save.';return}
+ if(!canWrite){$('#sMsg').textContent='Your access to this page is view-only, so listings can\'t be saved. Ask the owner for Contributor access.';return}
+ if(!d.make||!d.model||!d.state||!d.city||!d.price){$('#sMsg').textContent='Add make, model, price, city and state to publish.';return}
+ const items=myItems();
+ if(editing){const i=items.findIndex(x=>x.id===rawId(editing));if(i>-1)items[i]={...items[i],...d}}else items.unshift({...d,id:Math.random().toString(36).slice(2,10),t:Date.now(),sold:false});
+ $('#sSave').disabled=true;
+ try{await saveMine(items);toast(editing?'Listing updated':'Your boat is on the board');resetForm();location.hash='dashboard'}
+ catch(err){$('#sMsg').textContent=err&&err.code==='quota_exceeded'?'The board is full right now; remove an old listing and try again.':'Couldn\'t save. Check your access and try again.'}
+ $('#sSave').disabled=false;
+};
+
+/* ---------- dashboard ---------- */
+function renderDash(){
+ const mine=listings.filter(l=>l.owner===me);
+ $('#stats').innerHTML=[[mine.filter(l=>!l.sold).length,'Active listings'],[mine.filter(l=>l.sold).length,'Marked sold'],[threads.length,'Conversations'],[saved.length,'Saved boats']].map(s=>`<div class="stat"><b>${s[0]}</b>${s[1]}</div>`).join('');
+ $('#mineList').innerHTML=mine.length?mine.map(l=>`<div class="mrow">${boat(l.type,l.color)}<div><b>${esc(title(l))}</b> ${l.sold?'<span class="chip">Sold</span>':''}<div class="mute small">${money(l.price)} · ${esc(l.city)}, ${esc(l.state)}</div></div><div class="acts"><button class="ghost" data-open="${esc(l.id)}">View</button><button class="ghost" data-edit="${esc(l.id)}">Edit</button><button class="ghost" data-sold="${esc(l.id)}">${l.sold?'Relist':'Mark sold'}</button><button class="ghost" data-del="${esc(l.id)}">Delete</button></div></div>`).join(''):`<div class="empty"><h3>No listings yet</h3><p class="mute">${live?'Your boats will show here with edit, sold and delete controls.':'Open the shared page signed in to manage your own listings.'}</p><button class="coral" data-go="sell">List a boat</button></div>`;
+ const sv=listings.filter(l=>saved.includes(l.id));
+ $('#savedList').innerHTML=sv.length?sv.map(cardHTML).join(''):`<div class="empty" style="grid-column:1/-1"><h3>Nothing saved</h3><p class="mute">Tap “Save boat” on any listing to keep it here.</p></div>`;
+ renderThreads();
+}
+$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['mine','msgs','saved'].forEach(t=>$('#t-'+t).hidden=t!==tab)});
+const showTab=t=>$(`.tabs button[data-t="${t}"]`).click();
+function renderThreads(){
+ const ts=[...threads].sort((a,b)=>(b.updated||0)-(a.updated||0));
+ $('#threads').innerHTML=ts.length?ts.map(t=>{const o=(t.members||[]).find(m=>m!==me);const last=(t.msgs||[]).slice(-1)[0];return `<button class="thr ${t.id===curThread?'on':''}" data-thr="${esc(t.id)}"><b>${esc(nameOf(o))}</b><div class="small mute">${esc((t.listing||{}).title||'Boat')}</div><div class="small">${esc(last?last.x.slice(0,60):'No messages yet')}</div></button>`}).join(''):'<p class="mute">No conversations yet.</p>';
+ const t=threads.find(x=>x.id===curThread);$('#chatForm').hidden=!t;
+ if(t){const log=$('#log');log.innerHTML=`<div class="small mute">About: <b>${esc((t.listing||{}).title||'')}</b></div>`+((t.msgs||[]).map(m=>`<div class="bub ${m.f===me?'me':''}"><small>${esc(nameOf(m.f))} · ${new Date(m.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small>${esc(m.x)}</div>`).join('')||'<p class="mute">Say hello and ask about the boat.</p>');log.scrollTop=log.scrollHeight}
+}
+const safe=s=>String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'-');
+async function startChat(id){
+ const l=listings.find(x=>x.id===id);if(!l||!live)return;
+ const tid=safe([me,l.owner].sort().join('__')+'__'+l.id);
+ if(!threads.find(t=>t.id===tid)){try{await db.doc('chats/'+tid).set({members:[me,l.owner],listing:{id:l.id,title:title(l)},msgs:[],updated:Date.now()});threads.push({id:tid,members:[me,l.owner],listing:{id:l.id,title:title(l)},msgs:[]})}catch(e){toast('Couldn\'t open the chat');return}}
+ curThread=tid;$('#dlg').open&&$('#dlg').close();location.hash='dashboard';showTab('msgs');renderThreads();$('#cText').focus();
+}
+let sending=false;
+$('#chatForm').onsubmit=async e=>{e.preventDefault();const x=$('#cText').value.trim(),t=threads.find(z=>z.id===curThread);if(!x||!t||sending)return;sending=true;
+ try{await db.doc('chats/'+t.id).set({members:t.members,listing:t.listing,msgs:[...(t.msgs||[]),{f:me,x,t:Date.now()}].slice(-200),updated:Date.now()});$('#cText').value=''}catch(err){toast('Message not sent, try again')}sending=false};
+
+/* ---------- boat talks ---------- */
+let articles=[],talkCat='',reading=null;
+const CATBOAT={"Buying & selling":"Center console","Maintenance":"Bass boat","Safety":"Cabin cruiser","Lake life":"Pontoon","Sailing":"Sailboat","Fishing":"Jon / aluminum","Watersports":"Wake / ski boat","Destinations":"Catamaran","Gear":"Personal watercraft"};
+const CATCOL={"Buying & selling":"#0e5a8a","Maintenance":"#c8102e","Safety":"#f2c14e","Lake life":"#ffffff","Sailing":"#ffffff","Fishing":"#2e8b57","Watersports":"#1f2a36","Destinations":"#ffffff","Gear":"#ff5a3c"};
+const artKey=a=>PHOTOS[a.img]?a.img:CATIMG[a.cat];
+const artPic=(a,credit)=>artKey(a)?photo(artKey(a),credit):boat(BOATS[a.boat]?a.boat:(CATBOAT[a.cat]||'Bowrider'),/^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:(CATCOL[a.cat]||'#ffffff'));
+const fmtDate=d=>{const x=new Date((d||'')+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const artCard=(a,big)=>`<article class="art" tabindex="0" data-art="${esc(a.id)}"><div class="pic">${artPic(a)}<span class="tag">${esc(a.cat||'Boat talks')}</span></div><div class="b"><h3>${esc(a.title)}</h3><div class="meta">${esc(fmtDate(a.date))} · ${esc(a.mins||4)} min read</div>${big||true?`<p>${esc(a.excerpt||'')}</p>`:''}</div></article>`;
+function renderTalks(){
+ const cats=[...new Set(articles.map(a=>a.cat).filter(Boolean))].sort();
+ $('#talkCats').innerHTML=['',...cats].map(c=>`<button data-cat="${esc(c)}" class="${c===talkCat?'on':''}">${esc(c||'All stories')}</button>`).join('');
+ const list=articles.filter(a=>!talkCat||a.cat===talkCat);
+ if(!list.length){$('#talksFeat').innerHTML='';$('#talksGrid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>${live?'First stories are on the way':'Open the shared page to read Boat talks'}</h3><p class="mute">New articles are published every morning.</p></div>`}
+ else{const [f,...rest]=list;const side=rest.slice(0,2);
+  $('#talksFeat').innerHTML=`<div class="feat">${artCard(f,true)}<div class="side">${side.map(a=>artCard(a)).join('')}</div></div>`;
+  $('#talksGrid').innerHTML=rest.slice(2).map(a=>artCard(a)).join('')}
+ const tz=articles.slice(0,3);$('#talksTeaser').hidden=!tz.length||(VIEWS.includes(location.hash.slice(1))&&location.hash.slice(1)!=='browse');$('#teaserList').innerHTML=tz.map(a=>artCard(a)).join('');
+ if(reading)renderReader();
+}
+function blockHTML(b){const t=esc(b.text||'');switch(b.type){case'h':return`<h2>${t}</h2>`;case'tip':return`<div class="tip"><b>Tip:</b> ${t}</div>`;case'ul':case'ol':return`<${b.type}>${(Array.isArray(b.items)?b.items:[]).map(i=>`<li>${esc(i)}</li>`).join('')}</${b.type}>`;default:return`<p>${t}</p>`}}
+function renderReader(){
+ const a=articles.find(x=>x.id===reading);const r=$('#reader');
+ if(!a){r.hidden=true;$('#talksList').hidden=false;return}
+ $('#talksList').hidden=true;r.hidden=false;
+ const more=articles.filter(x=>x.id!==a.id&&x.cat===a.cat).concat(articles.filter(x=>x.id!==a.id&&x.cat!==a.cat)).slice(0,3);
+ r.innerHTML=`<button class="ghost back" data-back="1">← All Boat talks</button><div class="meta"><span class="chip">${esc(a.cat||'Boat talks')}</span> ${esc(fmtDate(a.date))} · ${esc(a.mins||4)} min read</div><h1 style="margin-top:10px">${esc(a.title)}</h1><div class="pic">${artPic(a,true)}</div><p class="lede">${esc(a.excerpt||'')}</p>${(Array.isArray(a.body)?a.body:[]).map(blockHTML).join('')}
+ <div class="note" style="margin-top:28px">General information only. Always follow your boat and engine manufacturer's manual and local regulations.</div>
+ ${more.length?`<h2>Keep reading</h2><div class="grid">${more.map(x=>artCard(x)).join('')}</div>`:''}`;
+}
+function openArticle(id){reading=id;if(location.hash!=='#talks')location.hash='talks';else route();renderReader();scrollTo(0,0)}
+
+/* ---------- board ---------- */
+function renderBoard(){
+ const f=$('#bFilter').value,b=board.filter(m=>!f||m.st===f);
+ $('#boardList').innerHTML=b.length?b.map(m=>`<div class="msg"><div class="h"><b>${esc(nameOf(m.f))}</b>${m.st?`<span class="chip">${esc(stName(m.st))}</span>`:''}<span>${new Date(m.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</span>${m.f===me?`<button class="ghost" style="min-height:32px;padding:2px 10px;font-size:14px;margin-left:auto" data-bdel="${esc(m.id)}">Delete</button>`:''}</div><p>${esc(m.x)}</p></div>`).join(''):`<div class="empty"><h3>Quiet on the docks</h3><p class="mute">${live?'Start the first conversation.':'Sign in to the shared page to read and post.'}</p></div>`;
+}
+$('#bFilter').onchange=renderBoard;
+$('#boardForm').onsubmit=async e=>{e.preventDefault();const x=$('#bText').value.trim();if(!x)return;if(!live||!canWrite){toast('Sign in with member access to post');return}
+ try{await db.collection('board').add({f:me,x,st:$('#bState').value,t:Date.now()});$('#bText').value=''}catch(err){toast(err&&err.code==='quota_exceeded'?'Board is full':'Couldn\'t post')}};
+
+/* ---------- actions ---------- */
+document.addEventListener('click',async e=>{
+ const g=k=>e.target.closest(`[data-${k}]`);let el;
+ if(el=g('go'))location.hash=el.dataset.go;
+ else if(el=g('id'))openDetail(el.dataset.id);
+ else if(el=g('open'))openDetail(el.dataset.open);
+ else if(el=g('edit'))editListing(el.dataset.edit);
+ else if(el=g('msg'))startChat(el.dataset.msg);
+ else if(el=g('thr')){curThread=el.dataset.thr;renderThreads()}
+ else if(el=g('save')){if(!live)return;const id=el.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{await db.doc('data/users/'+me+'/prefs').set({saved});toast(saved.includes(id)?'Saved to your dashboard':'Removed from saved');openDetail(id)}catch(err){toast('Couldn\'t save')}}
+ else if(el=g('sold')){const items=myItems(),i=items.findIndex(x=>x.id===rawId(el.dataset.sold));if(i>-1){items[i].sold=!items[i].sold;try{await saveMine(items)}catch(err){toast('Couldn\'t update')}}}
+ else if(el=g('del')){if(el.dataset.confirm!=='1'){el.dataset.confirm='1';el.textContent='Tap to confirm';setTimeout(()=>{el.dataset.confirm='';el.textContent='Delete'},3000);return}try{await saveMine(myItems().filter(x=>x.id!==rawId(el.dataset.del)));toast('Listing deleted')}catch(err){toast('Couldn\'t delete')}}
+ else if(el=g('tile')){$('#qType').value=el.dataset.tile;dockChain.fill();renderBrowse();$('#v-browse').scrollIntoView({behavior:'smooth'})}
+ else if(el=g('art'))openArticle(el.dataset.art);
+ else if(el=g('cat')){talkCat=el.dataset.cat;renderTalks()}
+ else if(el=g('back')){reading=null;renderReader();scrollTo(0,0)}
+ else if(el=g('bdel')){try{await db.doc('board/'+el.dataset.bdel).delete()}catch(err){toast('Couldn\'t delete')}}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.matches('.card[data-id]'))openDetail(e.target.dataset.id);else if(e.target.matches('.art[data-art]'))openArticle(e.target.dataset.art)});
+$('#dock').onsubmit=e=>{e.preventDefault();location.hash='browse';renderBrowse();$('#v-browse').scrollIntoView({behavior:'smooth'})};
+['#qType','#qMake','#qModel','#qState','#qMax','#qSort'].forEach(s=>$(s).addEventListener('change',renderBrowse));
+$('#qType').addEventListener('chg',renderBrowse);$('#qMake').addEventListener('chg',renderBrowse);
+$('#qCity').addEventListener('input',()=>{clearTimeout($('#qCity').h);$('#qCity').h=setTimeout(renderBrowse,250)});
+
+/* ---------- routing ---------- */
+const VIEWS=['browse','talks','sell','board','dashboard'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'browse';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='browse';$('#talksTeaser').hidden=v!=='browse'||!articles.length;$('#tilesBand').hidden=v!=='browse';$('#sellBand').hidden=v!=='browse';if(v!=='talks'&&reading){reading=null;renderReader()}$$('.nav nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='browse')scrollTo(0,0)}
+addEventListener('hashchange',route);
+function renderAll(){renderBrowse();renderDash();renderBoard();renderTalks()}
+
+/* ---------- data ---------- */
+function flatten(){listings=Object.entries(docs).flatMap(([owner,d])=>(Array.isArray(d.items)?d.items:[]).filter(x=>x&&x.id).map(x=>({...x,owner,id:owner+'~'+x.id,_raw:x.id,price:+x.price||0,year:+x.year||0,t:+x.t||0})));
+ // listing ids are namespaced by owner; editing writes back the raw id
+ resolve(listings.map(l=>l.owner))}
+function preview(msg){live=false;listings=PREVIEW.map(p=>({...p,owner:'sample'}));const n=$('#modeNote');n.hidden=false;n.textContent=msg;renderAll()}
+async function staticMode(){
+ preview('You\'re viewing sample boats. Member listings, chat and Dock talk aren\'t switched on for this version of the site yet.');
+ try{const r=await fetch('articles.json');const a=await r.json();if(Array.isArray(a)){articles=a.filter(x=>x&&x.title).sort((x,y)=>(y.t||0)-(x.t||0));renderTalks();route()}}catch(e){}
+}
+async function connect(){
+ if(!window.claude||typeof claude.use!=='function'){staticMode();return}
+ db=await claude.use('db');user=await claude.use('user');
+ if(!db||!user){preview('Preview mode: showing sample boats. Open the shared page while signed in to list boats, chat and post.');return}
+ me=await user.id();if(!me){preview('Sign in to list boats, chat with sellers and post on Dock talk. Showing sample boats for now.');return}
+ live=true;const cw=await user.can('data.write');canWrite=cw!==false;
+ const n=$('#modeNote'),timer=setTimeout(()=>{n.hidden=false;n.textContent='Still reaching the listing board… listings may be out of date.'},10000);
+ db.collection('listings').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);n.hidden=true}docs={};s.docs.forEach(d=>docs[d.id]=d.data()||{});flatten();renderAll()},()=>{clearTimeout(timer);n.hidden=false;n.textContent='The listing board can\'t be reached right now.'});
+ db.collection('chats').where('members','array-contains',me).onSnapshot(s=>{threads=s.docs.map(d=>({id:d.id,...d.data()}));resolve(threads.flatMap(t=>t.members||[]));renderDash()},()=>{});
+ db.collection('articles').orderBy('t','desc').limit(90).onSnapshot(s=>{articles=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.title);renderTalks();$('#talksTeaser').hidden=!(location.hash.slice(1)||'browse').match(/^browse$/)||!articles.length},()=>{});
+ db.collection('board').orderBy('t','desc').limit(100).onSnapshot(s=>{board=s.docs.map(d=>({id:d.id,...d.data()}));resolve(board.map(m=>m.f));renderBoard()},()=>{});
+ db.doc('data/users/'+me+'/prefs').onSnapshot(s=>{saved=(s.exists&&Array.isArray(s.data().saved))?s.data().saved:[];renderDash()},()=>{});
+ if(user.me){try{const p=await user.me();if(p&&p.name)$('#dashTitle').textContent=`Ahoy, ${p.name.split(' ')[0]}`}catch(e){}}
+}
+/* namespaced ids: map back to raw for my own edits */
+$('#tiles').innerHTML=TILES.map(t=>`<button class="tile" data-tile="${esc(t[0])}">${photo(t[1])}<span><b>${esc(t[3])}</b><small>${esc(t[2])}</small></span></button>`).join('');
+scene();sellChain.fill();renderPreview();route();preview('Loading the listing board…');$('#modeNote').hidden=true;
+connect().catch(()=>preview('Preview mode: showing sample boats.'));
+}
+</script>
+</body>
+</html>
