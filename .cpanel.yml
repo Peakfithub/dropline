@@ -3,5 +3,5 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/rvspalsh/dropline.us/
     - /bin/mkdir -p $DEPLOYPATH/photos
-    - /bin/cp index.html articles.json $DEPLOYPATH
+    - /bin/cp index.html articles.json robots.txt sitemap.xml $DEPLOYPATH
     - /bin/cp photos/*.jpg $DEPLOYPATH/photos/
