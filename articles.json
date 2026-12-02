@@ -1,5 +1,846 @@
 [
  {
+  "id": "2026-12-02-staying-warm-aboard-heaters-co",
+  "boat": "Cabin cruiser",
+  "body": [
+   {
+    "text": "When the weather turns, plenty of boaters keep going. Cabin cruiser owners on Puget Sound, the Chesapeake and the Great Lakes shoulder seasons spend weekends aboard at the dock, and liveaboards stay put all winter. That means heat in a small, closed space, and that is where carbon monoxide and fire risk creep in. A little planning keeps the cabin cozy and everyone safe.",
+    "type": "p"
+   },
+   {
+    "text": "Why winter raises the stakes",
+    "type": "h"
+   },
+   {
+    "text": "Carbon monoxide is colorless and odorless, and it builds fastest in exactly the conditions winter creates: hatches closed, canvas zipped tight, engines or generators running, and people asleep. Early symptoms such as headache, dizziness, nausea and tiredness are easy to blame on a long day or a little seasickness. On a boat, CO can come from your own engine or generator, from a fuel-burning heater, from a galley stove used for warmth, or from a neighboring boat's exhaust drifting into your cockpit at a crowded dock.",
+    "type": "p"
+   },
+   {
+    "text": "Choosing a heat source",
+    "type": "h"
+   },
+   {
+    "text": "Each common option has its own trade-offs. Whatever you use, match it to how your boat is set up and follow the maker's installation instructions.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Shore-power electric heaters: no combustion and no CO, but they draw serious current. Choose marine-rated or tip-over and overheat protected units, and never run them off undersized or worn cords.",
+     "Reverse-cycle air systems: many cruisers already have them for summer cooling. They work well in milder water but lose efficiency when the water gets very cold.",
+     "Forced-air diesel heaters: popular on sailboats and cruisers because they run off ship's fuel and vent exhaust outside. They need a proper through-hull exhaust, sound fittings and regular service.",
+     "Portable fuel-burning heaters: propane or kerosene units made for camping or homes are a poor fit for a closed cabin. Many are not designed for marine use, and they burn the cabin's oxygen while producing CO and moisture."
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Never use the galley stove or oven to heat the cabin. It was built to cook for minutes at a time, not to run for hours with the boat closed up.",
+    "type": "tip"
+   },
+   {
+    "text": "Detectors are not optional",
+    "type": "h"
+   },
+   {
+    "text": "A working marine-rated CO detector is the single most important piece of winter gear in an enclosed cabin. Mount one in each sleeping area and one in the main cabin, follow the maker's placement guidance, and test them each time you come aboard. Detectors have a service life, so check the date on the unit and replace it when it expires. If an alarm goes off, treat it as real: get everyone into fresh air, shut down engines, generators and heaters, and ventilate before you start looking for the cause.",
+    "type": "p"
+   },
+   {
+    "text": "Keep the exhaust where it belongs",
+    "type": "h"
+   },
+   {
+    "text": "Most boat CO problems trace back to exhaust that is going somewhere it should not. A quick look before each cold-weather weekend goes a long way.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Inspect engine and generator exhaust hoses, clamps and mufflers for cracks, rust stains or soot.",
+     "Check heater exhaust runs and through-hull fittings for leaks, loose joints or scorch marks.",
+     "Keep exhaust outlets clear of snow, ice and dock lines.",
+     "Avoid running a generator while tied up close to a seawall or another boat, where exhaust can pool.",
+     "Pay attention to the station wagon effect: when underway at slow speed with canvas up, exhaust can be pulled back into the cockpit."
+    ],
+    "type": "ol"
+   },
+   {
+    "text": "Electrical heat done right",
+    "type": "h"
+   },
+   {
+    "text": "Shore-power heating has its own hazards, mostly overheated connections. Inspect your shore-power cord and inlet for discoloration, melting or a loose fit, and replace damaged parts rather than taping them. Do not daisy-chain extension cords or run more heaters than your shore circuit can handle. Keep heaters away from bedding, curtains, life jackets and anything else that can burn, and give them a stable, flat spot where they cannot slide in a wake. A working smoke alarm and a fire extinguisher you can reach from the bunk belong in the same checklist as the CO detector.",
+    "type": "p"
+   },
+   {
+    "text": "Moisture, condensation and fresh air",
+    "type": "h"
+   },
+   {
+    "text": "Cold air outside and warm, damp air inside means condensation on hatches and hull sides, which leads to mildew and damp bedding. A little ventilation actually helps: crack a hatch or open a dorade vent so moist air can escape. Fuel-burning heaters that vent outside add far less moisture than unvented ones, and a small dehumidifier on shore power can make a big difference on a liveaboard.",
+    "type": "p"
+   },
+   {
+    "text": "Check your local rules",
+    "type": "h"
+   },
+   {
+    "text": "Marinas often have their own policies on space heaters, unattended heat and liveaboards, and some insurers have requirements too. Ask your marina office, read your policy, and check with your state boating agency or the Coast Guard's recreational boating safety resources for current guidance on equipment and carriage requirements.",
+    "type": "p"
+   },
+   {
+    "text": "If you are shopping for a cruiser you can use more months of the year, browse Dropline listings by boat type and location, and use Message seller to ask what heat source and detectors the boat already has. Swapping winter-aboard tips? The Dock talk board is a good place to start.",
+    "type": "p"
+   }
+  ],
+  "cat": "Safety",
+  "color": "#c8102e",
+  "date": "2026-12-02",
+  "excerpt": "Winter cruising and cold nights at the dock mean running heat aboard. Here is how to stay warm without inviting carbon monoxide or fire into the cabin.",
+  "img": "safety",
+  "mins": 4,
+  "t": 1796211483866,
+  "title": "Staying warm aboard: cabin heaters and carbon monoxide safety"
+ },
+ {
+  "id": "2026-12-02-winter-tailwater-trout-jon-boat",
+  "boat": "Jon / aluminum",
+  "body": [
+   {
+    "text": "When most lakes go quiet for the season, rivers below large dams keep producing. Water released from deep in a reservoir comes out at a fairly steady cool temperature all year, which is why tailwaters across the Ozarks, Tennessee, Kentucky, the Southeast and parts of the West hold trout that stay active through winter. A simple jon boat is one of the best tools for fishing them, as long as you respect the current and the release schedule.",
+    "type": "p"
+   },
+   {
+    "text": "Why tailwaters fish well in winter",
+    "type": "h"
+   },
+   {
+    "text": "Stable water temperature keeps trout feeding when air temperatures are cold. Winter also brings fewer people on the water, so you can drift prime runs without a crowd. Insect hatches are smaller but still happen, especially midges, and baitfish washed through the dam can trigger aggressive feeding from larger trout.",
+    "type": "p"
+   },
+   {
+    "text": "Know the generation schedule",
+    "type": "h"
+   },
+   {
+    "text": "This is the most important habit on any tailwater. Dams release water to generate power or manage lake levels, and the river can rise quickly and with real force. Calm, wadeable shoals can become fast, deep water in a short time. The agencies that run the dams usually post expected release schedules and real-time flow information online or by phone. Check them before you launch and again during the day, and remember schedules can change. If you hear a horn, see debris start moving, or notice the water creeping up the bank, head for your take-out.",
+    "type": "p"
+   },
+   {
+    "text": "Note a few landmarks on the bank when you launch, such as a rock or tree root at the waterline. They make it easy to tell if the river is starting to rise.",
+    "type": "tip"
+   },
+   {
+    "text": "Setting up the jon boat for moving water",
+    "type": "h"
+   },
+   {
+    "text": "A flat-bottom aluminum boat with a tiller outboard is light, stable and easy to launch on small ramps, which suits most tailwaters. A few upgrades make it better for current.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "An anchor system suited to rivers, with enough rope and a quick-release so you can let go if it snags in heavy current.",
+     "A drift sock to slow and straighten long drifts.",
+     "Rod holders placed so lines do not tangle as the boat swings.",
+     "A bow line and stern line for tying off at shoals and ramps.",
+     "A bilge sponge or pump and a waterproof bag for phones and keys."
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Keep weight low and centered, and avoid standing up while drifting through faster water. Small aluminum boats are stable at rest but can tip quickly if the current catches the side against an obstacle.",
+    "type": "p"
+   },
+   {
+    "text": "Drifting and presentation",
+    "type": "h"
+   },
+   {
+    "text": "Most tailwater fishing from a boat is a controlled drift. Motor upstream, shut down or idle, and let the current carry you through a productive run while you fish ahead of the boat. Then run back up, wide of other anglers, and repeat. On lower water, look for riffles dumping into deeper pools, seams where fast and slow water meet, and structure such as boulders, ledges and weed beds. On higher flows, trout tend to slide toward softer water along the banks and behind obstructions.",
+    "type": "p"
+   },
+   {
+    "text": "Popular approaches include small nymphs and midges under an indicator for fly anglers, small spoons, spinners and jerkbaits for spin anglers, and drifting natural or prepared baits where they are legal. Lighter line and smaller offerings often help in the clear, cold water of winter.",
+    "type": "p"
+   },
+   {
+    "text": "Cold-weather safety on a river",
+    "type": "h"
+   },
+   {
+    "text": "Falling into a cold, moving river is serious, so wear your life jacket the whole time, not just when running. Dress in layers with a waterproof shell, bring gloves you can fish in, and pack dry clothes in a sealed bag. Kill switch lanyards matter on tiller boats: if you go over, the boat stops instead of running away. Tell someone your launch and take-out points and when you expect to be off the water.",
+    "type": "p"
+   },
+   {
+    "text": "Rules and access",
+    "type": "h"
+   },
+   {
+    "text": "Many tailwaters have special trout regulations such as catch-and-release sections, artificial-only areas, slot limits or special stamps, and they change from river to river. Check your state fish and wildlife agency's current regulations for the exact stretch you plan to fish, and look up ramp access and any restricted zones near the dam.",
+    "type": "p"
+   },
+   {
+    "text": "Looking for a simple river boat? Browse Jon / aluminum listings on Dropline by location, and use Message seller to ask about the motor, transom height and trailer. You can also trade tailwater tips with other members on the Dock talk board.",
+    "type": "p"
+   }
+  ],
+  "cat": "Fishing",
+  "color": "#7a8c99",
+  "date": "2026-12-02",
+  "excerpt": "Rivers below big dams stay fishable all winter. Here is how to fish tailwater trout safely and effectively from a small aluminum boat.",
+  "img": "fishing",
+  "mins": 4,
+  "t": 1796211483865,
+  "title": "Winter tailwater trout from a jon boat"
+ },
+ {
+  "id": "2026-12-02-off-season-pontoon-electronics-upgrade",
+  "boat": "Pontoon",
+  "body": [
+   {
+    "text": "Pontoons are made for adding things. Wide decks, roomy helm consoles and lots of family time on board make them a natural home for fish finders, chartplotters, upgraded stereos, LED lighting and USB charging. Winter, with the boat covered or in storage, is the best time to plan and install those upgrades so everything is ready on the first warm weekend. Planning first matters more than which brand you choose.",
+    "type": "p"
+   },
+   {
+    "text": "Start with how you use the boat",
+    "type": "h"
+   },
+   {
+    "text": "Make a short list of what actually bugs you on the water. Maybe you want to see depth and structure for fishing, find your way back to the ramp at dusk, keep phones charged, or hear music at the back of the boat without blasting the bow. That list decides what to buy, and it keeps the project from growing into a pile of gadgets that drain the battery.",
+    "type": "p"
+   },
+   {
+    "text": "Fish finders and chartplotters",
+    "type": "h"
+   },
+   {
+    "text": "A combination unit that shows sonar and a map is the most popular helm upgrade. Think about screen size compared to the space on your console, whether you want down-imaging or side-imaging for fishing, and whether maps for your lake or river are available. Transducer mounting is the tricky part on a pontoon. It usually goes on a tube, an aft crossmember or a bracket, positioned where water flows cleanly underneath. Follow the transducer maker's guidance for pontoons, since a poor location shows up as fuzzy readings at speed.",
+    "type": "p"
+   },
+   {
+    "text": "Before drilling anything, lay the new screen on the console and sit at the helm. Check that you can see it in sunlight and reach the controls without leaning.",
+    "type": "tip"
+   },
+   {
+    "text": "Audio and lighting",
+    "type": "h"
+   },
+   {
+    "text": "Marine-rated speakers and head units hold up to sun, spray and humidity far better than car audio. Many pontoons benefit from separate zones so the back can be louder than the bow. LED lighting draws little power and can improve visibility at night, but make sure any added lights do not interfere with your required navigation lights or make it harder for other boaters to read them.",
+    "type": "p"
+   },
+   {
+    "text": "Power: the part people skip",
+    "type": "h"
+   },
+   {
+    "text": "Every new device draws from the same electrical system, and many pontoon owners find out the hard way that the stock battery cannot keep up with a full day of music, electronics and charging. Plan the power side first.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Add up the current draw of everything you plan to run and how long you run it.",
+     "Consider a dual-battery setup with a switch or isolator so a dead accessory battery cannot keep you from starting the engine.",
+     "Look at whether your outboard's charging output can keep up, or whether you will rely on a shore charger at the dock.",
+     "If you are considering lithium batteries, confirm they are compatible with your engine's charging system and follow the battery maker's installation guidance."
+    ],
+    "type": "ol"
+   },
+   {
+    "text": "Wiring like it will get wet",
+    "type": "h"
+   },
+   {
+    "text": "Most electrical problems on boats come from rushed wiring. Use marine-grade tinned copper wire sized for the load and length, heat-shrink connectors, and a fuse or breaker close to the power source for every new circuit. A small accessory fuse block keeps things organized. Route wires away from sharp edges and moving parts, support them so they cannot chafe, and label both ends. If you are not comfortable with DC wiring, a marine electrician can do the power side while you mount the gear.",
+    "type": "p"
+   },
+   {
+    "text": "Working on a stored boat",
+    "type": "h"
+   },
+   {
+    "text": "A covered pontoon in a garage or storage barn is an easy work site, but think about access. You may need a ladder, a good work light, and a way to keep the cover partly off without letting snow or rain in. Cold temperatures make some adhesives and sealants cure slowly, so check the product's temperature range. When you finish, test everything with the battery connected, then disconnect or maintain the batteries for the rest of storage.",
+    "type": "p"
+   },
+   {
+    "text": "Before the first launch",
+    "type": "h"
+   },
+   {
+    "items": [
+     "Run the boat at the dock and confirm every new device powers up.",
+     "Check the fish finder at idle and at cruise to see if the transducer needs adjusting.",
+     "Verify navigation lights still work and are not washed out by new lighting.",
+     "Update maps and software while you are still on shore."
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Shopping for a pontoon that already has the setup you want? Browse Pontoon listings on Dropline by location, and use Message seller to ask what electronics and batteries are included. Members share install photos and tips on the Dock talk board too.",
+    "type": "p"
+   }
+  ],
+  "cat": "Gear",
+  "color": "#0e5a8a",
+  "date": "2026-12-02",
+  "excerpt": "Winter is the easiest time to add a fish finder, stereo or new battery setup. Here is how to plan a pontoon electronics project that works on day one.",
+  "img": "gear",
+  "mins": 4,
+  "t": 1796211483864,
+  "title": "Planning an off-season electronics upgrade for your pontoon"
+ },
+ {
+  "id": "2026-12-01-boat-show-season-shopping-tips",
+  "boat": "Wake / ski boat",
+  "body": [
+   {
+    "text": "Winter is boat show season across much of the country. From big-city convention centers in the Northeast and Midwest to in-water shows along the Florida and Gulf coasts, shows give you a rare chance to step aboard dozens of bowriders, wake boats, center consoles and pontoons in a single afternoon. They are fun, they are busy, and they are designed to make you want a boat today. A little planning keeps the fun part and takes the pressure off.",
+    "type": "p"
+   },
+   {
+    "text": "Decide what you are shopping for before you go",
+    "type": "h"
+   },
+   {
+    "text": "Walking in without a plan is how people fall for a boat that does not fit their water. Before you buy a ticket, write down a few basics on one page and bring it with you.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Where you will use the boat most: a small inland lake, a big reservoir, a river, the Great Lakes or the coast",
+     "How many people usually come along, and how many on your busiest day",
+     "What you will do most: cruising, fishing, tubing, wakesurfing, overnighting",
+     "Your towing vehicle and its rated capacity, if you will trailer",
+     "Where the boat will live: driveway, rack storage, a slip or a lift",
+     "An all-in budget that includes trailer, electronics, registration, insurance and storage"
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "That page becomes your filter. If a model does not fit two or three of those lines, admire it and keep walking.",
+    "type": "p"
+   },
+   {
+    "text": "Use the show to compare, not just to look",
+    "type": "h"
+   },
+   {
+    "text": "The real value of a show is seeing similar boats side by side. Pick three or four models in your category and spend real time on each one. Sit at the helm and check the sight lines over the bow. Walk the deck the way you would with a cooler in your hands. Open every hatch and look at how storage drains. Sit in the seat where your passenger will actually ride. Lift the engine hatch or look at the transom and ask how easy routine checks will be.",
+    "type": "p"
+   },
+   {
+    "text": "Take a photo of each boat's spec placard or brochure page, plus a photo of anything you liked or disliked. After the third boat, they start to blur together, and those notes are what you will rely on later.",
+    "type": "p"
+   },
+   {
+    "text": "Ask each dealer the same short list of questions so your answers are easy to compare at home: what is included in the price, what the warranty covers and for how long, who does service locally, and how long delivery takes.",
+    "type": "tip"
+   },
+   {
+    "text": "Ask about what the price really includes",
+    "type": "h"
+   },
+   {
+    "text": "Show pricing can look simple on a sign, but the number you pay usually involves more. Ask whether the trailer is included and what kind it is, whether the price covers freight and dealer prep, and which options on the display boat are extra. Display boats are often heavily optioned, so the boat you are standing on may not match the price you see. Ask for a written quote that lists the boat, engine, trailer and every option and fee as separate lines.",
+    "type": "p"
+   },
+   {
+    "text": "Show specials do exist, but a good deal is still a good deal a week later. If a salesperson says the offer ends when the show closes, it is fine to ask them to put it in writing and take the night to think. A reputable dealer will understand.",
+    "type": "p"
+   },
+   {
+    "text": "Think about service and the dealer, not only the boat",
+    "type": "h"
+   },
+   {
+    "text": "The dealer you buy from is often the dealer who handles warranty work, so it is worth knowing where their service department is, how busy they get in spring, and whether they can work on the engine brand you choose. A great boat sold by a dealer three hours away can mean long drives and long waits once the season starts.",
+    "type": "p"
+   },
+   {
+    "text": "Do not skip the water test",
+    "type": "h"
+   },
+   {
+    "text": "A show lets you sit in a boat, but not feel how it rides. Many dealers offer sea trials or demo days once the weather warms. If you are serious about a model, ask whether you can take a test ride before you commit, especially for wake boats, where the wave and the ride matter as much as the layout.",
+    "type": "p"
+   },
+   {
+    "text": "If a new boat is not in the budget",
+    "type": "h"
+   },
+   {
+    "text": "Shows are also a great way to learn what you like before shopping used. Spending an afternoon in current models tells you which layouts and sizes suit your crew, and that makes it much easier to spot a well-kept used boat that fits the same needs at a lower price.",
+    "type": "p"
+   },
+   {
+    "text": "Whichever way you go, you can browse Dropline listings by boat type and location to see what is available near you, and use Message seller to ask the same questions you asked at the show.",
+    "type": "p"
+   }
+  ],
+  "cat": "Buying & selling",
+  "color": "#0e5a8a",
+  "date": "2026-12-01",
+  "excerpt": "Winter boat shows put hundreds of boats under one roof. Here is how to plan your visit, compare models fairly and leave with answers instead of regrets.",
+  "img": "buying",
+  "mins": 4,
+  "t": 1796125086950,
+  "title": "Boat show season: how to shop a winter show without getting swept up"
+ },
+ {
+  "id": "2026-12-01-mid-winter-stored-boat-checkup",
+  "boat": "Cabin cruiser",
+  "body": [
+   {
+    "text": "Once a boat is winterized and covered, it is tempting to forget about it until spring. But a lot can happen in a few months of storage, especially in snow country around the Great Lakes, New England and the upper Midwest. Wind loosens covers, snow piles up, mice move in and moisture collects in closed cabins. A short visit every few weeks, or after any big storm, can save you a long list of repairs when launch day comes.",
+    "type": "p"
+   },
+   {
+    "text": "Start with the cover or shrink-wrap",
+    "type": "h"
+   },
+   {
+    "text": "The cover is your boat's first line of defense, and it takes the most abuse. Walk all the way around and look for tears, loose straps, flapping edges and spots where water or snow is pooling.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Tighten or re-tie any straps that have loosened in the wind",
+     "Patch small tears in shrink-wrap with shrink-wrap repair tape before they spread",
+     "Check that support poles or frames are still standing and have not punched through",
+     "Look for sagging areas where water could collect and freeze",
+     "Make sure vents are open and not blocked by snow"
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "If heavy snow has built up on top, clear it gently with a soft broom or a plastic shovel held away from the cover. A heavy, wet load can stretch a cover, bend frames or put stress on canvas and rails.",
+    "type": "p"
+   },
+   {
+    "text": "Look for signs of critters",
+    "type": "h"
+   },
+   {
+    "text": "A covered boat is a dry, quiet shelter, and mice, squirrels and birds know it. Chewed wiring and nesting material in cushions are among the most common and annoying spring surprises. Look for droppings, shredded fabric, chewed foam and nests in storage compartments, under consoles and in the engine area.",
+    "type": "p"
+   },
+   {
+    "text": "Remove food, wrappers and anything with a scent from the boat before storage, and check traps or deterrents on each visit. If you find signs of activity, deal with it right away rather than waiting until spring.",
+    "type": "tip"
+   },
+   {
+    "text": "Check for moisture inside",
+    "type": "h"
+   },
+   {
+    "text": "Closed-up cabins on cruisers and sailboats can trap humid air, which leads to mildew on cushions, headliners and wood trim. When you visit, open hatches for a few minutes on a dry day if the cover allows it, and look and sniff for musty spots. Moisture-absorbing products placed in the cabin and lockers can help, and they should be checked and replaced when full. Leaving cabinet doors and locker lids propped open also lets air move.",
+    "type": "p"
+   },
+   {
+    "text": "Batteries and electrical",
+    "type": "h"
+   },
+   {
+    "text": "If you left batteries aboard, check that they are still holding a charge with a simple voltmeter or your charger's display. A battery that sits discharged in cold weather can be damaged. If you are using a maintainer or smart charger, make sure it is still plugged in, the cords are in good shape and nothing is lying in water or snow. Follow your storage facility's rules on shore power and unattended chargers.",
+    "type": "p"
+   },
+   {
+    "text": "Trailer, stands and blocking",
+    "type": "h"
+   },
+   {
+    "text": "For boats on trailers, check tire pressure and look for flattening, since tires lose pressure in the cold. Make sure the trailer is still level and the tongue has not settled into soft ground. For boats on jack stands or blocks, confirm every stand is snug against the hull and has not shifted with frost heave. If a stand looks loose, ask the yard to adjust it; do not try to crank one under a heavy boat on your own.",
+    "type": "p"
+   },
+   {
+    "text": "Keep a simple log",
+    "type": "h"
+   },
+   {
+    "text": "Write down the date of each visit and what you found or fixed. It takes a minute, and by spring you will have a short list of what needs attention before launch. It also helps if you ever sell the boat, since a buyer appreciates seeing that it was looked after through the off-season.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Walk the cover and fix straps, tears and pooling",
+     "Clear heavy snow gently",
+     "Check for critters and moisture inside",
+     "Confirm battery charge and charger connections",
+     "Check trailer tires, stands and blocking",
+     "Note what you found and what needs spring work"
+    ],
+    "type": "ol"
+   },
+   {
+    "text": "Have a storage trick that works in your area? Share it on the Dropline Dock talk board, where members from snowy and warm regions trade ideas all winter.",
+    "type": "p"
+   }
+  ],
+  "cat": "Maintenance",
+  "color": "#ffffff",
+  "date": "2026-12-01",
+  "excerpt": "Putting your boat away for winter is only half the job. A quick visit every few weeks catches cover damage, critters and moisture before they turn into spring repairs.",
+  "img": "maintenance",
+  "mins": 3,
+  "t": 1796125086949,
+  "title": "A mid-winter checkup for your stored boat"
+ },
+ {
+  "id": "2026-12-01-winter-dock-and-boat-lift-care",
+  "boat": "Bowrider",
+  "body": [
+   {
+    "text": "If you live on a lake or keep a boat at a private dock, winter brings a different kind of chore list. On northern and mountain lakes where the water freezes, ice can lift, shift and crush docks and lifts that were left unprepared. On southern reservoirs, winter drawdowns can leave docks sitting on mud or at awkward angles. Wherever you are, a little attention before and during winter protects equipment that is expensive and slow to replace.",
+    "type": "p"
+   },
+   {
+    "text": "Know what your lake does in winter",
+    "type": "h"
+   },
+   {
+    "text": "The right approach depends on your water. Some lakes freeze solid for months, some freeze and thaw repeatedly, and some never freeze but drop several feet as reservoirs are lowered for flood control. Talk to neighbors who have been on the lake for years, check with your lake association, and look up whether the agency that manages water levels publishes a winter level schedule. Knowing what to expect shapes every decision below.",
+    "type": "p"
+   },
+   {
+    "text": "Removable docks and lifts on freezing lakes",
+    "type": "h"
+   },
+   {
+    "text": "On lakes that freeze hard, many owners pull sectional docks and roll-in lifts out of the water each fall. Moving ice can push pilings sideways, lift posts out of the bottom and bend frames. If your setup is designed to come out, it is usually the safest option.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Pull sections on a calm day with plenty of help",
+     "Store them above the high-water line and away from where shore ice can push",
+     "Mark the positions of posts or anchors so reinstalling in spring goes faster",
+     "Inspect hardware, decking and wheels while everything is on land"
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Docks and lifts that stay in",
+    "type": "h"
+   },
+   {
+    "text": "Permanent docks, crib docks and some lifts stay in the water all year. For these, check fasteners and connections before freeze-up, and remove anything loose that could be damaged or blown away, such as ladders, bumpers, benches and storage boxes. Some owners use bubblers or agitators to keep open water around pilings. If you are considering one, check your local rules first, since some lakes regulate them and open water near a dock can be a hazard to people walking or riding on the ice.",
+    "type": "p"
+   },
+   {
+    "text": "Raise a boat lift as high as it will go for winter with no boat on it, and secure the cradle so ice and high water cannot reach it. Many lift makers also recommend specific winter steps for their models, so check your owner's manual.",
+    "type": "tip"
+   },
+   {
+    "text": "Low-water and drawdown lakes",
+    "type": "h"
+   },
+   {
+    "text": "On reservoirs that are lowered in winter, floating docks can end up grounded or tilted. Adjust cables, chains or anchor lines as the water drops so the dock is not hanging or straining. Look at how ramps and walkways will sit at the lower level and adjust hinges or supports if needed. Drawdown is also a great time to look at parts of the shoreline and dock structure that are usually underwater. It is a good chance to spot damage, clear debris and plan repairs, but check with the lake authority before doing any shoreline work, since permits are often required.",
+    "type": "p"
+   },
+   {
+    "text": "Electrical and water lines",
+    "type": "h"
+   },
+   {
+    "text": "Shore power, dock lights and lift motors should be checked before winter. Turn off power to anything you will not use, and make sure outlets and junction boxes are covered and in good condition. Disconnect and drain hoses and any water lines that run to the dock so they do not freeze and split. If you are not sure about the wiring, have an electrician familiar with docks take a look. Water and electricity are a dangerous combination, especially when ice and snow are involved.",
+    "type": "p"
+   },
+   {
+    "text": "Visit after storms and during thaw",
+    "type": "h"
+   },
+   {
+    "text": "Ice shifts the most during thaws and big temperature swings. After a storm or a stretch of warm days, take a walk to the shore and look for posts that have moved, sections that are tilted or anything that has broken loose. Stay off the ice unless you know it is safe, and never walk on ice near pilings, where it is often thinner.",
+    "type": "p"
+   },
+   {
+    "text": "Lake neighbors are a great source of winter know-how, and so is the Dropline Dock talk board. And if spring has you thinking about a bigger boat for the lake, you can browse listings by boat type and location any time.",
+    "type": "p"
+   }
+  ],
+  "cat": "Lake life",
+  "color": "#2e8b57",
+  "date": "2026-12-01",
+  "excerpt": "Ice, low water and winter storms are hard on docks and lifts. A few steps now help your waterfront setup come through the season ready for spring.",
+  "img": "lake",
+  "mins": 4,
+  "t": 1796125086948,
+  "title": "Winter on the lake: caring for your dock and boat lift"
+ },
+ {
+  "id": "2026-11-30-laying-up-sailboat-winter",
+  "boat": "Sailboat",
+  "body": [
+   {
+    "text": "For sailors on the Great Lakes, in New England and across the upper Midwest, late fall means the boat is coming out of the water whether you are ready or not. A sailboat asks more of you at haul-out than a typical powerboat does. There is a mast and rigging to think about, sails that cost real money to replace, an inboard diesel or outboard, and a cabin that can turn into a mildew farm by spring. A little care now saves a lot of work in April.",
+    "type": "p"
+   },
+   {
+    "text": "Decide: mast up or mast down",
+    "type": "h"
+   },
+   {
+    "text": "Many yards prefer or require masts to come down for winter storage, especially for boats stored on stands in exposed lots. Other yards allow masts to stay up. Ask your yard what it expects and what it charges. Unstepping the mast gives you a once-a-year chance to inspect everything at eye level instead of from a bosun's chair, which is a real advantage. If the mast stays up, plan to go aloft or use binoculars to look over the masthead fittings and sheaves before the boat sits all winter.",
+    "type": "p"
+   },
+   {
+    "text": "Look over the standing and running rigging",
+    "type": "h"
+   },
+   {
+    "text": "With the mast on sawhorses, go fitting by fitting. You are looking for small problems before they become big ones.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Swaged terminals with hairline cracks or rust weeping from the swage",
+     "Broken strands on any wire, especially near terminals",
+     "Bent or cracked tangs, chainplates and turnbuckles",
+     "Worn sheaves and frayed halyards or sheets",
+     "Loose or missing cotter pins and rings",
+     "Corroded or chafed wiring for the masthead and steaming lights"
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Rinse running rigging in fresh water with a little mild soap, let it dry fully and store it coiled indoors. Label halyards as you pull them, or run messenger lines through the mast so re-rigging in spring goes fast. If anything looks questionable on the standing rigging, have a rigger take a look over the winter, when they are less busy.",
+    "type": "p"
+   },
+   {
+    "text": "Take care of the sails",
+    "type": "h"
+   },
+   {
+    "text": "Sails should never spend the winter on the boat. Take them off, spread them on a clean lawn or floor, and rinse away salt or grime with fresh water. Let them dry completely before folding, since storing a damp sail is how mildew starts. Check for chafe at batten pockets, spreader patches, clew rings and the leech line. Many sail lofts offer winter washing, inspection and repair, and the off-season is the easiest time to get on their schedule. Store sails in their bags somewhere dry and away from rodents.",
+    "type": "p"
+   },
+   {
+    "text": "Before you fold a roller-furling headsail, check the UV cover along the leech and foot. It takes the most sun, and stitching often fails there first.",
+    "type": "tip"
+   },
+   {
+    "text": "Winterize the engine and water systems",
+    "type": "h"
+   },
+   {
+    "text": "Small auxiliary diesels and outboards on sailboats need the same basic care as any marine engine, and your owner's manual is the final word. In general, change the oil and filter while the engine is warm so contaminants come out with the old oil. Top off the fuel tank and add a stabilizer to cut down on condensation. For a raw-water-cooled diesel, the cooling system gets flushed and filled with non-toxic propylene glycol antifreeze rated for your climate. Do not forget the water heater, freshwater tanks, sinks, the head and any holding tank. Each of these can freeze, crack and leak in spring if water is left behind.",
+    "type": "p"
+   },
+   {
+    "text": "Batteries, electronics and the cabin",
+    "type": "h"
+   },
+   {
+    "text": "Fully charge batteries and either take them home or keep them on a smart maintainer if the yard allows shore power. Remove handheld electronics, VHF radios and anything worth stealing. Then turn to the cabin, which is where most spring headaches start.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "Pull cushions, bedding and towels and store them at home if you can, or stand cushions on edge for airflow.",
+     "Empty lockers of food, drinks and anything that can freeze or attract mice.",
+     "Wipe surfaces with a mild cleaner and leave doors, drawers and the icebox lid propped open.",
+     "Set out moisture absorbers or arrange a small vent so air moves through the boat.",
+     "Close seacocks once the boat is on the hard and the systems are drained, and note which ones you closed."
+    ],
+    "type": "ol"
+   },
+   {
+    "text": "Cover it well",
+    "type": "h"
+   },
+   {
+    "text": "A well-supported cover keeps snow and leaves off deck and out of the cockpit drains. Whether you use shrink wrap or a reusable canvas cover on a frame, make sure there is a peak for snow to slide off and a vent or two for airflow. Check the cradle or jack stands for even support, and look at the boat after the first heavy snow or wind storm.",
+    "type": "p"
+   },
+   {
+    "text": "Make a spring list now",
+    "type": "h"
+   },
+   {
+    "text": "As you work, keep a running list of everything you notice: a sticky winch, a cracked block, a weeping stanchion base. When the days get longer you will have a ready-made project list instead of a vague memory. If you are thinking about moving up or down in size next season, winter is also a good time to browse sailboat listings on Dropline by length and location, or ask other owners on the Dock talk board how they handle haul-out in your area.",
+    "type": "p"
+   }
+  ],
+  "cat": "Sailing",
+  "color": "#ffffff",
+  "date": "2026-11-30",
+  "excerpt": "Hauling out a keelboat for the cold months takes more than pulling the drain plug. Here is a step-by-step plan for the rig, sails, engine and cabin.",
+  "img": "sailing",
+  "mins": 4,
+  "t": 1796038680551,
+  "title": "Laying up a sailboat for winter: rig, sails and cabin"
+ },
+ {
+  "id": "2026-11-30-winter-boating-south-florida-gulf",
+  "boat": "Catamaran",
+  "body": [
+   {
+    "text": "For a lot of boaters, December is when the boat goes under a cover and the season becomes a memory. But along the southern coast of the US, winter is one of the most pleasant times of year to be on the water. Lower humidity, fewer afternoon thunderstorms and milder temperatures make Florida and parts of the Gulf Coast a natural escape for anyone who misses the feel of a helm. Here is how to think about a winter trip south, whether you trailer your own boat or rent or charter once you arrive.",
+    "type": "p"
+   },
+   {
+    "text": "Where winter boating shines",
+    "type": "h"
+   },
+   {
+    "items": [
+     "The Florida Keys: clear, shallow water, sandbars and island-hopping, best for skippers who are comfortable reading water color and charts.",
+     "Southwest Florida: the Gulf side around Charlotte Harbor, the Ten Thousand Islands and nearby barrier islands offers sheltered back bays and beach anchorages.",
+     "Southeast Florida and Biscayne Bay: protected bay water close to the Atlantic, with easy access to marinas and fuel.",
+     "The Florida Panhandle and Alabama coast: quieter in winter, with bays and bayous that are good for cruising, though it can be noticeably cooler.",
+     "South Texas bays: long protected stretches of water popular with anglers and small-boat cruisers."
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Understand winter weather down south",
+    "type": "h"
+   },
+   {
+    "text": "Winter in the South is not always calm. Cold fronts sweep through every week or so, often bringing a shift to strong north or northeast winds, a drop in temperature and choppy water for a day or two. Shallow bays can get rough quickly and water levels in some areas drop noticeably after a strong front. The good news is that fronts are usually well forecast. Plan your bigger runs and open-water crossings for the settled days in between, and keep the windy days for sheltered water, a dock lunch or a day ashore. Check the marine forecast from the National Weather Service every morning, not just the general weather app on your phone.",
+    "type": "p"
+   },
+   {
+    "text": "Watch the wind direction, not just the speed. A 15-knot breeze blowing across a long stretch of open bay builds much bigger waves than the same breeze blowing off the shore you are tucked behind.",
+    "type": "tip"
+   },
+   {
+    "text": "Trailer, rent or charter?",
+    "type": "h"
+   },
+   {
+    "text": "Trailering your own boat means you know the boat and its gear, but a long highway trip adds wear, fuel cost and planning. Bring a spare tire for the trailer, check the bearings and lights before you go, and look into storage options near the ramps you plan to use. Renting a center console or pontoon locally keeps things simple for a short trip. For a longer stay or a group, a bareboat or crewed catamaran charter is a comfortable way to explore, since cats offer stable decks, shallow draft and plenty of room. Charter companies usually ask about your experience, so be honest about what you have run before.",
+    "type": "p"
+   },
+   {
+    "text": "Navigate shallow water carefully",
+    "type": "h"
+   },
+   {
+    "text": "Much of the southern coast is shallow, and the bottom can be sand, mud, rock or seagrass. Running aground is common for visitors and can damage both the boat and sensitive habitat. Use an up-to-date chart or chartplotter, stay in marked channels until you know the area, and learn to read water color: darker patches often mean grass or rock, while pale, bright water often means sand close to the surface. Tides matter more than many inland boaters expect, so check the tide table before you head into a back bay.",
+    "type": "p"
+   },
+   {
+    "text": "Know the local rules before you go",
+    "type": "h"
+   },
+   {
+    "text": "Coastal areas often have manatee or no-wake zones, marine sanctuary areas and special anchoring or fishing rules. These change by location and sometimes by season. Before your trip, check the state wildlife or boating agency for the state you are visiting and any national park or sanctuary website for the area. If you plan to fish, find out which license you need and what the current seasons and limits are. Your home-state boater education card may or may not be accepted, so confirm that too.",
+    "type": "p"
+   },
+   {
+    "text": "Pack for a southern winter",
+    "type": "h"
+   },
+   {
+    "items": [
+     "Layers: a warm morning run can turn into a hot afternoon, and a front can bring a sharp chill",
+     "Sun protection, including a hat, long-sleeve sun shirt and polarized glasses",
+     "A rain jacket that blocks wind",
+     "Life jackets that fit everyone, plus a handheld VHF and a charged phone in a dry bag",
+     "Snorkel gear if you are headed somewhere with clear water"
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Make the trip part of your boat plan",
+    "type": "h"
+   },
+   {
+    "text": "A winter trip south is also a great test drive. Spending a few days on a rented catamaran or bay boat can tell you a lot about what you want in your next boat. If the trip gets you thinking, you can browse listings on Dropline by boat type and location, and use Message seller to ask questions about boats already based in warm-water country.",
+    "type": "p"
+   }
+  ],
+  "cat": "Destinations",
+  "color": "#0e5a8a",
+  "date": "2026-11-30",
+  "excerpt": "When northern lakes freeze, the southern coast is still in season. How to plan a winter boating trip to Florida and the Gulf, from weather windows to renting versus trailering.",
+  "img": "destinations",
+  "mins": 4,
+  "t": 1796038680550,
+  "title": "Chasing warm water: winter boating in Florida and the Gulf Coast"
+ },
+ {
+  "id": "2026-11-30-cool-weather-pwc-riding",
+  "boat": "Personal watercraft",
+  "body": [
+   {
+    "text": "On lakes across Texas, Arizona, Nevada, Southern California and the Southeast, the personal watercraft season does not have to end on Labor Day. Late fall and early winter often bring calm mornings, quiet launch ramps and wide-open water. The catch is that a PWC puts you closer to the water than almost any other boat, and riders get wet even on a smooth day. With the right gear and a few habits, cool-weather riding can be some of the best of the year.",
+    "type": "p"
+   },
+   {
+    "text": "Dress for the water, not the air",
+    "type": "h"
+   },
+   {
+    "text": "A sunny 65-degree afternoon can feel perfect on the beach, but spray and wind chill at speed feel much colder. More important, if you fall off, it is the water temperature that matters. Water pulls heat from your body much faster than air at the same temperature, and the first minute in cold water can trigger gasping and fast breathing. Dress as if you will end up in the water, because on a PWC that is always possible.",
+    "type": "p"
+   },
+   {
+    "items": [
+     "A wetsuit for moderately cool water, or a drysuit with warm layers underneath when the water is truly cold",
+     "Neoprene gloves and boots or booties, since hands and feet chill first",
+     "A windproof spray top or riding jacket over the wetsuit",
+     "A properly fitted, Coast Guard-approved life jacket worn over everything, zipped and buckled",
+     "Goggles or wraparound glasses to cut wind and spray"
+    ],
+    "type": "ul"
+   },
+   {
+    "text": "Try your full outfit on at home with your life jacket over it. Layers can change the fit, and a life jacket should stay snug when you tug up on the shoulders.",
+    "type": "tip"
+   },
+   {
+    "text": "Plan shorter rides closer to home",
+    "type": "h"
+   },
+   {
+    "text": "Cool-season days are shorter and the lake is emptier, which means fewer people around to help if something goes wrong. Keep rides shorter than you would in summer, stay closer to the launch, and ride with a buddy on a second machine whenever you can. Tell someone on shore where you are going and when you plan to be back. Carry a waterproof phone case or a handheld VHF radio if your lake has coverage, and bring a small dry bag with a warm hat, a towel and a snack.",
+    "type": "p"
+   },
+   {
+    "text": "Watch the wind and the light",
+    "type": "h"
+   },
+   {
+    "text": "Fronts that roll through in late fall can bring strong, gusty wind that builds chop on big reservoirs in a hurry. Check the forecast before you trailer, and plan to be off the water early if wind is expected to pick up. Sunsets come early this time of year, and a PWC is a small, low target for other boaters in fading light. Most PWC are not equipped for night operation, and many states limit riding to daylight hours, so check your state boating agency and plan to be on the trailer well before dark.",
+    "type": "p"
+   },
+   {
+    "text": "Re-boarding practice matters more now",
+    "type": "h"
+   },
+   {
+    "text": "Climbing back on from deep water is harder in a wetsuit and gloves, and harder still when you are cold. Practice re-boarding from the rear in calm, shallow water near shore early in the season so the motion is automatic. Always attach the engine cut-off lanyard to your wrist or life jacket so the machine stops if you come off. If you do go in, keep your face out of the water, focus on slowing your breathing for the first minute, and then get back aboard or signal for help.",
+    "type": "p"
+   },
+   {
+    "text": "Care for the machine in the off-season",
+    "type": "h"
+   },
+   {
+    "text": "If you ride occasionally through winter, keep the battery charged between outings and flush the cooling system after each ride, especially in brackish or salt water. Watch for freezing nights. Water left in the exhaust or cooling passages can freeze and crack parts, so if you live where temperatures drop below freezing, follow your owner's manual for winterizing between rides or before a hard cold snap. Store the PWC covered and keep fuel stabilized if it may sit for several weeks.",
+    "type": "p"
+   },
+   {
+    "text": "Know when to call it",
+    "type": "h"
+   },
+   {
+    "text": "Part of riding in cooler weather is knowing when to stay home. If the water is very cold, the wind is up or you are riding alone, it may be a day for the dock instead of the throttle. If you are shopping for a two-seater for next summer or a lighter machine for solo rides, you can browse personal watercraft listings on Dropline by location, or swap cool-weather riding tips with other members on the Dock talk board.",
+    "type": "p"
+   }
+  ],
+  "cat": "Watersports",
+  "color": "#ff5a3c",
+  "date": "2026-11-30",
+  "excerpt": "Personal watercraft can be ridden well past summer on southern and desert lakes. Here is how to dress, plan and ride smart when the air and water turn cool.",
+  "img": "pwc",
+  "mins": 4,
+  "t": 1796038680549,
+  "title": "Cool-weather PWC riding: how to keep the season going"
+ },
+ {
   "id": "2026-11-29-cold-water-late-season-safety",
   "boat": "Jon / aluminum",
   "body": [
