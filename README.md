@@ -1,30 +1,25 @@
 # Dropline
 
-A members' marketplace for buying and selling boats anywhere in the US, from bass lakes to blue water.
+Domains, web hosting, WordPress hosting, professional email and SSL for people and small businesses across the USA. Customers search and check out through our GoDaddy reseller storefront (plid 602914).
 
 ## What's here
 
 - `index.html`: the whole site (layout, styles and scripts in one file)
-- `photos/`: free photos from [Unsplash](https://unsplash.com), credited on the page
-- `articles.json`: the Boat talks articles shown on the static site
-- `.nojekyll`: tells GitHub Pages to serve the files as they are
+- `articles.json`: the guides shown in the Learn section
+- `favicon.ico`, `dropline-icon.svg`, `apple-touch-icon.png`: site icons
+- `robots.txt`, `sitemap.xml`, `google22e9dd377447a408.html`: search engine files
+- `.cpanel.yml`: copies the site files to dropline.us when cPanel deploys this repo
 
-## Deploying with GitHub Pages
+## How buying works
 
-1. In this repo, go to **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, the branch to **main** and the folder to **/ (root)**, then click **Save**.
-3. After a minute or two the site is live at `https://peakfithub.github.io/dropline/`.
+The site uses the GoDaddy reseller Storefront API (`https://www.secureserver.net/api/v1/`):
 
-GitHub Pages on a private repository needs a paid GitHub plan (Pro, Team or Enterprise). On a free plan, make the repository public first.
+- live domain search: `domains/602914/?q=<name>`
+- product catalog: `catalog/602914/products`
+- add to cart: a form POST to `cart/602914/?redirect=true`, which redirects to checkout
 
-## What works on GitHub Pages
+Store settings (reseller ID, store links, phone and email) are in the `CONFIG` block at the top of the script in `index.html`.
 
-- Browse and search, with boat type, make and model dropdowns, location filters and the boat-type photo tiles
-- Boat talks articles from `articles.json`
-- Sample listings
+## Adding a guide
 
-Member accounts, posting listings, chat, Dock talk and saved boats rely on the live database on claude.ai, so on GitHub Pages the site shows sample data for those. Making them work here needs a backend (for example Supabase or Firebase) for sign-in and storage.
-
-## Adding articles
-
-Add an entry to `articles.json` with these fields: `id`, `title`, `excerpt`, `cat`, `date`, `t` (sort time in ms), `mins`, `img` (optional photo key), `boat`, `color`, and `body` (an array of `p`, `h`, `tip`, `ul` and `ol` blocks).
+Add an entry to `articles.json` with `id`, `title`, `excerpt`, `cat`, `date`, `mins`, `img`, `img_alt`, `credit` and `body` (blocks of type `p`, `h`, `tip`, `ul`, `ol` and `cta`). Product links inside text use `[label](#hosting)`, with targets `#top`, `#transfer`, `#hosting`, `#wordpress` and `#shop`.
