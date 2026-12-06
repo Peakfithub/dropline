@@ -1,0 +1,10 @@
+# Pretty addresses for member websites: /s/name -> /s/index.php?n=name
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([A-Za-z0-9-]+)/?$ index.php?n=$1 [L,QSA]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  ErrorDocument 404 /s/index.php
+</IfModule>

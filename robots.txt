@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /account/
+Disallow: /admin/
+Disallow: /app/
 
 Sitemap: https://dropline.us/sitemap.xml
