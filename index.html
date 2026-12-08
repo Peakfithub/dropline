@@ -362,7 +362,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <section class="gut band" id="help"><div class="wrap">
 <div class="helpbox"><div><h2>Need a hand? Talk to a real person.</h2><p class="lede" style="color:var(--ink);opacity:.8">Our team can help you pick a plan, move a site or point your domain. Choose whichever is easiest.</p></div>
-<div class="ways"><div class="way"><b>Call us</b><span id="helpPhone"></span></div><div class="way"><b>Email</b><span id="helpEmail"></span></div><div class="way"><b>Your account</b><a class="btn dark" data-store="login" href="#" style="min-height:40px;padding:0 18px">Sign in</a></div></div></div>
+<div class="ways"><div class="way"><b>Call us</b><a id="helpPhone" href="#help"></a></div><div class="way"><b>Email</b><span id="helpEmail"></span></div><div class="way"><b>Your account</b><a class="btn dark" data-store="login" href="#" style="min-height:40px;padding:0 18px">Sign in</a></div></div></div>
 <div style="margin-top:48px" class="split"><div><h2>Questions</h2><p class="lede">Can't find your answer? Call or email us and we'll help.</p></div><div>
 <details><summary>Can I move my existing website to Dropline?</summary><p>Yes. Choose a hosting plan, then contact us with your current host's details and we'll help you plan the move of your files, databases and email.</p></details>
 <details><summary>How do I transfer a domain?</summary><p>Unlock the domain at your current registrar, get its authorization (EPP) code, then enter the domain in the Transfer box above and follow the steps at checkout.</p></details>
@@ -393,7 +393,7 @@ const CONFIG={
   cart:"https://cart.secureserver.net/?plid=602914",
   signin:"https://sso.secureserver.net/?plid=602914",
   email:"support@dropline.us",
-  phone:"(555) 014-2280",
+  phone:"(480) 624-2500",
   promo:"Search a domain, add hosting and email, and check out in one secure cart.",
   popular:[[".com","The most recognized"],[".us","For US people and businesses"],[".net","Tech and networks"],[".org","Nonprofits and communities"],[".co","Short and modern"],[".online","Fresh and easy to get"]],
   /* Fallback plan cards, shown only if the live catalog can't load (prices are examples) */
@@ -418,7 +418,7 @@ const links={login:CONFIG.signin,cart:CONFIG.cart,store:CONFIG.storeHome,support
 const url=k=>links[k]||CONFIG.storeHome;
 document.querySelectorAll("[data-store]").forEach(a=>a.href=url(a.dataset.store));
 $("#loginBtn").href=url("login");$("#cartBtn").href=url("cart");
-$("#navPhone").textContent=CONFIG.phone;$("#helpPhone").textContent=CONFIG.phone;$("#helpEmail").textContent=CONFIG.email;
+const TEL="tel:+1"+CONFIG.phone.replace(/\D/g,"");["#navPhone","#helpPhone"].forEach(id=>{const el=$(id);el.textContent=CONFIG.phone;el.href=TEL});$("#helpEmail").textContent=CONFIG.email;
 $("#promo").innerHTML=esc(CONFIG.promo)+' <a href="#top">Search now</a>';
 $("#yr").textContent=new Date().getFullYear();
 $("#tplid").value=CONFIG.plid;$("#tform").action="https://www.secureserver.net/products/domain-transfer";
