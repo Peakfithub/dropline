@@ -1,0 +1,58 @@
+name: Deploy dropline.us
+
+# Uploads the site to hosting.com by FTP every time something lands on main
+# (and when you click "Run workflow" on the Actions tab).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-dropline
+  cancel-in-progress: false
+
+env:
+  # Folder on the FTP account that is the dropline.us website. "./" when the FTP
+  # account opens in /home/rvspalsh/dropline.us. Override with a repository
+  # variable named FTP_SERVER_DIR (for example "./dropline.us/").
+  SERVER_DIR: ${{ vars.FTP_SERVER_DIR || './' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the latest files
+        uses: actions/checkout@v4
+
+      - name: Make sure the FTP folder is the dropline.us website
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          dir="${SERVER_DIR#./}"; dir="${dir%/}"; [ -n "$dir" ] && dir="$dir/"
+          listing=$(curl -sS --list-only --netrc-file <(printf 'machine %s login %s password %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD") "ftp://$FTP_SERVER/$dir")
+          echo "$listing" | head -40
+          if ! echo "$listing" | grep -qx 'google22e9dd377447a408.html'; then
+            echo "::error::The FTP folder '$SERVER_DIR' does not look like the dropline.us website (google22e9dd377447a408.html not found). Set the repository variable FTP_SERVER_DIR to the right folder, for example ./dropline.us/"
+            exit 1
+          fi
+
+      - name: Upload to dropline.us
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ env.SERVER_DIR }}
+          # Only files this workflow uploaded are ever removed; members' photos in uploads/ are never touched.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .cpanel.yml
+            .nojekyll
+            README.md
