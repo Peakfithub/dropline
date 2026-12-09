@@ -31,5 +31,5 @@ function page_head($title, $area = 'account', $user = null, $wide = false) {
 }
 
 function page_foot() {
-    echo '</main><footer class="foot"><a href="/">dropline.us</a><a href="/#learn">Articles</a><a href="/#help">Help</a></footer></body></html>';
+    echo '</main><footer class="foot"><a href="/">dropline.us</a><a href="/#learn">Pro Tips</a><a href="/#help">Help</a></footer></body></html>';
 }
