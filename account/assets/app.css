@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 /* Dropline member area, editor and owner dashboard */
 :root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#111;--mute:#555b66;--line:#dfe3ea;--blue:#2563eb;--blue2:#1d4ed8;--cyan:#22d3ee;--black:#111;--ok:#127a46;--red:#c0262d;--t1:#e0ecff}
 *{box-sizing:border-box;min-width:0}
@@ -35,8 +36,8 @@ textarea{resize:vertical}
 input:disabled{background:#f1f3f6;color:var(--mute)}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .addr{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
-.addr span{padding:0 4px 0 12px;color:var(--mute);font-weight:500;white-space:nowrap}
-.addr input{border:0;padding-left:0}
+.addr span{flex:none;padding:0 4px 0 12px;color:var(--mute);font-weight:500;white-space:nowrap}
+.addr input{border:0;padding-left:0;flex:1;min-width:0}
 .flash{padding:12px 16px;border-radius:12px;margin:0 0 18px;background:#dcfce7;color:#14532d;font-weight:600}.flash.err{background:#fee2e2;color:#7f1d1d}
 /* auth */
 .auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:start;max-width:960px;margin:0 auto}
