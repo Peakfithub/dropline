@@ -4,4 +4,4 @@ deployment:
     - export DEPLOYPATH=/home/rvspalsh/dropline.us/
     - /bin/rm -rf $DEPLOYPATH/photos
     - /bin/cp index.html articles.json robots.txt sitemap.xml google22e9dd377447a408.html favicon.ico dropline-icon.svg apple-touch-icon.png $DEPLOYPATH
-    - /bin/cp -R app account admin s $DEPLOYPATH
+    - /bin/cp -R app account admin s img $DEPLOYPATH

@@ -182,7 +182,17 @@ footer a:hover{color:#fff;text-decoration:underline}
 .bticks li{padding-left:28px;position:relative}
 .bticks li::before{content:"";position:absolute;left:3px;top:7px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
 .bld-btns{display:flex;flex-wrap:wrap;gap:10px}
-.bld-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(15,23,42,.25))}
+.bld-art{position:relative;padding-bottom:22%}
+.shot{margin:0;border-radius:14px;overflow:hidden;background:#0f172a;box-shadow:0 18px 40px rgba(15,23,42,.28);border:1px solid rgba(15,23,42,.12)}
+.shot img{display:block;width:100%;height:auto;background:#f4f6fa}
+.shot-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#1e293b}
+.shot-bar i{width:9px;height:9px;border-radius:50%;background:#f87171}.shot-bar i:nth-child(2){background:#fbbf24}.shot-bar i:nth-child(3){background:#34d399}
+.shot-bar span{margin-left:10px;flex:1;max-width:260px;font:500 11px Inter,sans-serif;color:#cbd5e1;background:#0f172a;border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot figcaption{font:600 13px Inter,sans-serif;color:#e2e8f0;background:#0f172a;padding:9px 14px}
+.shot-ed figcaption{padding-left:52%;text-align:right}
+.shot-dash{position:absolute;left:-6%;bottom:0;width:56%}
+.shot-dash .shot-bar{height:22px}.shot-dash .shot-bar i{width:7px;height:7px}.shot-dash .shot-bar span{font-size:10px;padding:2px 10px}
+@media(max-width:899px){.bld-art{padding-bottom:0;display:grid;gap:18px}.shot-dash{position:static;width:100%}.shot-ed figcaption{padding-left:14px;text-align:left}}
 @media(max-width:899px){.bld{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .filters button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
@@ -281,34 +291,10 @@ footer a:hover{color:#fff;text-decoration:underline}
 <div class="bld-btns"><a class="btn blue" href="/account/?a=signup">Create a free website</a><a class="btn line" href="/account/">Member login</a></div>
 <p class="note">Free plan: 1 website with a small "Made with Dropline" badge. No credit card needed.</p>
 </div>
-<div class="bld-art" aria-hidden="true"><svg viewBox="0 0 560 440" preserveAspectRatio="xMidYMid meet">
-<rect x="10" y="14" width="540" height="412" rx="22" fill="#0f172a"/>
-<rect x="10" y="14" width="540" height="40" rx="22" fill="#1e293b"/><rect x="10" y="40" width="540" height="14" fill="#1e293b"/>
-<circle cx="38" cy="34" r="6" fill="#f87171"/><circle cx="58" cy="34" r="6" fill="#fbbf24"/><circle cx="78" cy="34" r="6" fill="#34d399"/>
-<rect x="390" y="23" width="70" height="22" rx="11" fill="#fff" opacity=".9"/><rect x="468" y="23" width="70" height="22" rx="11" fill="#2563eb"/>
-<text x="503" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff">Publish</text>
-<text x="425" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#0f172a">Preview</text>
-<rect x="26" y="70" width="150" height="340" rx="14" fill="#1e293b"/>
-<g fill="#334155"><rect x="40" y="86" width="122" height="44" rx="9"/><rect x="40" y="140" width="122" height="44" rx="9"/><rect x="40" y="194" width="122" height="44" rx="9"/><rect x="40" y="248" width="122" height="44" rx="9"/></g>
-<rect x="40" y="86" width="122" height="44" rx="9" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
-<g fill="#94a3b8"><rect x="52" y="98" width="60" height="7" rx="3.5"/><rect x="52" y="152" width="74" height="7" rx="3.5"/><rect x="52" y="206" width="52" height="7" rx="3.5"/><rect x="52" y="260" width="66" height="7" rx="3.5"/></g>
-<g fill="#cbd5e1"><rect x="52" y="112" width="90" height="6" rx="3"/><rect x="52" y="166" width="80" height="6" rx="3"/><rect x="52" y="220" width="94" height="6" rx="3"/><rect x="52" y="274" width="70" height="6" rx="3"/></g>
-<g><circle cx="58" cy="318" r="10" fill="#2563eb"/><circle cx="84" cy="318" r="10" fill="#2f7d4f"/><circle cx="110" cy="318" r="10" fill="#e2552d"/><circle cx="136" cy="318" r="10" fill="#c8326e"/></g>
-<circle cx="58" cy="318" r="14" fill="none" stroke="#fff" stroke-width="2"/>
-<rect x="40" y="350" width="122" height="40" rx="20" fill="#2563eb"/><text x="101" y="375" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#fff">+ Add section</text>
-<rect x="190" y="70" width="344" height="340" rx="14" fill="#fff"/>
-<rect x="190" y="70" width="344" height="150" rx="14" fill="#e0ecff"/><rect x="190" y="200" width="344" height="20" fill="#e0ecff"/>
-<rect x="210" y="96" width="150" height="16" rx="8" fill="#0f172a"/><rect x="210" y="120" width="120" height="16" rx="8" fill="#0f172a"/>
-<rect x="210" y="148" width="130" height="8" rx="4" fill="#64748b"/><rect x="210" y="164" width="100" height="8" rx="4" fill="#64748b"/>
-<rect x="210" y="184" width="84" height="24" rx="12" fill="#2563eb"/>
-<rect x="380" y="92" width="134" height="110" rx="12" fill="#2563eb"/><rect x="380" y="92" width="134" height="110" rx="12" fill="url(#bldg)"/>
-<defs><linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
-<g fill="#f1f5f9" stroke="#e2e8f0"><rect x="210" y="240" width="96" height="80" rx="10"/><rect x="318" y="240" width="96" height="80" rx="10"/><rect x="426" y="240" width="88" height="80" rx="10"/></g>
-<g fill="#2563eb"><rect x="222" y="254" width="50" height="8" rx="4"/><rect x="330" y="254" width="50" height="8" rx="4"/><rect x="438" y="254" width="46" height="8" rx="4"/></g>
-<g fill="#94a3b8"><rect x="222" y="272" width="70" height="6" rx="3"/><rect x="222" y="284" width="60" height="6" rx="3"/><rect x="330" y="272" width="70" height="6" rx="3"/><rect x="330" y="284" width="56" height="6" rx="3"/><rect x="438" y="272" width="62" height="6" rx="3"/><rect x="438" y="284" width="50" height="6" rx="3"/></g>
-<rect x="210" y="338" width="304" height="52" rx="12" fill="#0f172a"/><rect x="230" y="358" width="120" height="10" rx="5" fill="#fff"/><rect x="420" y="352" width="78" height="24" rx="12" fill="#22d3ee"/>
-<g transform="translate(330 196)"><path d="M0 0l0 30l8-8l6 14l6-3l-6-13l11 0z" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/></g>
-</svg></div>
+<div class="bld-art">
+<figure class="shot shot-ed"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>dropline.us/account/builder</span></div><img src="/img/builder-editor.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Dropline website editor: settings, colors and fonts on the left, and a live preview of a landscaping website on the right"><figcaption>Edit on the left, watch your site update live</figcaption></figure>
+<figure class="shot shot-dash"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>dropline.us/account</span></div><img src="/img/builder-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Dropline member dashboard showing a draft website with Edit website and Preview buttons"><figcaption>Your member dashboard</figcaption></figure>
+</div>
 </div></section>
 
 <section class="gut band" id="deals"><div class="wrap deals">
