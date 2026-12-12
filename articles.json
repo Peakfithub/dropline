@@ -666,5 +666,331 @@
    "name": "Taylor Vick",
    "url": "https://unsplash.com/@tvick?utm_source=dropline&utm_medium=referral"
   }
+ },
+ {
+  "id": "wordpress-first-settings",
+  "cat": "WordPress",
+  "title": "Your first hour with WordPress: settings to change before you publish",
+  "excerpt": "A fresh WordPress install works, but a few default settings are not right for a business site. Here is what to change on day one.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Installing WordPress takes a few minutes. Before you start writing pages, spend an hour on the settings. Most of these are much easier to change now than after your site has content, visitors and search engine listings."
+   },
+   {
+    "type": "h",
+    "text": "Get the basics right in Settings, General"
+   },
+   {
+    "type": "p",
+    "text": "Set your site title to your business name, and replace or clear the tagline so it describes what you do. Then pick your timezone. Choose a city, such as Chicago or New York, rather than a UTC offset, so daylight saving time is handled for you. Scheduled posts and form timestamps depend on it."
+   },
+   {
+    "type": "h",
+    "text": "Switch to readable links"
+   },
+   {
+    "type": "p",
+    "text": "A new install uses Plain permalinks, which produce addresses like yoursite.com/?p=123. Under Settings, Permalinks, choose Post name instead, so a page lives at yoursite.com/services. Do this before you publish. Changing it later breaks links people have already shared unless you set up redirects."
+   },
+   {
+    "type": "h",
+    "text": "Clear out the sample content"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Delete the \"Hello world!\" post and its sample comment.",
+     "Delete the Sample Page, or rewrite it as your About page.",
+     "Remove themes you are not using, but keep one default theme as a fallback in case your main theme has a problem.",
+     "Delete plugins you installed to try out and decided against. Deactivated plugins can still be a security risk if they fall out of date."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Hosting built for WordPress",
+    "text": "Get WordPress installed and ready, with updates and backups handled for you.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "See WordPress hosting"
+     },
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Decide how comments should work"
+   },
+   {
+    "type": "p",
+    "text": "Most business sites do not need comments, and open comment forms attract spam. Under Settings, Discussion, turn off comments on new posts if you do not plan to use them. If you do want them, require approval before a comment appears."
+   },
+   {
+    "type": "h",
+    "text": "Lock down your login"
+   },
+   {
+    "type": "p",
+    "text": "Use a long, unique password for your administrator account and store it in a password manager. Avoid a username like \"admin\". Under Users, Profile, set a display name so your posts do not show your login name. If several people help with the site, give each one their own account with the lowest role they need, such as Editor or Author."
+   },
+   {
+    "type": "tip",
+    "text": "While you build, you can check \"Discourage search engines from indexing this site\" under Settings, Reading. Write yourself a reminder to uncheck it on launch day. Forgetting is one of the most common reasons a new site never shows up in search."
+   },
+   {
+    "type": "h",
+    "text": "Plan for updates"
+   },
+   {
+    "type": "p",
+    "text": "WordPress, themes and plugins all receive updates, many of them security fixes. On the Plugins screen you can turn on automatic updates plugin by plugin. Check Tools, Site Health every few weeks too: it flags outdated software and settings that need attention."
+   },
+   {
+    "type": "cta",
+    "title": "Start your WordPress site",
+    "text": "Pick a domain and a WordPress plan, and work through these settings in your first hour.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "Get WordPress hosting"
+     },
+     {
+      "to": "#top",
+      "label": "Find your domain"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-12",
+  "mins": 2,
+  "img": "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A laptop on a desk showing a website analytics dashboard",
+  "credit": {
+   "name": "path digital",
+   "url": "https://unsplash.com/@pathdigital?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "spot-fake-domain-renewal-notices",
+  "cat": "SSL & security",
+  "title": "Fake domain renewal notices: how to spot them and what to do",
+  "excerpt": "Scammers send official-looking emails and letters warning that your domain is about to expire. Here is how to tell them apart from the real thing.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Once you register a domain, you will probably start getting renewal warnings from companies you have never dealt with. Some are phishing emails that steal card details. Others are paper letters designed to trick you into moving your domain to a more expensive company. Both rely on the same thing: you not being sure who your real registrar is."
+   },
+   {
+    "type": "h",
+    "text": "What these scams look like"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An email saying your domain expires soon and your website and email will stop working unless you act now.",
+     "A link to a page that shows your real domain, registrar and expiry date. That looks convincing, but much of it comes from public domain records.",
+     "Countdown timers, a special price that expires in minutes, or a warning that your domain will be sold to someone else.",
+     "A letter in the mail that looks like an invoice, but signs you up to transfer the domain to a different company if you pay it. This is often called domain slamming.",
+     "Invoices for \"search engine submission\" or listing services that have nothing to do with keeping your domain."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Warning signs to check"
+   },
+   {
+    "type": "p",
+    "text": "Look at who sent the message. A real notice comes from your registrar's own domain, not a free email address or a company name you do not recognize. Real notices also do not need you to act within minutes. If the message asks you to pay somewhere other than your existing account, treat it as a scam until you have proved otherwise."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Keep your domains in one place",
+    "text": "Manage renewals, auto-renew and contact details from a single Dropline account.",
+    "links": [
+     {
+      "to": "#transfer",
+      "label": "Transfer a domain"
+     },
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "How to check safely"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Do not click links in the message or call numbers printed in it.",
+     "Open your registrar's site from a bookmark or by typing the address yourself.",
+     "Sign in and look up the real expiry date and renewal price.",
+     "Renew there if you need to, and delete or shred the notice."
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "Turn on auto-renew and keep the card on file current. When you know your domain renews itself, an urgent expiry warning is much easier to ignore."
+   },
+   {
+    "type": "h",
+    "text": "Make yourself a harder target"
+   },
+   {
+    "type": "p",
+    "text": "Keep the contact email on your domain up to date, because that is where genuine reminders go. Registrars must send reminders before a domain like a .com expires, so check that mail rather than filtering it away. Turn on two-factor authentication for your registrar account, and keep the domain locked so it cannot be transferred without your approval."
+   },
+   {
+    "type": "h",
+    "text": "If you already paid"
+   },
+   {
+    "type": "p",
+    "text": "Call your bank or card issuer right away using the number on the back of your card. Ask them to block the card and watch for further charges. If you shared your registrar password, change it and turn on two-factor authentication. Then check your domain's contact details and DNS settings for changes you did not make. Expect follow-up calls or emails, and do not trust contact you did not start."
+   },
+   {
+    "type": "cta",
+    "title": "Know exactly where your domain lives",
+    "text": "Bring your domains together so renewals and settings are easy to check.",
+    "links": [
+     {
+      "to": "#transfer",
+      "label": "Transfer your domain"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-12",
+  "mins": 2,
+  "img": "https://images.unsplash.com/photo-1649019489428-70f505daacd6?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A worn white envelope against a dark background",
+  "credit": {
+   "name": "Valeria Reverdo",
+   "url": "https://unsplash.com/@lereverdo?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "website-launch-checklist",
+  "cat": "Getting started",
+  "title": "Website launch checklist: what to test before you tell anyone",
+  "excerpt": "A short list of checks that catches the most common launch-day problems, from broken forms to sites that search engines cannot see.",
+  "body": [
+   {
+    "type": "p",
+    "text": "You have built the site and you are ready to announce it. Before you post the link, set aside an hour to go through it as a visitor would. Small problems are easy to fix now and embarrassing once customers find them."
+   },
+   {
+    "type": "h",
+    "text": "Your address works every way people type it"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Try yoursite.com, www.yoursite.com, and both with http:// in front. All of them should land on the same secure https:// page.",
+     "Look for the padlock on every page, not only the home page. A missing padlock often means an image or script is still loading over http.",
+     "Check that your old site, a parking page or a \"coming soon\" page is no longer showing."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Test it on a phone"
+   },
+   {
+    "type": "p",
+    "text": "Many visitors will see your site on a phone first. Open every page on your own phone. Check that text is readable without zooming, buttons are easy to tap, menus open and close, and your phone number starts a call when tapped."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Still building?",
+    "text": "Make a site with the free website builder, or choose hosting for your own design.",
+    "links": [
+     {
+      "to": "#builder",
+      "label": "Try the website builder"
+     },
+     {
+      "to": "#hosting",
+      "label": "See hosting plans"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Every form and link does its job"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Submit each contact or quote form and confirm the message arrives. Check your spam folder too.",
+     "Click every link in the menu and footer, and every button.",
+     "If you take payments or bookings, place a real test order and refund it.",
+     "Send an email from your business address to a personal account to make sure it is delivered."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "The details customers rely on"
+   },
+   {
+    "type": "p",
+    "text": "Read your phone number, address, hours and prices one more time, and make sure they match your Google Business Profile and social pages. If your site collects personal information, through a form or analytics, add a privacy policy. Some states, including California, require one when you collect personal information from their residents."
+   },
+   {
+    "type": "tip",
+    "text": "Ask someone who has not seen the site to find your phone number and send you a message through it. Watch where they get stuck."
+   },
+   {
+    "type": "h",
+    "text": "Let search engines in"
+   },
+   {
+    "type": "p",
+    "text": "Make sure your site is not set to hide from search engines, a common leftover from the building stage. Give each page a clear, unique title. Then add your site to Google Search Console and Bing Webmaster Tools and submit your sitemap, so they know your pages exist."
+   },
+   {
+    "type": "h",
+    "text": "Plan for after launch"
+   },
+   {
+    "type": "p",
+    "text": "Confirm that backups are running and that you know how to restore one. Note when your domain, hosting and SSL renew, and turn on auto-renew so nothing lapses."
+   },
+   {
+    "type": "cta",
+    "title": "Ready to launch?",
+    "text": "Get the domain, hosting and email you need in one place.",
+    "links": [
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     },
+     {
+      "to": "#hosting",
+      "label": "Get web hosting"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-12",
+  "mins": 2,
+  "img": "https://images.unsplash.com/photo-1754548930574-6a995e5eb5a7?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A stylus ticking off items on a digital checklist on a tablet",
+  "credit": {
+   "name": "Jakub Żerdzicki",
+   "url": "https://unsplash.com/@jakubzerdzicki?utm_source=dropline&utm_medium=referral"
+  }
  }
 ]
