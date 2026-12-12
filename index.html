@@ -517,6 +517,8 @@ async function search(raw){
 }
 $("#sform").addEventListener("submit",e=>{e.preventDefault();search($("#q").value)});
 $("#sform2").addEventListener("submit",e=>{e.preventDefault();const v=$("#q2").value;$("#q").value=v;search(v)});
+/* Links like dropline.us/?domain=yourname (used by the Dropline ad) start a search right away */
+{const pd=(new URLSearchParams(location.search).get("domain")||"").slice(0,80);if(pd){$("#q").value=pd;search(pd)}}
 /* ===== Hamburger menu ===== */
 {
   const bt=$("#burger"),mn=$("#mnav");
