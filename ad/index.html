@@ -90,6 +90,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (min-width:330px) and (min-height:270px) and (max-aspect-ratio:3/1){h2{font-size:25px}p{font-size:14px}}
 
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.imgslide{z-index:2}.ad.imgonly .top{position:absolute;z-index:3;left:0;right:0;pointer-events:none}.ad.imgonly .top a{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -143,28 +144,50 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </div>
 <script>
 (function(){
-  var slides=[].slice.call(document.querySelectorAll(".slide")),dots=document.getElementById("dots"),ad=document.getElementById("ad");
-  var i=0,timer=null,paused=false,DELAY=5000;
-  slides.forEach(function(s,n){
-    var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show slide "+(n+1));
-    b.addEventListener("click",function(){go(n);restart()});dots.appendChild(b);
-  });
+  var ad=document.getElementById("ad"),box=document.getElementById("slides"),dots=document.getElementById("dots");
+  var slides=[],i=0,timer=null,paused=false,DELAY=5000;
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function setup(){
+    slides=[].slice.call(box.querySelectorAll(".slide"));dots.innerHTML="";i=0;
+    slides.forEach(function(s,n){
+      s.classList.toggle("on",n===0);if(s.dataset.name!==undefined)s.setAttribute("aria-label",(n+1)+" of "+slides.length+(s.dataset.name?": "+s.dataset.name:""));
+      var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show slide "+(n+1));
+      b.addEventListener("click",function(){go(n);restart()});dots.appendChild(b);
+    });
+    dots.hidden=slides.length<2;go(0);restart();
+  }
   function go(n){
+    if(!slides.length)return;
     slides[i].classList.remove("on");slides[i].setAttribute("aria-hidden","true");
     i=(n+slides.length)%slides.length;
     slides[i].classList.add("on");slides[i].removeAttribute("aria-hidden");
     [].forEach.call(dots.children,function(d,k){d.setAttribute("aria-current",k===i?"true":"false")});
-    slides.forEach(function(s,k){[].forEach.call(s.querySelectorAll("a,button,input"),function(el){el.tabIndex=k===i?0:-1})});
+    slides.forEach(function(s,k){if(k!==i)s.setAttribute("aria-hidden","true");[].forEach.call(s.querySelectorAll("a,button,input"),function(el){el.tabIndex=k===i?0:-1})});
   }
-  function restart(){clearInterval(timer);if(!paused)timer=setInterval(function(){go(i+1)},DELAY)}
+  function restart(){clearInterval(timer);if(!paused&&slides.length>1)timer=setInterval(function(){go(i+1)},DELAY)}
   /* Pause while the visitor is pointing at, or typing in, the ad */
   ad.addEventListener("mouseenter",function(){paused=true;clearInterval(timer)});
   ad.addEventListener("mouseleave",function(){paused=false;restart()});
   ad.addEventListener("focusin",function(){paused=true;clearInterval(timer)});
   ad.addEventListener("focusout",function(){if(!ad.contains(document.activeElement)){paused=false;restart()}});
   document.addEventListener("visibilitychange",function(){if(document.hidden)clearInterval(timer);else restart()});
-  slides.forEach(function(s,k){if(k)s.setAttribute("aria-hidden","true")});
-  go(0);restart();
+  setup();
+  /* Slides placed in the owner dashboard (/admin/?a=ads, "Rotating Dropline ad") replace the standard ones */
+  var ICON='<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="7" width="42" height="34" rx="8" fill="#1e3a8a"/><path d="M14 30l7-8 6 6 4-4 6 6" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="3" fill="#fff"/></svg>';
+  function slideHtml(a){
+    var href=a.href?new URL(a.href,location.href).href:"",tgt=' target="_blank" rel="sponsored noopener"';
+    if(a.kind==="image"&&a.image){
+      var img='<img src="'+esc(new URL(a.image,location.href).href)+'" alt="'+esc(a.alt||"Advertisement")+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
+      return '<div class="slide imgslide" role="group" aria-roledescription="slide" data-name="'+esc(a.alt||"Ad")+'" style="padding:0">'+(href?'<a href="'+esc(href)+'"'+tgt+' style="position:absolute;inset:0">'+img+'</a>':img)+'</div>';
+    }
+    return '<div class="slide" role="group" aria-roledescription="slide" data-name="'+esc(a.title)+'"><div class="row">'+ICON+'</div>'
+      +'<div class="tx"><h2>'+esc(a.title)+'</h2>'+(a.body?'<p>'+esc(a.body)+'</p>':'')+'</div>'
+      +(href&&a.button?'<a class="btn" href="'+esc(href)+'"'+tgt+'>'+esc(a.button)+'</a>':(href?'<a class="btn" href="'+esc(href)+'"'+tgt+'>Learn more</a>':''))+'</div>';
+  }
+  if(window.fetch)fetch("/ads.php?p=rotator",{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(d){
+    var list=(d&&d.rotator)||[];if(!list.length)return;
+    box.innerHTML=list.map(slideHtml).join("");ad.classList.toggle("imgonly",list.every(function(a){return a.kind==="image"&&a.image}));setup();
+  }).catch(function(){});
 })();
 </script>
 </body>

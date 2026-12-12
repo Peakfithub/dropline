@@ -238,5 +238,6 @@ function setup_code() {
 }
 
 require_once __DIR__ . '/sites.php';
+require_once __DIR__ . '/ads.php';
 require_once __DIR__ . '/render.php';
 require_once __DIR__ . '/layout.php';

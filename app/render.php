@@ -80,7 +80,7 @@ function render_site($site, $opts = []) {
     $badgeHtml = $badge ? '<a class="dl-badge" href="https://dropline.us/?ref=badge#builder" target="_blank" rel="noopener">Made with <b>Dropline</b></a>' : '';
     $fontHead = "'" . $f['head'] . "', system-ui, sans-serif";
     $fontBody = "'" . $f['body'] . "', system-ui, sans-serif";
-    $css = ':root{--bg:' . $t['bg'] . ';--ink:' . $t['ink'] . ';--muted:' . $t['muted'] . ';--accent:' . $t['accent'] . ';--accent2:' . $t['accent2'] . ';--band:' . $t['band'] . ';--dark:' . $t['dark'] . '}'
+    $css = member_ad_css() . ':root{--bg:' . $t['bg'] . ';--ink:' . $t['ink'] . ';--muted:' . $t['muted'] . ';--accent:' . $t['accent'] . ';--accent2:' . $t['accent2'] . ';--band:' . $t['band'] . ';--dark:' . $t['dark'] . '}'
         . '*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ' . $fontBody . '}'
         . 'h1,h2,h3{font-family:' . $fontHead . ';line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}h1{font-size:clamp(34px,6vw,60px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px}p{margin:0 0 1em}a{color:var(--accent)}img{max-width:100%;display:block}'
         . '.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}.narrow{max-width:760px}.muted{color:var(--muted)}'
@@ -103,6 +103,7 @@ function render_site($site, $opts = []) {
         . '<style>' . $css . '</style></head><body>'
         . '<header class="top"><div class="wrap"><a class="brand" href="#">' . h($site['title']) . '</a><nav>' . $nav . '</nav></div></header>'
         . '<main>' . $body . '</main>'
+        . (($opts['mode'] ?? 'live') === 'live' && $badge ? member_ad_html() : '')
         . '<footer><div class="wrap"><span>© ' . date('Y') . ' ' . h($site['title']) . '</span>' . ($site['tagline'] !== '' ? '<span>' . h($site['tagline']) . '</span>' : '') . '</div></footer>'
         . $badgeHtml . '</body></html>';
 }

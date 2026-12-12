@@ -14,7 +14,7 @@ function page_head($title, $area = 'account', $user = null, $wide = false) {
         $nav = '<a href="/account/">My website</a><a href="/account/?a=settings">Settings</a>'
             . '<form method="post" action="/account/?a=logout" class="inline">' . csrf_field() . '<button class="linkbtn" type="submit">Log out</button></form>';
     } elseif ($user && $area === 'admin') {
-        $nav = '<a href="/admin/">Overview</a><a href="/admin/?a=members">Members</a><a href="/admin/?a=sites">Websites</a>'
+        $nav = '<a href="/admin/">Overview</a><a href="/admin/?a=members">Members</a><a href="/admin/?a=sites">Websites</a><a href="/admin/?a=ads">Ads</a>'
             . '<form method="post" action="/admin/?a=logout" class="inline">' . csrf_field() . '<button class="linkbtn" type="submit">Log out</button></form>';
     }
     $label = $area === 'admin' ? 'Owner dashboard' : 'Website Builder';
