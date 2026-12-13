@@ -320,7 +320,7 @@ a.adtext:hover b{color:var(--blue2)}
 
 .tile .art.ph{height:170px;padding:0;overflow:hidden;background:#0f172a}.tile .art.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.tile:hover .art.ph img{transform:scale(1.05)}
 
-.kit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin:26px 0 34px;box-shadow:0 20px 50px rgba(15,23,42,.08)}
+.kit{display:grid;text-align:left;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin:26px 0 34px;box-shadow:0 20px 50px rgba(15,23,42,.08)}
 .kitpic{position:relative;min-height:440px;background:#0f172a;color:#fff;display:flex}
 .kitpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kitov{position:relative;margin-top:auto;width:100%;padding:100px 28px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:linear-gradient(180deg,rgba(15,23,42,0),rgba(15,23,42,.9) 42%)}
@@ -431,33 +431,23 @@ a.adtext:hover b{color:var(--blue2)}
 <section class="gut band alt" id="hosting"><div class="wrap">
 <div class="head"><div><span class="kick">Web hosting</span><h2>Web hosting that just works</h2><p class="lede">Get online today. Build a bundle with your domain, hosting and add-ons, then check out once. Plans and prices come straight from our store.</p></div>
 <div class="toggle" role="group" aria-label="Billing term"><button type="button" data-term="12" aria-pressed="false">1 year</button><button type="button" data-term="36" aria-pressed="true">3 years</button><button type="button" data-term="1" aria-pressed="false">Monthly</button></div></div>
-<div class="kit" id="kit">
-<div class="kitpic"><img src="https://images.unsplash.com/photo-1765648763990-ad0ee9b546c9?auto=format&fit=crop&w=700&h=900&q=75" alt="Smiling business owner working on her laptop" loading="lazy" width="700" height="900">
-<div class="kitov"><span class="tag">Launch bundle</span><h3>Your domain and hosting in one cart.</h3><ul class="trust"><li>Pick a name and a plan</li><li>Add email or SSL if you need it</li><li>See every price before you pay</li></ul></div>
-<a class="cr" href="https://unsplash.com/@fotografiaeditorial?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: FOTOGRAFÍA EDITORIAL / Unsplash</a></div>
-<form class="kitf" id="kitForm" method="POST" action="#">
-<h3>Build your launch bundle</h3>
-<div class="kstep"><b>1</b><div><label for="kitDomain">Your domain</label>
-<div class="kdom"><input id="kitDomain" placeholder="yourbusiness.com" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="btn dark" id="kitCheck">Check</button></div>
-<p class="kmsg" id="kitDomMsg" aria-live="polite">Optional. Skip this step if you already own a domain.</p></div></div>
-<div class="kstep"><b>2</b><div><span class="klbl" id="kitPlanLbl">Hosting plan</span><div class="kplans" id="kitPlans" role="radiogroup" aria-labelledby="kitPlanLbl"><p class="kmsg">Loading plans from our store…</p></div></div></div>
-<div class="kstep" id="kitAddStep" hidden><b>3</b><div><span class="klbl">Add-ons (optional)</span><div class="kadds" id="kitAdds"></div></div></div>
-<input type="hidden" name="items" id="kitItems" value="[]">
-<div class="ksum"><p id="kitSum" aria-live="polite">Choose a plan or a domain to continue.</p><button class="btn blue" type="submit" id="kitGo" disabled>Add bundle to cart</button></div>
-<p class="kmsg">Not sure which plan fits? Call us at <a href="tel:+14806242500">(480) 624-2500</a>.</p>
-</form></div>
+<div data-kit="host"></div>
 <h3 class="kor">Or add a single plan</h3>
 
 <div class="plans" id="hostPlans"></div>
 </div></section>
 
 <section class="gut band" id="wordpress"><div class="wrap">
-<div class="head"><div><h2>Managed WordPress hosting</h2><p class="lede">Hosting built for WordPress. Add a plan to your cart and check out securely.</p></div></div>
+<div class="head"><div><span class="kick">WordPress</span><h2>Managed WordPress hosting</h2><p class="lede">Launch a WordPress site without the setup. Bundle your domain, plan and add-ons, then check out once.</p></div></div>
+<div data-kit="wp"></div>
+<h3 class="kor">Or add a single plan</h3>
 <div class="plans" id="wpPlans"></div>
 </div></section>
 
 <section class="gut band alt" id="shop"><div class="wrap">
-<div class="head"><div><h2>Email, SSL and more</h2><p class="lede">Professional email, security and site tools, ready to add to your cart.</p></div></div>
+<div class="head"><div><span class="kick">Email and security</span><h2>Email, SSL and more</h2><p class="lede">Get email that matches your name and keep your site safe. Bundle what you need and check out once.</p></div></div>
+<div data-kit="shop"></div>
+<h3 class="kor">Or browse everything</h3>
 <div id="shopGrid"></div>
 </div></section>
 
@@ -610,7 +600,7 @@ function renderCatalog(list){
     if(/wordpress/.test(t))wp.push(p);
     else if(/hosting|cpanel|plesk/.test(t)&&!/vps|dedicated|reseller|server/.test(t))host.push(p);
     else rest.push(p)});
-  live=true;document.dispatchEvent(new CustomEvent("dl:catalog",{detail:{host,rest}}));document.querySelectorAll(".toggle").forEach(x=>x.hidden=true);
+  live=true;document.dispatchEvent(new CustomEvent("dl:catalog",{detail:{host,wp,rest}}));document.querySelectorAll(".toggle").forEach(x=>x.hidden=true);
   $("#hostPlans").innerHTML=host.length?host.map(pcard).join(""):storeCard("Web hosting","See all hosting plans in our store.");
   $("#wpPlans").innerHTML=wp.length?wp.map(pcard).join(""):storeCard("WordPress hosting","See all WordPress plans in our store.");
   const groups={};rest.forEach(p=>{const g=flatCats(p)[0]||"More products";(groups[g]=groups[g]||[]).push(p)});
@@ -686,35 +676,49 @@ $("#sform").addEventListener("submit",e=>{e.preventDefault();search($("#q").valu
 $("#sform2").addEventListener("submit",e=>{e.preventDefault();const v=$("#q2").value;$("#q").value=v;search(v)});
 /* Links like dropline.us/?domain=yourname (used by the Dropline ad) start a search right away */
 {const pd=(new URLSearchParams(location.search).get("domain")||"").slice(0,80);if(pd){$("#q").value=pd;search(pd)}}
-/* ===== Launch bundle: domain + hosting + add-ons in one cart ===== */
-{const kf=document.getElementById("kitForm");
-if(kf){
- kf.action=CART_POST;
- const K={dom:null,plan:null,adds:new Set(),host:[],extras:[]};
- const dIn=$("#kitDomain"),dMsg=$("#kitDomMsg"),DEF="Optional. Skip this step if you already own a domain.";
- const priceOf=p=>{const s=p.salePrice&&p.salePrice!==p.listPrice?p.salePrice:(p.listPrice||"");return s?esc(s)+(p.term?"/"+esc(p.term):""):"Price shown in cart"};
- const chosen=()=>K.extras.filter(p=>K.adds.has(String(p.id)));
+/* ===== Launch bundles: domain + main product + add-ons in one cart ===== */
+{const U="https://images.unsplash.com/",UT="?utm_source=dropline&utm_medium=referral";
+const KITS={
+ host:{tag:"Launch bundle",head:"Your domain and hosting in one cart.",bul:["Pick a name and a plan","Add email or SSL if you need it","See every price before you pay"],img:"photo-1765648763990-ad0ee9b546c9",alt:"Smiling business owner working on her laptop",by:"FOTOGRAFÍA EDITORIAL",user:"fotografiaeditorial",title:"Build your launch bundle",main:"Hosting plan",none:["No hosting","Domain only"],
+  pick:d=>d.host||[],adds:d=>[d.rest.find(p=>/professional email/i.test(p.title))||d.rest.find(p=>/e-?mail/i.test(p.title)&&!/marketing/i.test(p.title)),d.rest.find(p=>/\bssl\b/i.test(p.title)&&!/setup|managed/i.test(p.title))]},
+ wp:{tag:"WordPress bundle",head:"Launch your WordPress site in one checkout.",bul:["WordPress set up for you","Add a domain, email and backups","See every price before you pay"],img:"photo-1683534239440-3b741f48a7ea",alt:"Woman building her website on a laptop at home",by:"Sweet Life",user:"sweetlifediabetes",title:"Build your WordPress bundle",main:"WordPress plan",none:["No WordPress plan","Domain and add-ons only"],
+  pick:d=>d.wp||[],adds:d=>[d.rest.find(p=>/professional email/i.test(p.title)),d.rest.find(p=>/website backup/i.test(p.title)),d.rest.find(p=>/website security/i.test(p.title))]},
+ shop:{tag:"Business essentials",head:"Look professional and stay protected.",bul:["Email that matches your domain","Padlock and security for your site","One checkout for everything"],img:"photo-1759459981354-f04e725cbe69",alt:"Shop owner serving a customer at a modern counter",by:"Seongjin Park",user:"parkseongjin",title:"Build your business essentials bundle",main:"Business email",none:["No email","Skip email for now"],
+  pick:d=>d.rest.filter(p=>/professional email|365 email/i.test(p.title)),adds:d=>[d.rest.find(p=>/^dv ssl/i.test(p.title)),d.rest.find(p=>/website security/i.test(p.title)),d.rest.find(p=>/website backup/i.test(p.title)),d.rest.find(p=>/seo|search engine/i.test(p.title))]}
+};
+const priceOf=p=>{const s=p.salePrice&&p.salePrice!==p.listPrice?p.salePrice:(p.listPrice||"");return s?esc(s)+(p.term?"/"+esc(p.term):""):"Price shown in cart"};
+const DEF="Optional. Skip this step if you already own a domain.";
+document.querySelectorAll("[data-kit]").forEach(el=>{const C=KITS[el.dataset.kit];if(!C)return;const id="k"+el.dataset.kit;
+ el.innerHTML=`<div class="kit"><div class="kitpic"><img src="${U+C.img}?auto=format&fit=crop&w=700&h=900&q=75" alt="${esc(C.alt)}" loading="lazy" width="700" height="900"><div class="kitov"><span class="tag">${esc(C.tag)}</span><h3>${esc(C.head)}</h3><ul class="trust">${C.bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div><a class="cr" href="https://unsplash.com/@${C.user+UT}" target="_blank" rel="noopener">Photo: ${esc(C.by)} / Unsplash</a></div>
+<form class="kitf" method="POST" action="${esc(CART_POST)}"><h3>${esc(C.title)}</h3>
+<div class="kstep"><b>1</b><div><label for="${id}d">Your domain</label><div class="kdom"><input id="${id}d" class="kdin" placeholder="yourbusiness.com" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="button" class="btn dark kchk">Check</button></div><p class="kmsg kdmsg" aria-live="polite">${DEF}</p></div></div>
+<div class="kstep"><b>2</b><div><span class="klbl" id="${id}l">${esc(C.main)}</span><div class="kplans" role="radiogroup" aria-labelledby="${id}l"><p class="kmsg">Loading options from our store…</p></div></div></div>
+<div class="kstep kaddstep" hidden><b>3</b><div><span class="klbl">Add-ons (optional)</span><div class="kadds"></div></div></div>
+<input type="hidden" name="items" class="kitems" value="[]">
+<div class="ksum"><p class="ksumt" aria-live="polite">Choose an option or a domain to continue.</p><button class="btn blue kgo" type="submit" disabled>Add bundle to cart</button></div>
+<p class="kmsg">Not sure what you need? Call us at <a href="tel:+14806242500">(480) 624-2500</a>.</p></form></div>`;
+ const f=el.querySelector("form"),q=s=>el.querySelector(s),dIn=q(".kdin"),dMsg=q(".kdmsg");
+ const K={dom:null,plan:null,adds:new Set(),list:[],extras:[]};
  const upd=()=>{const items=[],names=[];
   if(K.dom){items.push({id:"domain",domain:K.dom.domain});names.push(K.dom.domain)}
   if(K.plan){items.push({id:String(K.plan.id),quantity:1});names.push(K.plan.title)}
-  chosen().forEach(p=>{items.push({id:String(p.id),quantity:1});names.push(p.title)});
-  $("#kitItems").value=JSON.stringify(items);
-  $("#kitSum").innerHTML=items.length?`<b>${items.length} item${items.length>1?"s":""}:</b> ${esc(names.join(" + "))}`:"Choose a plan or a domain to continue.";
-  $("#kitGo").disabled=!items.length};
- const showPlans=()=>{const box=$("#kitPlans");
-  if(!K.host.length){box.innerHTML=`<p class="kmsg">Plans are loading slowly. <a href="#hostPlans">See hosting plans</a> or add just your domain.</p>`;K.plan=null;upd();return}
-  box.innerHTML=K.host.map((p,i)=>`<label class="kplan"><input type="radio" form="kitNoSend" name="kitplan" value="${esc(String(p.id))}"${i===0?" checked":""}><span><b>${esc(p.title)}</b><em>${priceOf(p)}</em></span></label>`).join("")
-   +`<label class="kplan"><input type="radio" form="kitNoSend" name="kitplan" value=""><span><b>No hosting</b><em>Domain only</em></span></label>`;
-  K.plan=K.host[0];
-  box.querySelectorAll("input").forEach(r=>r.addEventListener("change",()=>{K.plan=K.host.find(p=>String(p.id)===r.value)||null;upd()}));
+  K.extras.forEach(p=>{if(K.adds.has(String(p.id))){items.push({id:String(p.id),quantity:1});names.push(p.title)}});
+  q(".kitems").value=JSON.stringify(items);
+  q(".ksumt").innerHTML=items.length?`<b>${items.length} item${items.length>1?"s":""}:</b> ${esc(names.join(" + "))}`:"Choose an option or a domain to continue.";
+  q(".kgo").disabled=!items.length};
+ const show=()=>{const box=q(".kplans");
+  if(!K.list.length){box.innerHTML=`<p class="kmsg">Options are loading slowly. You can still add just your domain, or <a href="${esc(CONFIG.storeHome)}">visit our store</a>.</p>`;K.plan=null;upd();return}
+  box.innerHTML=K.list.map((p,i)=>`<label class="kplan"><input type="radio" form="kitNoSend" name="${id}p" value="${esc(String(p.id))}"${i===0?" checked":""}><span><b>${esc(p.title)}</b><em>${priceOf(p)}</em></span></label>`).join("")
+   +`<label class="kplan"><input type="radio" form="kitNoSend" name="${id}p" value=""><span><b>${esc(C.none[0])}</b><em>${esc(C.none[1])}</em></span></label>`;
+  K.plan=K.list[0];
+  box.querySelectorAll("input").forEach(r=>r.addEventListener("change",()=>{K.plan=K.list.find(p=>String(p.id)===r.value)||null;upd()}));
   upd()};
  let cseq=0;
- const check=async()=>{const q=normDomain(dIn.value),my=++cseq;K.dom=null;upd();
-  if(!q){dMsg.textContent=DEF;return}
-  const name=q.split(".")[0].replace(/^-+|-+$/g,"");
+ const check=async()=>{const v=normDomain(dIn.value),my=++cseq;K.dom=null;upd();
+  if(!v){dMsg.textContent=DEF;return}
+  const name=v.split(".")[0].replace(/^-+|-+$/g,"");
   if(!name||name.length>63){dMsg.textContent="Use letters, numbers and hyphens, up to 63 characters.";return}
-  const full=q.includes(".")?q:q+".com";
-  dMsg.textContent="Checking "+full+"…";
+  const full=v.includes(".")?v:v+".com";dMsg.textContent="Checking "+full+"…";
   let data=null;
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
    const r=await fetch(CONFIG.api+"domains/"+PL+"/?"+new URLSearchParams({q:full,pageSize:"4"}),{signal:ctl.signal});clearTimeout(tm);if(r.ok)data=await r.json()}catch(e){}
@@ -726,21 +730,20 @@ if(kf){
     dMsg.querySelectorAll(".kalt").forEach(b=>b.addEventListener("click",()=>{const d=alt.find(x=>x.domain===b.dataset.d);if(!d)return;dIn.value=d.domain;K.dom=d;const pr=d.salePrice||d.listPrice;dMsg.innerHTML=`<span class="ok">✓ ${esc(d.domain)}${pr?" · "+esc(pr):""} is in your bundle.</span>`;upd()}))}
   }else{K.dom={domain:full};dMsg.textContent="We couldn't check live availability just now. "+full+" is in your bundle, and our secure checkout confirms it before you pay."}
   upd()};
- $("#kitCheck").addEventListener("click",check);
+ q(".kchk").addEventListener("click",check);
  dIn.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
  dIn.addEventListener("input",()=>{if(K.dom){K.dom=null;upd()}dMsg.textContent=dIn.value.trim()?"Press Check to add this name to your bundle.":DEF});
- kf.addEventListener("submit",e=>{
-  if(dIn.value.trim()&&!K.dom){e.preventDefault();check().then(()=>{if(K.dom){upd();kf.submit()}});return}
-  upd();if($("#kitItems").value==="[]")e.preventDefault()});
- document.addEventListener("dl:catalog",e=>{const d=e.detail||{};K.host=d.host||[];K.extras=[];K.adds.clear();
-  const rest=d.rest||[],em=rest.find(p=>/professional email/i.test(p.title))||rest.find(p=>/e-?mail/i.test(p.title)&&!/marketing/i.test(p.title)),ssl=rest.find(p=>/\bssl\b/i.test(p.title));
-  [em,ssl].forEach(p=>{if(p)K.extras.push(p)});
-  if(K.extras.length){$("#kitAddStep").hidden=false;$("#kitAdds").innerHTML=K.extras.map(p=>`<label class="kadd"><input type="checkbox" value="${esc(String(p.id))}"><span><b>${esc(p.title)}</b><em>${priceOf(p)}</em></span></label>`).join("");
-   $("#kitAdds").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{c.checked?K.adds.add(c.value):K.adds.delete(c.value);upd()}))}
-  showPlans()});
- setTimeout(()=>{if(!K.host.length)showPlans()},9000);
+ f.addEventListener("submit",e=>{
+  if(dIn.value.trim()&&!K.dom){e.preventDefault();check().then(()=>{if(K.dom){upd();f.submit()}});return}
+  upd();if(q(".kitems").value==="[]")e.preventDefault()});
+ document.addEventListener("dl:catalog",e=>{const d=Object.assign({host:[],wp:[],rest:[]},e.detail||{});
+  K.list=C.pick(d);K.adds.clear();const seen=new Set();K.extras=C.adds(d).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));
+  if(K.extras.length){q(".kaddstep").hidden=false;q(".kadds").innerHTML=K.extras.map(p=>`<label class="kadd"><input type="checkbox" value="${esc(String(p.id))}"><span><b>${esc(p.title)}</b><em>${priceOf(p)}</em></span></label>`).join("");
+   q(".kadds").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{c.checked?K.adds.add(c.value):K.adds.delete(c.value);upd()}))}
+  show()});
+ setTimeout(()=>{if(!K.list.length)show()},9000);
  upd();
-}}
+});}
 /* ===== Hamburger menu ===== */
 {
   const bt=$("#burger"),mn=$("#mnav");
