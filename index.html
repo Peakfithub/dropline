@@ -317,6 +317,8 @@ a.adtext:hover b{color:var(--blue2)}
 @media(max-width:1100px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offer.big{grid-column:span 2;grid-row:span 1}.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:899px){.why,.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.offer{min-height:330px}.offer.big{grid-column:auto;grid-row:auto}.bgrid{grid-template-columns:minmax(0,1fr)}.osearch{flex-wrap:wrap;border-radius:20px}.osearch input{flex:1 1 100%;min-height:44px}.osearch .btn{flex:1}.hcta .btn{flex:1}}
+
+.tile .art.ph{height:170px;padding:0;overflow:hidden;background:#0f172a}.tile .art.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.tile:hover .art.ph img{transform:scale(1.05)}
 </style>
 </head>
 <body>
@@ -361,6 +363,7 @@ a.adtext:hover b{color:var(--blue2)}
 <h2>Everything you need to get online</h2>
 <p class="lede">Start with a name, add a home for your site and the tools that make it look professional.</p>
 <div class="tiles" id="tiles"></div>
+<p class="credits">Photos on Unsplash by <a href="https://unsplash.com/@icons8?utm_source=dropline&utm_medium=referral" rel="noopener" target="_blank">Icons8 Team</a>, <a href="https://unsplash.com/@valentinlacoste?utm_source=dropline&utm_medium=referral" rel="noopener" target="_blank">Valentin Lacoste</a>, <a href="https://unsplash.com/@webfactoryltd?utm_source=dropline&utm_medium=referral" rel="noopener" target="_blank">WebFactory Ltd</a> and <a href="https://unsplash.com/@thomholmes?utm_source=dropline&utm_medium=referral" rel="noopener" target="_blank">Thom Holmes</a>.</p>
 </div></section>
 
 <section class="gut band" id="builder"><div class="wrap bld">
@@ -535,7 +538,8 @@ const tiles=[
  {k:"host",bg:"var(--t2)",h:"Web Hosting",p:"Reliable cPanel hosting for your website, ready to add to your cart.",go:"#hosting",cta:"Shop hosting"},
  {k:"wp",bg:"var(--t3)",h:"WordPress Hosting",p:"Hosting built for WordPress, with the setup handled for you.",go:"#wordpress",cta:"Shop WordPress"},
  {k:"mail",bg:"var(--t4)",h:"Email and SSL",p:"An address that matches your domain and the padlock visitors trust.",go:"#shop",cta:"Shop email and SSL"}];
-$("#tiles").innerHTML=tiles.map(t=>`<a class="tile" href="${esc(t.go)}"><div class="art" style="background:${t.bg}"><svg viewBox="0 0 120 110" aria-hidden="true">${art[t.k]}</svg></div><div class="tx"><h3>${t.h}</h3><p>${t.p}</p><span class="go">${t.cta} →</span></div></a>`).join("");
+const TIMG={dom:["https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=640&h=400&q=75","Woman at a laptop choosing a domain name"],host:["https://images.unsplash.com/photo-1785682117394-4c8d27afc12a?auto=format&fit=crop&w=640&h=400&q=75","Technician checking server racks in a data center"],wp:["https://images.unsplash.com/flagged/photo-1579888798036-3b823ff1a2f5?auto=format&fit=crop&w=640&h=400&q=75","Woman working on her WordPress site on a laptop"],mail:["https://images.unsplash.com/photo-1519944518895-f08a12d6dfd5?auto=format&fit=crop&w=640&h=400&q=75","Man reading email on his phone"]};
+$("#tiles").innerHTML=tiles.map(t=>`<a class="tile" href="${esc(t.go)}">${TIMG[t.k]?`<div class="art ph"><img src="${TIMG[t.k][0]}" alt="${TIMG[t.k][1]}" loading="lazy" width="640" height="400"></div>`:`<div class="art" style="background:${t.bg}"><svg viewBox="0 0 120 110" aria-hidden="true">${art[t.k]}</svg></div>`}<div class="tx"><h3>${t.h}</h3><p>${t.p}</p><span class="go">${t.cta} →</span></div></a>`).join("");
 
 /* ---------- Live catalog (real products and prices from your reseller store) ---------- */
 let term=36,live=false;
