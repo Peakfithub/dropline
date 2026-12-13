@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pointing your domain to your website: nameservers and DNS records | Dropline Pro Tips</title>
+<meta name="description" content="A, CNAME, MX, TXT and nameservers explained, so you know exactly what to change when you connect a domain to hosting.">
+<link rel="canonical" href="https://dropline.us/tips/dns-records-basics/">
+<meta property="og:site_name" content="Dropline">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pointing your domain to your website: nameservers and DNS records | Dropline Pro Tips">
+<meta property="og:description" content="A, CNAME, MX, TXT and nameservers explained, so you know exactly what to change when you connect a domain to hosting.">
+<meta property="og:url" content="https://dropline.us/tips/dns-records-basics/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/dropline-icon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#111,#eef2f8);--muted:light-dark(#4b5563,#aab4c3);--bg:light-dark(#fff,#0b1220);
+--card:light-dark(#f6f8fc,#131c2e);--line:light-dark(#e5e7eb,#243049);--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.7 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+.top{background:#0b0b0b;color:#fff}.top .in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:900 22px Montserrat,Inter,sans-serif;letter-spacing:.5px}
+.brand svg{flex:none}.top nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.top nav a{color:#e5e7eb;text-decoration:none;font-weight:600;font-size:15px}.top nav a:hover{color:#fff}
+main{max-width:760px;margin:0 auto;padding:34px 20px 60px}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+.cat{display:inline-block;font:700 13px Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-top:14px}
+h1{font:800 clamp(30px,5vw,44px)/1.15 Montserrat,Inter,sans-serif;margin:12px 0 8px;letter-spacing:-.5px}
+.meta{color:var(--muted);font-size:15px;margin:0 0 22px}
+figure{margin:0 0 26px}figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:var(--card)}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}figcaption a{color:var(--muted)}
+h2{font:800 24px/1.3 Montserrat,Inter,sans-serif;margin:34px 0 8px}
+li{margin:6px 0}.tip{background:light-dark(#eef5ff,#14223d);border-left:4px solid var(--blue);padding:14px 18px;border-radius:10px}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:30px 0}
+.cta h3{margin:0 0 4px;font:800 20px Montserrat,Inter,sans-serif}.cta p{margin:0 0 14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.blue{background:var(--blue);color:#fff}.btn.line{border:2px solid var(--ink);color:var(--ink)}
+.more{border-top:1px solid var(--line);margin-top:40px;padding-top:10px}.more a{display:block;padding:8px 0;font-weight:600}
+.list{list-style:none;padding:0;display:grid;gap:14px}.list li{margin:0}
+.list a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.list a:hover{border-color:var(--blue)}.list b{display:block;font:800 19px/1.35 Montserrat,Inter,sans-serif;margin:6px 0 4px}.list span{color:var(--muted);font-size:15px}
+.list small{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin:0 8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Pointing your domain to your website: nameservers and DNS records", "description": "A, CNAME, MX, TXT and nameservers explained, so you know exactly what to change when you connect a domain to hosting.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://dropline.us/tips/dns-records-basics/", "articleSection": "Getting started", "image": ["https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"], "author": {"@type": "Organization", "name": "Dropline", "url": "https://dropline.us/"}, "publisher": {"@type": "Organization", "name": "Dropline", "url": "https://dropline.us/", "logo": {"@type": "ImageObject", "url": "https://dropline.us/apple-touch-icon.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dropline.us/"}, {"@type": "ListItem", "position": 2, "name": "Pro Tips", "item": "https://dropline.us/tips/"}, {"@type": "ListItem", "position": 3, "name": "Pointing your domain to your website: nameservers and DNS records", "item": "https://dropline.us/tips/dns-records-basics/"}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/" aria-label="Dropline home"><svg width="30" height="30" viewBox="20 20 60 60" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="22" y="22" width="34" height="34" rx="9" fill="url(#lg1)"/><rect x="44" y="44" width="34" height="34" rx="9" fill="#fff"/><rect x="44" y="44" width="12" height="12" fill="#2563eb"/></svg>DROPLINE</a>
+<nav><a href="/#domains">Domains</a><a href="/#hosting">Hosting</a><a href="/#wordpress">WordPress</a><a href="/#builder">Website Builder</a><a href="/tips/">Pro Tips</a></nav></div></header>
+<main>
+<div class="crumbs"><a href="/">Home</a> › <a href="/tips/">Pro Tips</a></div><span class="cat">Getting started</span><h1>Pointing your domain to your website: nameservers and DNS records</h1><p class="meta">December 3, 2026 · 2 min read</p><figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Network cables plugged into a server switch" width="1200" height="675"><figcaption>Photo by <a href="https://unsplash.com/@tvick?utm_source=dropline&amp;utm_medium=referral" rel="noopener">Taylor Vick</a> on <a href="https://unsplash.com/?utm_source=dropline&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure><p>DNS is the internet&#x27;s address book. When someone types your domain, DNS tells their browser which server holds your website and tells other mail servers where to deliver your email. Connecting a domain to hosting means getting these entries right.</p><h2>Option one: change the nameservers</h2><p>Nameservers decide which company answers DNS questions for your domain. Pointing your domain at your <a href="/#hosting">host&#x27;s</a> nameservers is the simplest route: the host then manages all the records for you. Your host gives you the nameserver names, and you enter them at the registrar where the domain is registered.</p><h2>Option two: edit individual records</h2><p>If you want to keep DNS where it is, perhaps because other services depend on it, you can edit individual records instead.</p><ul><li>A record: points a name to an IPv4 address, usually your web server.</li><li>AAAA record: the same for an IPv6 address.</li><li>CNAME record: points one name to another name, often used for www or for services like a store or help desk.</li><li>MX record: tells other servers where to deliver your email.</li><li>TXT record: holds text used for verification and email security, such as SPF, DKIM and DMARC.</li></ul><aside class="cta"><h3>Need hosting to point your domain at?</h3><p>Pick a plan, then connect your domain with our nameservers.</p><div class="btns"><a class="btn blue" href="/#hosting">Get web hosting</a><a class="btn line" href="/#top">Search a domain</a></div></aside><h2>Why changes are not instant</h2><p>DNS answers are cached around the internet for a time set by each record&#x27;s TTL (time to live). After a change, some visitors may see the old server for a while. Nameserver changes can take longer to settle everywhere, often up to a day or two.</p><p class="tip"><b>Tip:</b> Planning a move? Lower the TTL on your important records a day ahead. When you switch, the change will reach visitors faster.</p><h2>A safe order for connecting a new site</h2><ol><li>Set up your hosting and upload or build the site.</li><li>Create your email accounts and note the mail settings.</li><li>Copy any existing DNS records you need, such as verification TXT records.</li><li>Switch the nameservers, or update the A, CNAME and MX records.</li><li>Check the site and send test emails once the change has spread.</li></ol><p>Domains you register with Dropline come with DNS management in your account, so you can use our nameservers or edit records yourself. Start with a <a href="/#top">domain search</a>, or bring a domain you own with a <a href="/#transfer">transfer</a>.</p><aside class="cta"><h3>Connect a domain to your site</h3><p>Register a new domain or add hosting, then point them together in a few minutes.</p><div class="btns"><a class="btn blue" href="/#top">Search a domain</a><a class="btn line" href="/#hosting">See web hosting</a></div></aside><div class="more"><h2>More Pro Tips</h2><a href="/tips/website-launch-checklist/">Website launch checklist: what to test before you tell anyone</a><a href="/tips/wordpress-first-settings/">Your first hour with WordPress: settings to change before you publish</a><a href="/tips/spot-fake-domain-renewal-notices/">Fake domain renewal notices: how to spot them and what to do</a><a href="/tips/choose-a-domain-name/">How to choose a domain name you won&#x27;t regret</a><a href="/tips/">See all Pro Tips →</a></div>
+</main>
+<footer>© 2026 Dropline · <a href="/">Home</a><a href="/tips/">Pro Tips</a><a href="/#top">Search a domain</a><a href="/#builder">Free website builder</a></footer>
+</body>
+</html>

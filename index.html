@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Dropline: domain names, web hosting, managed WordPress, professional email, SSL and a free website builder for people and small businesses across the USA.">
+<link rel="canonical" href="https://dropline.us/">
+<meta property="og:site_name" content="Dropline">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dropline.us/">
+<meta property="og:title" content="Dropline: domains, hosting and a free website builder">
+<meta property="og:description" content="Domain names, web hosting, managed WordPress, professional email, SSL and a free website builder for people and small businesses across the USA.">
+<meta property="og:image" content="https://dropline.us/img/builder-editor.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="dropline-icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -355,6 +363,7 @@ a.adtext:hover b{color:var(--blue2)}
 <p class="lede">Plain-English guides to domains, hosting, email and SSL, so you know what to set up and why.</p>
 <div class="filters" id="filters" role="group" aria-label="Filter guides"></div>
 <div class="learn-grid" id="learnGrid"><p class="note">Loading guides…</p></div>
+<p style="text-align:center;margin:26px 0 0"><a class="btn line" href="/tips/">See all Pro Tips</a></p>
 </div></section>
 
 <div id="reader" hidden><div class="rbar gut"><div class="in"><a class="brand" href="#learn" style="font-size:20px"><span>DROPLINE</span></a><button type="button" id="rBack">← All guides</button></div></div><article class="rbody gut" id="rBody"></article></div>
@@ -586,7 +595,7 @@ function route(){
   const g=m&&guides.find(x=>x.id===m[1]);
   if(!g){if(!$("#reader").hidden){$("#reader").hidden=true;document.body.style.overflow=""}return}
   const more=guides.filter(x=>x.id!==g.id).slice(0,3);
-  $("#rBody").innerHTML=`<span class="cat">${esc(g.cat)}</span><h1>${esc(g.title)}</h1><p class="meta">${esc(fmtDate(g.date))} · ${esc(g.mins||2)} min read</p>`+heroFig(g)+(g.body||[]).map(blockHTML).join("")
+  $("#rBody").innerHTML=`<span class="cat">${esc(g.cat)}</span><h1>${esc(g.title)}</h1><p class="meta">${esc(fmtDate(g.date))} · ${esc(g.mins||2)} min read · <a href="/tips/${esc(g.id)}/">Open as page</a></p>`+heroFig(g)+(g.body||[]).map(blockHTML).join("")
     +'<div class="adslot" data-slot="tips" hidden></div>'+`<div class="rnext"><h2 style="margin:0 0 6px;font-size:20px">More guides</h2>${more.map(x=>`<a href="#learn-${esc(x.id)}">${esc(x.title)}</a>`).join("")}</div>`;
   $("#reader").hidden=false;document.body.style.overflow="hidden";$("#reader").scrollTop=0;
   document.title=g.title+" | Dropline";

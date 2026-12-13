@@ -41,6 +41,9 @@ jobs:
             exit 1
           fi
 
+      - name: Build Pro Tips pages and sitemap
+        run: python3 tools/build_tips.py
+
       - name: Upload to dropline.us
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -56,3 +59,4 @@ jobs:
             .cpanel.yml
             .nojekyll
             README.md
+            tools/**

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSL certificates explained: what they do and which type you need | Dropline Pro Tips</title>
+<meta name="description" content="The padlock in the address bar means more than it looks. Here is what SSL does, the main certificate types and how to avoid warning pages.">
+<link rel="canonical" href="https://dropline.us/tips/ssl-certificates-explained/">
+<meta property="og:site_name" content="Dropline">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SSL certificates explained: what they do and which type you need | Dropline Pro Tips">
+<meta property="og:description" content="The padlock in the address bar means more than it looks. Here is what SSL does, the main certificate types and how to avoid warning pages.">
+<meta property="og:url" content="https://dropline.us/tips/ssl-certificates-explained/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/dropline-icon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#111,#eef2f8);--muted:light-dark(#4b5563,#aab4c3);--bg:light-dark(#fff,#0b1220);
+--card:light-dark(#f6f8fc,#131c2e);--line:light-dark(#e5e7eb,#243049);--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.7 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+.top{background:#0b0b0b;color:#fff}.top .in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:900 22px Montserrat,Inter,sans-serif;letter-spacing:.5px}
+.brand svg{flex:none}.top nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.top nav a{color:#e5e7eb;text-decoration:none;font-weight:600;font-size:15px}.top nav a:hover{color:#fff}
+main{max-width:760px;margin:0 auto;padding:34px 20px 60px}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+.cat{display:inline-block;font:700 13px Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-top:14px}
+h1{font:800 clamp(30px,5vw,44px)/1.15 Montserrat,Inter,sans-serif;margin:12px 0 8px;letter-spacing:-.5px}
+.meta{color:var(--muted);font-size:15px;margin:0 0 22px}
+figure{margin:0 0 26px}figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:var(--card)}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}figcaption a{color:var(--muted)}
+h2{font:800 24px/1.3 Montserrat,Inter,sans-serif;margin:34px 0 8px}
+li{margin:6px 0}.tip{background:light-dark(#eef5ff,#14223d);border-left:4px solid var(--blue);padding:14px 18px;border-radius:10px}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:30px 0}
+.cta h3{margin:0 0 4px;font:800 20px Montserrat,Inter,sans-serif}.cta p{margin:0 0 14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.blue{background:var(--blue);color:#fff}.btn.line{border:2px solid var(--ink);color:var(--ink)}
+.more{border-top:1px solid var(--line);margin-top:40px;padding-top:10px}.more a{display:block;padding:8px 0;font-weight:600}
+.list{list-style:none;padding:0;display:grid;gap:14px}.list li{margin:0}
+.list a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.list a:hover{border-color:var(--blue)}.list b{display:block;font:800 19px/1.35 Montserrat,Inter,sans-serif;margin:6px 0 4px}.list span{color:var(--muted);font-size:15px}
+.list small{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin:0 8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "SSL certificates explained: what they do and which type you need", "description": "The padlock in the address bar means more than it looks. Here is what SSL does, the main certificate types and how to avoid warning pages.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://dropline.us/tips/ssl-certificates-explained/", "articleSection": "SSL & security", "image": ["https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&w=1200&q=80"], "author": {"@type": "Organization", "name": "Dropline", "url": "https://dropline.us/"}, "publisher": {"@type": "Organization", "name": "Dropline", "url": "https://dropline.us/", "logo": {"@type": "ImageObject", "url": "https://dropline.us/apple-touch-icon.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dropline.us/"}, {"@type": "ListItem", "position": 2, "name": "Pro Tips", "item": "https://dropline.us/tips/"}, {"@type": "ListItem", "position": 3, "name": "SSL certificates explained: what they do and which type you need", "item": "https://dropline.us/tips/ssl-certificates-explained/"}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/" aria-label="Dropline home"><svg width="30" height="30" viewBox="20 20 60 60" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="22" y="22" width="34" height="34" rx="9" fill="url(#lg1)"/><rect x="44" y="44" width="34" height="34" rx="9" fill="#fff"/><rect x="44" y="44" width="12" height="12" fill="#2563eb"/></svg>DROPLINE</a>
+<nav><a href="/#domains">Domains</a><a href="/#hosting">Hosting</a><a href="/#wordpress">WordPress</a><a href="/#builder">Website Builder</a><a href="/tips/">Pro Tips</a></nav></div></header>
+<main>
+<div class="crumbs"><a href="/">Home</a> › <a href="/tips/">Pro Tips</a></div><span class="cat">SSL &amp; security</span><h1>SSL certificates explained: what they do and which type you need</h1><p class="meta">December 3, 2026 · 2 min read</p><figure><img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A golden padlock resting on a computer keyboard" width="1200" height="675"><figcaption>Photo by <a href="https://unsplash.com/@towfiqu999999?utm_source=dropline&amp;utm_medium=referral" rel="noopener">Towfiqu barbhuiya</a> on <a href="https://unsplash.com/?utm_source=dropline&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption></figure><p>An SSL certificate (technically TLS today) lets your website use HTTPS. It encrypts the connection between your visitor&#x27;s browser and your server, so passwords, form entries and payment details cannot be read in transit. Browsers mark sites without it as not secure, which scares visitors away.</p><h2>The three common types</h2><ul><li>Domain validated (DV): confirms you control the domain. Issued in minutes and often free. Right for most websites. See our <a href="/#shop">SSL certificates</a>.</li><li>Organization validated (OV): also checks that your business is real and registered. Suits companies and stores that want extra assurance.</li><li>Extended validation (EV): the most thorough business checks. Browsers no longer display EV very differently, so it is mostly chosen for policy or compliance reasons.</li></ul><p>All three provide the same strength of encryption. The difference is how much checking is done on who owns the site.</p><h2>Covering more than one name</h2><p>A standard certificate covers one name, such as yourbusiness.com, usually along with www. A wildcard certificate covers every subdomain at one level, such as shop.yourbusiness.com and blog.yourbusiness.com. A multi-domain certificate covers a list of different names in one certificate.</p><aside class="cta"><h3>Protect your visitors today</h3><p>Add an SSL certificate so browsers show your site as secure.</p><div class="btns"><a class="btn blue" href="/#shop">Get an SSL certificate</a><a class="btn line" href="/#hosting">See hosting plans</a></div></aside><h2>Avoiding warning pages</h2><ol><li>Turn on automatic renewal so certificates never expire unnoticed.</li><li>Redirect all http:// traffic to https:// so visitors always land on the secure version.</li><li>Fix mixed content: images, scripts or styles still loaded over http can break the padlock.</li><li>Make sure the certificate covers both the plain domain and the www version you use.</li></ol><p class="tip"><b>Tip:</b> If your browser shows a warning only on some pages, look for an image or script still linked with http:// in that page&#x27;s code. That is the most common cause of a missing padlock.</p><h2>SSL is one part of security</h2><p>HTTPS protects data in transit, but it does not stop a hacked plugin or weak password. Keep your software updated, use strong unique passwords with two-step sign-in, and keep regular backups so you can restore quickly if something goes wrong.</p><p>You can add an <a href="/#shop">SSL certificate</a> to your cart along with your <a href="/#hosting">hosting plan</a>. Check each plan&#x27;s details to see what&#x27;s included.</p><aside class="cta"><h3>Show the padlock on your site</h3><p>Add an SSL certificate at checkout and keep visitors&#x27; details safe.</p><div class="btns"><a class="btn blue" href="/#shop">Shop SSL</a><a class="btn line" href="/#hosting">See web hosting</a></div></aside><div class="more"><h2>More Pro Tips</h2><a href="/tips/spot-fake-domain-renewal-notices/">Fake domain renewal notices: how to spot them and what to do</a><a href="/tips/wordpress-first-settings/">Your first hour with WordPress: settings to change before you publish</a><a href="/tips/website-launch-checklist/">Website launch checklist: what to test before you tell anyone</a><a href="/tips/choose-a-domain-name/">How to choose a domain name you won&#x27;t regret</a><a href="/tips/">See all Pro Tips →</a></div>
+</main>
+<footer>© 2026 Dropline · <a href="/">Home</a><a href="/tips/">Pro Tips</a><a href="/#top">Search a domain</a><a href="/#builder">Free website builder</a></footer>
+</body>
+</html>
