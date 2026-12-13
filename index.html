@@ -736,6 +736,48 @@ $("#sform").addEventListener("submit",e=>{e.preventDefault();search($("#q").valu
 $("#sform2").addEventListener("submit",e=>{e.preventDefault();const v=$("#q2").value;$("#q").value=v;search(v)});
 /* Links like dropline.us/?domain=yourname (used by the Dropline ad) start a search right away */
 {const pd=(new URLSearchParams(location.search).get("domain")||"").slice(0,80);if(pd){$("#q").value=pd;search(pd)}}
+
+/* ===== Multi-product cart adds =====
+   The store cart keeps only ONE product per request (domains are exempt), so a
+   bundle with several products is added one product at a time. The cart opens in
+   a new tab: in browsers that share the store's cookie with us (Chrome, Edge) the
+   products are added in the background first; otherwise (Safari, Firefox) each
+   product is posted into that tab in turn, ending on the full cart. */
+const CART_API=CONFIG.api+"cart/"+PL+"/";
+const prodCount=items=>(items||[]).filter(i=>i&&i.id!=="domain").length;
+function dlCartWindow(){let w=null;try{w=window.open("","dlcart")}catch(e){}
+ if(w){try{w.document.title="Adding to your cart…";w.document.body.innerHTML='<p style="font:600 18px system-ui,sans-serif;text-align:center;margin-top:30vh">Adding your items to the cart…</p>'}catch(e){}}
+ return w}
+async function dlAddMany(items,w,say){
+ const prods=items.filter(i=>i.id!=="domain"),doms=items.filter(i=>i.id==="domain");
+ const note=m=>{try{say&&say(m)}catch(e){}};
+ const post=async arr=>{const r=await fetch(CART_API,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:arr})});if(!r.ok)throw 0;return r.json()};
+ const count=async()=>{const r=await fetch(CART_API,{credentials:"include"});if(!r.ok)throw 0;const j=await r.json();return +j.cartCount||0};
+ if(!w){ // pop-up blocked: send the whole bundle the normal way
+  note("Your browser blocked a new tab, so only the first product may be added. Allow pop-ups for dropline.us and try again.");
+  const f=document.createElement("form");f.method="POST";f.action=CART_POST;f.innerHTML='<input type="hidden" name="items">';f.firstChild.value=JSON.stringify(items);document.body.appendChild(f);f.submit();return}
+ note("Adding "+items.length+" items to your cart…");
+ let next="https://cart.secureserver.net/?plid="+PL,ok=false;
+ try{const before=await count();let added=0;
+  for(const x of prods){const j=await post([x]);added++;if(j&&j.nextStepUrl)next=j.nextStepUrl}
+  if(doms.length){await post(doms);added+=doms.length}
+  ok=(await count())>=before+added}catch(e){ok=false}
+ if(ok){w.location.href=next;note("Done. Your cart is open in a new tab.");return}
+ // Fallback: post each product into the cart tab, one after another
+ const groups=prods.map(x=>[x]);if(doms.length)groups[groups.length-1]=groups[groups.length-1].concat(doms);
+ for(let i=0;i<groups.length;i++){
+  note("Adding item "+(i+1)+" of "+groups.length+" to your cart…");
+  const f=document.createElement("form");f.method="POST";f.action=CART_POST;f.target="dlcart";f.innerHTML='<input type="hidden" name="items">';f.firstChild.value=JSON.stringify(groups[i]);
+  document.body.appendChild(f);f.submit();f.remove();
+  if(i<groups.length-1)await new Promise(r=>setTimeout(r,3000))}
+ try{w.focus()}catch(e){}
+ note("Done. Your cart is open in a new tab.")}
+/* Any simple buy form that holds more than one product goes through dlAddMany */
+document.addEventListener("submit",e=>{const f=e.target;if(!f.matches||!f.matches("form.buy"))return;
+ let items=[];try{items=JSON.parse(f.querySelector("input[name=items]").value)}catch(x){return}
+ if(prodCount(items)<2)return;e.preventDefault();const w=dlCartWindow();
+ const b=f.querySelector("button");const old=b?b.textContent:"";
+ dlAddMany(items,w,m=>{if(b){b.textContent=m.startsWith("Done")?"Added ✓":"Adding…";setTimeout(()=>{if(m.startsWith("Done"))b.textContent=old},4000)}})},true);
 /* ===== Launch bundles: domain + main product + add-ons in one cart ===== */
 {const U="https://images.unsplash.com/",UT="?utm_source=dropline&utm_medium=referral";
 const KITS={
@@ -794,8 +836,16 @@ document.querySelectorAll("[data-kit]").forEach(el=>{const C=KITS[el.dataset.kit
  dIn.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check()}});
  dIn.addEventListener("input",()=>{if(K.dom){K.dom=null;upd()}dMsg.textContent=dIn.value.trim()?"Press Check to add this name to your bundle.":DEF});
  f.addEventListener("submit",e=>{
-  if(dIn.value.trim()&&!K.dom){e.preventDefault();check().then(()=>{if(K.dom){upd();f.submit()}});return}
-  upd();if(q(".kitems").value==="[]")e.preventDefault()});
+  upd();const cur=()=>{try{return JSON.parse(q(".kitems").value)}catch(x){return[]}};
+  const multi=prodCount(cur())>1,pend=dIn.value.trim()&&!K.dom;
+  if(!multi){
+   if(pend){e.preventDefault();check().then(()=>{if(K.dom){upd();f.submit()}});return}
+   if(q(".kitems").value==="[]")e.preventDefault();return}
+  e.preventDefault();const w=dlCartWindow(),go=q(".kgo");go.disabled=true;
+  (pend?check():Promise.resolve()).then(()=>{upd();const items=cur();
+   if(pend&&!K.dom){try{w&&w.close()}catch(x){}return}
+   if(!items.length){go.disabled=false;try{w&&w.close()}catch(x){}return}
+   return dlAddMany(items,w,m=>{q(".ksumt").textContent=m})}).finally(()=>{go.disabled=false})});
  document.addEventListener("dl:catalog",e=>{const d=Object.assign({host:[],wp:[],rest:[]},e.detail||{});
   K.list=C.pick(d);K.adds.clear();const seen=new Set();K.extras=C.adds(d).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));
   if(K.extras.length){q(".kaddstep").hidden=false;q(".kadds").innerHTML=K.extras.map(p=>`<label class="kadd"><input type="checkbox" value="${esc(String(p.id))}"><span><b>${esc(p.title)}</b><em>${priceOf(p)}</em></span></label>`).join("");
