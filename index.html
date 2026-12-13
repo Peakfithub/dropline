@@ -352,6 +352,50 @@ a.adtext:hover b{color:var(--blue2)}
 .kor{font-size:22px;font-weight:900;margin:0 0 14px}
 @media(max-width:899px){.kit{grid-template-columns:minmax(0,1fr)}.kitpic{min-height:300px}}
 @media(max-width:600px){.kplans,.kadds{grid-template-columns:minmax(0,1fr)}.ksum .btn{width:100%}}
+
+.reel{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#0b1120;color:#fff;container-type:inline-size;isolation:isolate}
+.rs{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
+.rs.on{opacity:1;pointer-events:auto;z-index:1}
+.rs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 4.8s linear}
+.rs.on>img{transform:scale(1)}
+.rs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,17,32,.92) 0%,rgba(11,17,32,.7) 38%,rgba(11,17,32,.1) 80%),linear-gradient(0deg,rgba(11,17,32,.45),rgba(11,17,32,0) 35%)}
+.rt{position:absolute;z-index:1;left:6.25cqw;right:6cqw;top:26cqh;top:27%;display:flex;flex-direction:column;align-items:flex-start;gap:2.2cqw}
+.rt h3{font:900 5.4cqw/1.04 Montserrat,Inter,sans-serif;letter-spacing:-.02em;display:flex;flex-direction:column;margin:0 0 1.4cqw}
+.rt h3 span,.rp,.rbar,.rsub,.rlogo{opacity:0;transform:translateY(1.6cqw);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.rs.on h3 span,.rs.on .rp,.rs.on .rbar,.rs.on .rsub,.rs.on .rlogo{opacity:1;transform:none}
+.rs.on h3 span:nth-child(2){transition-delay:.12s}
+.rs.on .rbar{transition-delay:.6s}.rs.on .rsub{transition-delay:1.6s}.rs.on .rp.blue{transition-delay:2.4s}
+.rs.on .rps .rp:nth-child(1){transition-delay:.9s}.rs.on .rps .rp:nth-child(2){transition-delay:1.05s}.rs.on .rps .rp:nth-child(3){transition-delay:1.2s}.rs.on .rps .rp:nth-child(4){transition-delay:1.35s}.rs.on .rps .rp:nth-child(5){transition-delay:1.5s}
+.rbar{display:flex;align-items:center;gap:1.2cqw;width:min(51cqw,100%);background:#fff;color:#0f172a;border-radius:999px;padding:.55cqw .55cqw .55cqw 2cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3)}
+.rbar i{width:1.8cqw;height:1.8cqw;flex:none;border:.28cqw solid #0f172a;border-radius:50%;position:relative;margin-right:.3cqw}
+.rbar i::after{content:"";position:absolute;width:.9cqw;height:.28cqw;background:#0f172a;right:-.75cqw;bottom:-.3cqw;transform:rotate(45deg)}
+.rbar b{flex:1;min-width:0;font:600 2.3cqw/1 Inter,sans-serif;white-space:nowrap;overflow:hidden}
+.rbar b::after{content:"";display:inline-block;width:.2cqw;height:2.4cqw;background:#2563eb;vertical-align:middle;margin-left:.2cqw;animation:rblink 1s steps(1) infinite}
+.rbar em,.rform .btn{font:700 1.8cqw/1 Inter,sans-serif;font-style:normal;background:#111;color:#fff;border-radius:999px;padding:1.6cqw 2.6cqw;min-height:0;border:0}
+.rform input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 2.3cqw/1 Inter,sans-serif;color:#0f172a;padding:.6cqw 0}
+@keyframes rblink{50%{opacity:0}}
+.rps{display:flex;flex-wrap:wrap;gap:1cqw}
+.rp{margin:0;background:#fff;color:#0f172a;border-radius:999px;padding:1cqw 1.9cqw;font:700 2cqw/1 Inter,sans-serif;text-decoration:none;transform:scale(.6)}
+.rp.blue{background:#2563eb;color:#fff}
+.rsub{margin:0;font:600 2.1cqw/1.3 Inter,sans-serif;color:#e2e8f0}
+.rsub.cyan{color:#22d3ee;font-weight:800;font-size:2.5cqw}
+.rend::after{background:radial-gradient(ellipse at 50% 35%,rgba(37,99,235,.45),rgba(11,17,32,.95) 65%),rgba(11,17,32,.6)}
+.rend .rt{left:6cqw;right:6cqw;top:14%;align-items:center;text-align:center}
+.rend h3{align-items:center;font-size:6cqw}
+.rlogo{display:flex;align-items:center;gap:1.4cqw;font:900 5.6cqw/1 Montserrat,Inter,sans-serif;letter-spacing:.01em}
+.rlogo svg{width:7cqw;height:7cqw}
+.rbrand{position:absolute;z-index:2;left:5.8cqw;top:4.5cqw;display:flex;align-items:center;gap:.7cqw;font:900 2cqw/1 Montserrat,Inter,sans-serif;transition:opacity .4s}
+.rbrand svg{width:2.6cqw;height:2.6cqw}
+.reel.end .rbrand{opacity:0}
+.rctl{position:absolute;z-index:3;left:2cqw;right:2cqw;bottom:1.8cqw;display:flex;align-items:center;gap:12px}
+.rplay{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0f172a;display:grid;place-items:center;cursor:pointer}
+.rplay .pl{display:none}.reel.paused .rplay .pl{display:block}.reel.paused .rplay .pz{display:none}
+.rdots{flex:1;display:flex;gap:6px}
+.rdots button{flex:1;height:22px;border:0;padding:9px 0;background:none;cursor:pointer}
+.rdots button span{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.rdots button span i{display:block;height:100%;width:0;background:#fff}
+@media(max-width:600px){.reel{aspect-ratio:4/5}.rs::after{background:linear-gradient(0deg,rgba(11,17,32,.95) 10%,rgba(11,17,32,.55) 55%,rgba(11,17,32,.15) 85%)}.rt{top:auto;bottom:16cqw;left:6cqw;gap:3.4cqw}.rt h3{font-size:9.4cqw}.rbar{width:100%;padding:1.2cqw 1.2cqw 1.2cqw 4cqw;gap:2cqw}.rbar i{width:3.6cqw;height:3.6cqw;border-width:.6cqw}.rbar b,.rform input{font-size:4.6cqw}.rbar b::after{height:5cqw;width:.5cqw}.rbar em,.rform .btn{font-size:3.8cqw;padding:3.2cqw 4.6cqw}.rp{font-size:4cqw;padding:2.2cqw 3.6cqw}.rps{gap:2cqw}.rsub{font-size:4.2cqw}.rsub.cyan{font-size:4.6cqw}.rend .rt{top:auto;bottom:16cqw}.rend h3{font-size:9cqw}.rlogo{font-size:10cqw;gap:2.6cqw}.rlogo svg{width:12cqw;height:12cqw}.rbrand{font-size:4.4cqw;left:6cqw;top:6cqw;gap:1.6cqw}.rbrand svg{width:6cqw;height:6cqw}.rctl{left:4cqw;right:4cqw;bottom:3.4cqw}}
+@media(prefers-reduced-motion:reduce){.rs,.rs>img,.rt h3 span,.rp,.rbar,.rsub,.rlogo{transition:none!important}.rbar b::after{animation:none}}
 </style>
 </head>
 <body>
@@ -391,6 +435,20 @@ a.adtext:hover b{color:var(--blue2)}
 <article class="offer"><img src="https://images.unsplash.com/photo-1556742393-d75f468bfcb0?auto=format&fit=crop&w=900&q=75" alt="Barista using a tablet at a coffee shop counter" loading="lazy"><div class="ov"><span class="tag" data-from="hosting">Web hosting</span><h3>Domain, hosting and email in one checkout.</h3><a class="btn blue" href="#hosting">Shop hosting</a><a class="cr" href="https://unsplash.com/@nate_dumlao?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Nathan Dumlao / Unsplash</a></div></article>
 <article class="offer wide"><img src="https://images.unsplash.com/photo-1499914485622-a88fac536970?auto=format&fit=crop&w=1400&q=75" alt="Woman working on a laptop at her desk" loading="lazy"><div class="ov"><span class="tag">Email</span><h3>you@yourbusiness.com</h3><p>Look professional in every inbox.</p><a class="btn blue" href="#shop">Get email</a><a class="cr" href="https://unsplash.com/@christinhumephoto?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Christin Hume / Unsplash</a></div></article>
 </div></div></section>
+<section class="gut band" id="reel"><div class="wrap">
+<div class="head"><div><span class="kick">Watch</span><h2>Get your business online with Dropline</h2><p class="lede">Find your name, add hosting and email, and check out once. Real people are here if you need a hand.</p></div><a class="btn blue" href="#top">Search a domain</a></div>
+<div class="reel" id="reelBox" role="region" aria-roledescription="video" aria-label="Dropline domains ad">
+<div class="rs" data-d="4.4"><img src="https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=1600&h=900&q=75" alt="Boutique owner working on a laptop in her clothing store" loading="lazy" style="object-position:70% 40%"><div class="rt"><h3><span>Your business</span><span>deserves a name.</span></h3><div class="rbar" data-type="bellasboutique.com"><i></i><b></b><em>Search</em></div></div></div>
+<div class="rs" data-d="4.4"><img src="https://images.unsplash.com/photo-1507914372368-b2b085b925a1?auto=format&fit=crop&crop=faces&w=1600&h=900&q=75" alt="Smiling barista behind a coffee shop counter" loading="lazy" style="object-position:65% 35%"><div class="rt"><h3><span>Make it easy</span><span>to find you.</span></h3><div class="rbar" data-type="mainstreetcoffee.com"><i></i><b></b><em>Search</em></div><p class="rp blue">See what&rsquo;s available in seconds</p></div></div>
+<div class="rs" data-d="4"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&crop=faces&w=1600&h=900&q=75" alt="Hairstylist blow-drying a client&rsquo;s hair" loading="lazy"><div class="rt"><h3><span>Salons, caf&eacute;s,</span><span>shops and studios.</span></h3><div class="rps"><p class="rp">.com</p><p class="rp">.us</p><p class="rp">.net</p><p class="rp">.org</p><p class="rp">.co</p></div><p class="rsub">Pick the name that fits.</p></div></div>
+<div class="rs" data-d="4.2"><img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&crop=faces&w=1600&h=900&q=75" alt="People gathered and talking at a community event" loading="lazy"><div class="rt"><h3><span>Domain, hosting</span><span>and email.</span></h3><div class="rps"><p class="rp">&check; Domain</p><p class="rp">&check; Hosting</p><p class="rp">&check; Email</p><p class="rp">&check; SSL</p></div><p class="rsub">All in one secure checkout.</p></div></div>
+<div class="rs" data-d="4.2"><img src="https://images.unsplash.com/photo-1766066014237-00645c74e9c6?auto=format&fit=crop&crop=faces&w=1600&h=900&q=75" alt="Smiling support specialist wearing a headset" loading="lazy" style="object-position:70% 30%"><div class="rt"><h3><span>Real people</span><span>ready to help.</span></h3><a class="rp blue" href="tel:+14806242500">Call (480) 624-2500</a></div></div>
+<div class="rs rend" data-d="5.2"><img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1600&h=900&q=60" alt="" loading="lazy"><div class="rt"><div class="rlogo"><svg viewBox="20 20 60 60" aria-hidden="true"><defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="22" y="22" width="34" height="34" rx="9" fill="url(#rlg)"/><rect x="44" y="44" width="34" height="34" rx="9" fill="#fff"/><rect x="44" y="44" width="12" height="12" fill="#2563eb"/></svg><span>DROPLINE</span></div><h3><span>Find your domain today.</span></h3><form class="rbar rform" action="/" method="get" data-type="yourbusiness.com"><i></i><input name="domain" aria-label="Domain to search" placeholder="yourbusiness.com" autocomplete="off"><button class="btn" type="submit">Search</button></form><p class="rsub cyan">dropline.us &middot; (480) 624-2500</p></div></div>
+<div class="rbrand"><svg viewBox="20 20 60 60" aria-hidden="true"><defs><linearGradient id="rlg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="22" y="22" width="34" height="34" rx="9" fill="url(#rlg2)"/><rect x="44" y="44" width="34" height="34" rx="9" fill="#fff"/><rect x="44" y="44" width="12" height="12" fill="#2563eb"/></svg><span>DROPLINE</span></div>
+<div class="rctl"><button type="button" class="rplay" aria-label="Pause"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pz" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/><path class="pl" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button><div class="rdots"></div></div>
+</div>
+<p class="credits">Photos on Unsplash by <a href="https://unsplash.com/@silverkblack?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Vitaly Gariev</a>, <a href="https://unsplash.com/@brookecagle?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Brooke Cagle</a>, <a href="https://unsplash.com/@awcreativeut?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Adam Winger</a>, <a href="https://unsplash.com/@antenna?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Antenna</a> and <a href="https://unsplash.com/@baljkann4?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">BaljkanN4</a>.</p>
+</div></section>
 <div class="adslot gut" data-slot="home_top" hidden></div>
 <section class="gut band alt" id="products"><div class="wrap">
 <h2>Everything you need to get online</h2>
@@ -746,6 +804,34 @@ document.querySelectorAll("[data-kit]").forEach(el=>{const C=KITS[el.dataset.kit
  setTimeout(()=>{if(!K.list.length)show()},9000);
  upd();
 });}
+/* ===== Home page ad reel: real photos, plays when in view ===== */
+{const box=document.getElementById("reelBox");
+if(box){
+ const S=[...box.querySelectorAll(".rs")],dots=box.querySelector(".rdots"),btn=box.querySelector(".rplay");
+ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ dots.innerHTML=S.map((s,i)=>`<button type="button" aria-label="Scene ${i+1} of ${S.length}"><span><i></i></span></button>`).join("");
+ const bars=[...dots.querySelectorAll("i")];
+ let cur=-1,t0=0,elapsed=0,playing=!RM,visible=false,raf=0;
+ const dur=i=>parseFloat(S[i].dataset.d)*1000;
+ let tok=0;
+ const type=(s)=>{const my=++tok;const bar=s.querySelector(".rbar");if(!bar)return;const txt=bar.dataset.type||"",out=bar.querySelector("b"),inp=bar.querySelector("input");
+  if(inp){inp.placeholder="";inp.value=""}if(out)out.textContent="";
+  if(RM){if(out)out.textContent=txt;if(inp)inp.placeholder=txt;return}
+  let n=0;setTimeout(()=>{if(my!==tok)return;const id=setInterval(()=>{if(my!==tok){clearInterval(id);return}n++;if(out)out.textContent=txt.slice(0,n);if(inp&&document.activeElement!==inp)inp.placeholder=txt.slice(0,n);if(n>=txt.length)clearInterval(id)},60)},900)};
+ const show=i=>{cur=(i+S.length)%S.length;S.forEach((s,k)=>s.classList.toggle("on",k===cur));box.classList.toggle("end",S[cur].classList.contains("rend"));
+  bars.forEach((b,k)=>b.style.width=k<cur?"100%":"0%");elapsed=0;t0=performance.now();type(S[cur])};
+ const tick=now=>{raf=0;if(!playing||!visible)return;const e=elapsed+(now-t0),d=dur(cur);bars[cur].style.width=Math.min(100,e/d*100)+"%";
+  if(e>=d){show(cur+1)}raf=requestAnimationFrame(tick)};
+ const run=()=>{if(playing&&visible&&!raf){t0=performance.now();raf=requestAnimationFrame(tick)}};
+ const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;elapsed+=performance.now()-t0}};
+ const setPlay=p=>{playing=p;box.classList.toggle("paused",!p);btn.setAttribute("aria-label",p?"Pause":"Play");p?run():stop()};
+ btn.addEventListener("click",()=>setPlay(!playing));
+ dots.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>{stop();show(i);run()}));
+ box.querySelector(".rform").addEventListener("focusin",()=>setPlay(false));
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){if(cur<0)show(0);run()}else stop()},{threshold:.35}).observe(box);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else run()});
+ setPlay(playing);if(RM){show(0)}
+}}
 /* ===== Hamburger menu ===== */
 {
   const bt=$("#burger"),mn=$("#mnav");
