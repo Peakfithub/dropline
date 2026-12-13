@@ -269,6 +269,54 @@ footer a:hover{color:#fff;text-decoration:underline}
 a.adtext:hover b{color:var(--blue2)}
 .adframe{display:block;width:100%;border:0;border-radius:12px;background:transparent}
 .rbody .adslot{padding-block:8px}
+
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.trust{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;font-weight:600}
+.trust li{padding-left:22px;position:relative}.trust li::before{content:"";position:absolute;left:3px;top:5px;width:10px;height:6px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:300px;gap:18px}
+.offer{position:relative;border-radius:24px;overflow:hidden;background:#0f172a;color:#fff;margin:0}
+.offer.big{grid-column:span 2;grid-row:span 2}
+.offer.wide{grid-column:1/-1}.offer.wide img{object-position:center 35%}.offer.wide .ov{background:linear-gradient(90deg,rgba(15,23,42,.9) 20%,rgba(15,23,42,.2) 70%);justify-content:center}
+.offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.offer:hover img{transform:scale(1.04)}
+.offer{display:flex}.offer .ov{position:relative;flex:1;padding-top:52px!important;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px;padding:24px;background:linear-gradient(180deg,rgba(15,23,42,0) 25%,rgba(15,23,42,.88) 78%)}
+.offer h3{font-size:clamp(21px,2.1vw,27px);font-weight:900;line-height:1.1;max-width:24ch}
+.offer.big h3{font-size:clamp(28px,3.4vw,44px)}
+.offer p{color:#e2e8f0}
+.offer .tag{font-weight:700;font-size:13px;background:var(--cyan);color:#0b1120;padding:4px 12px;border-radius:999px}
+.offer .btn.alt{background:#fff;color:#111}
+.osearch{display:flex;gap:8px;background:#fff;border-radius:999px;padding:5px;width:min(100%,520px)}
+.osearch input{flex:1;min-width:0;border:0;outline:0;font:600 17px Inter,sans-serif;padding:0 16px;color:#0f172a;background:transparent}
+.osearch .btn{min-height:46px}
+.osearch.big{width:min(100%,640px);margin-top:8px}.osearch.big input{font-size:18px}.osearch.big .btn{min-height:52px}
+.cr{position:absolute;right:12px;top:10px;font-size:11px;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+.cr:hover{color:#fff}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bcard{position:relative;display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#0f172a;color:#fff;text-decoration:none}
+.bcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.bcard:hover img{transform:scale(1.05)}
+.bcard .bt{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;gap:2px;padding:18px 20px;background:linear-gradient(180deg,rgba(15,23,42,0),rgba(15,23,42,.9) 45%)}
+.bcard b{font:800 20px Montserrat,Inter,sans-serif}.bcard .bt span{color:#e2e8f0;font-size:15px}.bcard em{font-style:normal;font-weight:700;color:var(--cyan);font-size:14px;margin-top:4px}
+.credits{font-size:12px;color:var(--mute);margin-top:14px}.credits a{color:inherit}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wcard{position:relative;margin:0;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.wcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.wcard>div{padding:20px 22px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
+.wcard p{color:var(--mute)}.wcard .btn{margin-top:auto}
+.wcard .cr{top:10px;right:10px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.steps b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:900 20px Montserrat,sans-serif;margin-bottom:12px}
+.steps p{color:var(--mute);margin-top:6px}
+.finalcta{position:relative;border-radius:28px;overflow:hidden;padding:clamp(32px,6vw,72px);color:#fff;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.finalcta h2{font-size:clamp(30px,4.4vw,52px);font-weight:900;max-width:20ch}
+.fcl{color:#cbd5e1}.fcl a{color:#fff;font-weight:700}
+.stickycta{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(17,17,17,.94);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.stickycta .btn{flex:1;min-height:44px}.stickycta .btn.line{border-color:#fff;color:#fff}
+@media(min-width:761px){.stickycta{display:none!important}}
+@media(max-width:1100px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offer.big{grid-column:span 2;grid-row:span 1}.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){.why,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.offer{min-height:330px}.offer.big{grid-column:auto;grid-row:auto}.bgrid{grid-template-columns:minmax(0,1fr)}.osearch{flex-wrap:wrap;border-radius:20px}.osearch input{flex:1 1 100%;min-height:44px}.osearch .btn{flex:1}.hcta .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -289,7 +337,8 @@ a.adtext:hover b{color:var(--blue2)}
 <h1>Your big idea starts with the right domain.</h1>
 <p class="lede">Search, register and launch your site with hosting, SSL and email that matches your name.</p>
 <form class="search" id="sform" role="search"><input id="q" name="q" placeholder="Type the domain you want" autocomplete="off" spellcheck="false" aria-label="Search for a domain"><button class="btn dark" type="submit">Search Domain</button></form>
-<div class="chips" id="chips"></div>
+<div class="chips" id="chips"></div><div class="hcta"><a class="btn blue" href="#deals">See today's deals</a><a class="btn line" href="/account/?a=signup">Build a free website</a></div>
+<ul class="trust"><li>Secure checkout</li><li>Domain, hosting and email in one cart</li><li>Real people ready to help</li></ul>
 <nav class="plinks" aria-label="Shop products"><span>Shop:</span><a href="#builder">Free website builder</a><a href="#transfer">Domain transfer</a><a href="#hosting">Web hosting</a><a href="#wordpress">WordPress</a><a href="#shop">Email</a><a href="#shop">SSL</a><a href="#" data-store="cart">Cart</a></nav>
 </div>
 <div class="pic">
@@ -299,6 +348,14 @@ a.adtext:hover b{color:var(--blue2)}
 
 <div class="gut band" id="resBand" hidden style="padding-top:0"><div class="wrap" id="results"></div></div>
 
+<section class="gut band" id="deals"><div class="wrap">
+<div class="head"><div><span class="kick">Deals</span><h2>Start today. Your business can be online this week.</h2><p class="lede">Pick a starting point. Live prices come straight from our store and are confirmed in our secure cart.</p></div><a class="btn dark" href="#hosting">See all plans</a></div>
+<div class="offers">
+<article class="offer big"><img src="https://images.unsplash.com/photo-1753161618037-e6a8f740fd47?auto=format&fit=crop&w=1200&q=75" alt="Shop owner working on a laptop in her clothing store" loading="lazy"><div class="ov"><span class="tag">Domains</span><h3>Claim your name before someone else does.</h3><p>Search .com, .us, .net and more with live availability.</p><form class="osearch" action="/" method="get" role="search"><input name="domain" placeholder="yourbusiness.com" aria-label="Search for a domain" autocomplete="off" spellcheck="false" maxlength="80"><button class="btn blue" type="submit">Search</button></form><a class="cr" href="https://unsplash.com/@silverkblack?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Vitaly Gariev / Unsplash</a></div></article>
+<article class="offer"><img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=75" alt="Person building a website on a laptop" loading="lazy"><div class="ov"><span class="tag">Free</span><h3>Build your website free, in minutes.</h3><a class="btn alt" href="/account/?a=signup">Create my free website</a><a class="cr" href="https://unsplash.com/@glenncarstenspeters?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Glenn Carstens-Peters / Unsplash</a></div></article>
+<article class="offer"><img src="https://images.unsplash.com/photo-1556742393-d75f468bfcb0?auto=format&fit=crop&w=900&q=75" alt="Barista using a tablet at a coffee shop counter" loading="lazy"><div class="ov"><span class="tag" data-from="hosting">Web hosting</span><h3>Domain, hosting and email in one checkout.</h3><a class="btn blue" href="#hosting">Shop hosting</a><a class="cr" href="https://unsplash.com/@nate_dumlao?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Nathan Dumlao / Unsplash</a></div></article>
+<article class="offer wide"><img src="https://images.unsplash.com/photo-1499914485622-a88fac536970?auto=format&fit=crop&w=1400&q=75" alt="Woman working on a laptop at her desk" loading="lazy"><div class="ov"><span class="tag">Email</span><h3>you@yourbusiness.com</h3><p>Look professional in every inbox.</p><a class="btn blue" href="#shop">Get email</a><a class="cr" href="https://unsplash.com/@christinhumephoto?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Christin Hume / Unsplash</a></div></article>
+</div></div></section>
 <div class="adslot gut" data-slot="home_top" hidden></div>
 <section class="gut band alt" id="products"><div class="wrap">
 <h2>Everything you need to get online</h2>
@@ -321,11 +378,6 @@ a.adtext:hover b{color:var(--blue2)}
 </div>
 </div></section>
 
-<section class="gut band" id="deals"><div class="wrap deals">
-<div class="deal a" id="dealSale" data-start="2026-12-26" data-end="2027-01-14"><span class="k" id="dealSaleTag">New Year sale · Dec 26 – Jan 14</span><h3>.com for $12.99 and WordPress hosting for $7.49/mo</h3><p>New customers save on a .com domain for the first year and on Basic WordPress hosting for terms up to 12 months. Your .com renews at $14.99/yr.</p><div class="deal-btns"><a class="btn" href="#top">Search a domain</a><a class="btn ghost" href="#wordpress">See WordPress hosting</a></div></div>
-<div class="deal a" id="dealCart" hidden><span class="k">One cart</span><h3>Domain, hosting and email in one checkout.</h3><p>Search your domain, add a hosting plan and professional email, then pay once in our secure cart.</p><a class="btn" href="#hosting">Shop hosting</a></div>
-<div class="deal b"><span class="k">Everyday low prices</span><h3>Fair prices, every day.</h3><ul class="deal-list"><li><b>Web hosting</b> from $3.99/mo</li><li><b>Professional email</b> from $1.99/mo</li><li><b>Website builder</b> from $4.99/mo</li><li><b>SSL certificate</b> from $36.99/yr</li></ul><a class="btn" href="#hosting">Shop hosting</a></div>
-</div></section>
 <script>
 (function(){
   var s=document.getElementById("dealSale"),c=document.getElementById("dealCart");if(!s||!c)return;
@@ -336,6 +388,11 @@ a.adtext:hover b{color:var(--blue2)}
 })();
 </script>
 
+<section class="gut band" id="how"><div class="wrap">
+<div class="head"><div><span class="kick">How it works</span><h2>Online in 3 simple steps</h2></div></div>
+<ol class="steps"><li><b>1</b><h3>Find your name</h3><p>Search a domain and see live availability and today's price.</p></li><li><b>2</b><h3>Choose how to build</h3><p>Add hosting, WordPress or email, or build free with our website builder.</p></li><li><b>3</b><h3>Go live</h3><p>Check out once in our secure cart and launch. Need a hand? We're a call away.</p></li></ol>
+<div class="bld-btns" style="margin-top:26px"><a class="btn blue" href="#top">Start with a domain</a><a class="btn line" href="/account/?a=signup">Or build free</a></div>
+</div></section>
 <section class="gut band alt" id="hosting"><div class="wrap">
 <div class="head"><div><h2>Web hosting that just works</h2><p class="lede">Pick a plan and add it to your cart. Plans and prices come straight from our store, and you can add your domain and email at checkout.</p></div>
 <div class="toggle" role="group" aria-label="Billing term"><button type="button" data-term="12" aria-pressed="false">1 year</button><button type="button" data-term="36" aria-pressed="true">3 years</button><button type="button" data-term="1" aria-pressed="false">Monthly</button></div></div>
@@ -361,7 +418,15 @@ a.adtext:hover b{color:var(--blue2)}
 </div></section>
 
 <section class="gut band"><div class="wrap">
-<h2>Why people choose Dropline</h2>
+<span class="kick">Why Dropline</span><h2>Why people choose Dropline</h2>
+<p class="lede" style="margin-bottom:24px">Everything a small business needs to get online, from one place, with people ready to help.</p>
+<div class="why">
+<article class="wcard"><img src="https://images.unsplash.com/photo-1766066014237-00645c74e9c6?auto=format&fit=crop&w=800&q=75" alt="Smiling support specialist wearing a headset at a computer" loading="lazy"><div><h3>Real people, real help</h3><p>Questions about a domain, a plan or moving your site? Call or email us and talk to a person.</p><a class="btn dark" href="#help">Talk to us</a><a class="cr" href="https://unsplash.com/@baljkann4?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: BaljkanN4 / Unsplash</a></div></article>
+<article class="wcard"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=75" alt="Small team planning together around a table" loading="lazy"><div><h3>Everything in one place</h3><p>Domain, hosting, email and SSL in one secure cart, with prices shown before you pay.</p><a class="btn dark" href="#hosting">See plans</a><a class="cr" href="https://unsplash.com/@mainermedia?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Dylan Gillis / Unsplash</a></div></article>
+<article class="wcard"><img src="https://images.unsplash.com/photo-1507914372368-b2b085b925a1?auto=format&fit=crop&w=800&q=75" alt="Coffee shop owner smiling behind the counter" loading="lazy"><div><h3>Start free, grow when ready</h3><p>Launch with our free website builder, then add your own domain and hosting as you grow.</p><a class="btn dark" href="/account/?a=signup">Start free</a><a class="cr" href="https://unsplash.com/@brookecagle?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Brooke Cagle / Unsplash</a></div></article>
+</div>
+<h3 style="margin:40px 0 0;font-size:22px">What's included when you build with us</h3>
+
 <div class="feat">
 <div><h3>SSL made simple</h3><p>Add an SSL certificate at checkout and show visitors the padlock they look for.</p></div>
 <div><h3>Backup options</h3><p>Add backups so you can restore files if something goes wrong.</p></div>
@@ -371,6 +436,11 @@ a.adtext:hover b{color:var(--blue2)}
 <div><h3>One secure checkout</h3><p>Domains, hosting, email and SSL in one cart, with prices shown before you pay.</p></div>
 </div></div></section>
 
+<section class="gut band alt" id="who"><div class="wrap">
+<div class="head"><div><span class="kick">Made for every business</span><h2>Shops, events, salons, food trucks and more get online with Dropline.</h2><p class="lede">Whatever you do, a name of your own and a simple website help new customers find you and trust you.</p></div><a class="btn blue" href="#top">Search your name</a></div>
+<div class="bgrid"><a class="bcard" href="#top"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=75" alt="Hairstylist blow-drying a client's hair" loading="lazy"><span class="bt"><b>Salons and stylists</b><span>Let clients find you and book again.</span><em>Find my domain &rarr;</em></span></a><a class="bcard" href="#top"><img src="https://images.unsplash.com/photo-1645976442233-bcf005876613?auto=format&fit=crop&w=700&q=75" alt="Shoppers gathered around a market fruit stand" loading="lazy"><span class="bt"><b>Markets and pop-ups</b><span>Tell people where you'll be next.</span><em>Find my domain &rarr;</em></span></a><a class="bcard" href="#top"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=75" alt="Wedding dinner table set with glasses and flowers" loading="lazy"><span class="bt"><b>Events and weddings</b><span>Show your work and take inquiries.</span><em>Find my domain &rarr;</em></span></a><a class="bcard" href="#top"><img src="https://images.unsplash.com/photo-1620589125156-fd5028c5e05b?auto=format&fit=crop&w=700&q=75" alt="Customer ordering at a food stall" loading="lazy"><span class="bt"><b>Food trucks and restaurants</b><span>Post your menu, hours and location.</span><em>Find my domain &rarr;</em></span></a><a class="bcard" href="#top"><img src="https://images.unsplash.com/photo-1648542036561-e1d66a5ae2b1?auto=format&fit=crop&w=700&q=75" alt="Trainer coaching a client through a workout" loading="lazy"><span class="bt"><b>Coaches and fitness</b><span>Fill your classes and sessions.</span><em>Find my domain &rarr;</em></span></a><a class="bcard" href="#top"><img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=75" alt="People gathered for a community workshop" loading="lazy"><span class="bt"><b>Workshops and classes</b><span>Share dates and sign people up.</span><em>Find my domain &rarr;</em></span></a></div>
+<p class="credits">Photos on Unsplash. Salons and stylists: <a href="https://unsplash.com/@awcreativeut?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Adam Winger</a> · Markets and pop-ups: <a href="https://unsplash.com/@gieling?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Remy Gieling</a> · Events and weddings: <a href="https://unsplash.com/@photos_by_lanty?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photos by Lanty</a> · Food trucks and restaurants: <a href="https://unsplash.com/@joana_g?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Joana Godinho</a> · Coaches and fitness: <a href="https://unsplash.com/@maxhomefitness_9252382_sink?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">maxhome fitness</a> · Workshops and classes: <a href="https://unsplash.com/@antenna?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Antenna</a></p>
+</div></section>
 <section class="gut band alt" id="learn"><div class="wrap">
 <h2>Pro Tips: guides for getting online</h2>
 <p class="lede">Plain-English guides to domains, hosting, email and SSL, so you know what to set up and why.</p>
@@ -381,7 +451,15 @@ a.adtext:hover b{color:var(--blue2)}
 
 <div id="reader" hidden><div class="rbar gut"><div class="in"><a class="brand" href="#learn" style="font-size:20px"><span>DROPLINE</span></a><button type="button" id="rBack">← All guides</button></div></div><article class="rbody gut" id="rBody"></article></div>
 
+<section class="gut band" id="go"><div class="wrap"><div class="finalcta" style="background-image:linear-gradient(90deg,rgba(15,23,42,.94),rgba(15,23,42,.72) 55%,rgba(15,23,42,.35)),url('https://images.unsplash.com/photo-1515168833906-d2a3b82b302a?auto=format&fit=crop&w=1600&q=75')">
+<span class="kick" style="background:#fff;color:#0f172a">Ready when you are</span>
+<h2>Your next customer is searching right now. Make sure they find you.</h2>
+<form class="osearch big" action="/" method="get" role="search"><input name="domain" placeholder="Type the domain you want" aria-label="Search for a domain" autocomplete="off" spellcheck="false" maxlength="80"><button class="btn blue" type="submit">Search domains</button></form>
+<p class="fcl">Or <a href="/account/?a=signup">build a free website</a> · <a href="#help">talk to a real person</a></p>
+<a class="cr" href="https://unsplash.com/@antenna?utm_source=dropline&amp;utm_medium=referral" target="_blank" rel="noopener">Photo: Antenna / Unsplash</a>
+</div></div></section>
 <div class="adslot gut" data-slot="home_mid" hidden></div>
+<div class="stickycta" id="stickyCta" hidden><a class="btn blue" href="#top">Search domains</a><a class="btn line" href="/account/?a=signup">Build free</a></div>
 <section class="gut band" id="help"><div class="wrap">
 <div class="helpbox"><div><h2>Need a hand? Talk to a real person.</h2><p class="lede" style="color:var(--ink);opacity:.8">Our team can help you pick a plan, move a site or point your domain. Choose whichever is easiest.</p></div>
 <div class="ways"><div class="way"><b>Call us</b><a id="helpPhone" href="#help"></a></div><div class="way"><b>Email</b><span id="helpEmail"></span></div><div class="way"><b>Your account</b><a class="btn dark" data-store="login" href="https://sso.dropline.us/" style="min-height:40px;padding:0 18px">Sign in</a></div></div></div>
@@ -654,6 +732,18 @@ fetch("articles.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
   const fillAll=()=>document.querySelectorAll(".adslot[data-slot]").forEach(fill);
   fetch("/ads.php?p=home_top,home_mid,tips",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(d=>{Object.assign(ADS,d||{});loaded=true;fillAll()}).catch(e=>console.warn("Ads:",e));
   const rb=document.getElementById("rBody");if(rb)new MutationObserver(()=>{if(loaded)fillAll()}).observe(rb,{childList:true});
+})();
+
+/* ---------- Home page calls to action ---------- */
+(function(){
+  /* "From $X" on the hosting deal, using the lowest live price from the store */
+  const tag=document.querySelector('.offer .tag[data-from="hosting"]'),plans=document.getElementById("hostPlans");
+  const setFrom=()=>{if(!tag||!plans)return;const vals=[...plans.querySelectorAll(".price")].map(p=>{const m=(p.firstChild&&p.firstChild.textContent||p.textContent).match(/\$\s?(\d+(?:\.\d{1,2})?)/);return m?{v:+m[1],t:p.textContent}:null}).filter(Boolean);
+    const note=document.getElementById("sampleNote");if(!vals.length||(note&&note.textContent.trim()))return;const low=vals.sort((a,b)=>a.v-b.v)[0];const term=(low.t.match(/\/\s*([a-z]+)/i)||[])[1];tag.textContent="Web hosting · from $"+low.v.toFixed(2)+(term?"/"+term:"")};
+  if(plans){new MutationObserver(setFrom).observe(plans,{childList:true});setFrom()}
+  /* Sticky "Search domains" bar on phones once the visitor scrolls past the top search */
+  const bar=document.getElementById("stickyCta"),top=document.getElementById("top");
+  if(bar&&top&&"IntersectionObserver" in window){new IntersectionObserver(es=>{const reader=document.getElementById("reader");bar.hidden=es[0].isIntersecting||(reader&&!reader.hidden)}).observe(top)}
 })();
 </script>
 </body>
