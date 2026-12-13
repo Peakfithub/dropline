@@ -992,5 +992,323 @@
    "name": "Jakub Żerdzicki",
    "url": "https://unsplash.com/@jakubzerdzicki?utm_source=dropline&utm_medium=referral"
   }
+ },
+ {
+  "id": "website-backups-that-work",
+  "cat": "Hosting",
+  "title": "Website backups: what to save, how often, and how to know they work",
+  "excerpt": "A backup only matters on the day you need it. Here is how to set up backups for a small business site, and how to test them before something goes wrong.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Most site owners think about backups for the first time right after something breaks: a bad update, a deleted page, a hacked plugin or an expired account. A little setup now turns that day from a disaster into a 20-minute fix."
+   },
+   {
+    "type": "h",
+    "text": "Know what a full backup includes"
+   },
+   {
+    "type": "p",
+    "text": "A website is usually two things stored separately, and you need both to bring it back."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Files: your theme, plugins, images, uploads and configuration files.",
+     "Database: your pages, posts, products, orders, form entries and settings. On WordPress and most online stores, this is where the content actually lives.",
+     "Outside your hosting: email, DNS records and domain settings are not part of a website backup. Keep a note or a screenshot of your DNS records somewhere safe."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Match the schedule to how often your site changes"
+   },
+   {
+    "type": "p",
+    "text": "A brochure site that changes a few times a year is fine with weekly backups, plus one before every change you make. A store or a site that takes bookings changes every day, so it needs daily backups at least. Ask yourself how much work you could stand to lose, then back up at least that often."
+   },
+   {
+    "type": "p",
+    "text": "Keep several copies going back in time, not just the latest one. If a problem goes unnoticed for a week, yesterday's backup already contains it."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Hosting with backups built in",
+    "text": "Pick a plan that keeps regular backups of your files and database, so restoring is a few clicks.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "See hosting plans"
+     },
+     {
+      "to": "#wordpress",
+      "label": "WordPress hosting"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Keep a copy somewhere else"
+   },
+   {
+    "type": "p",
+    "text": "Backups stored only on the same server as your site can disappear along with it. A common rule of thumb is 3-2-1: three copies of your data, on two different kinds of storage, with one kept off-site. For a small site, that can be as simple as your host's automatic backups plus a monthly download saved to cloud storage you control."
+   },
+   {
+    "type": "h",
+    "text": "Test a restore before you need one"
+   },
+   {
+    "type": "p",
+    "text": "An untested backup is a guess. A few times a year, restore a recent backup to a staging copy or a spare folder and click around. Check that pages load, images appear, forms work and recent content is there. Note how long it took and write down the steps while they are fresh."
+   },
+   {
+    "type": "tip",
+    "text": "Before any big change, such as a theme switch, a major plugin update or moving hosts, take a manual backup and name it with the date and the reason, like \"2026-12-13 before theme change\". It is much easier to find than one of dozens of automatic copies."
+   },
+   {
+    "type": "h",
+    "text": "Write down who does what"
+   },
+   {
+    "type": "p",
+    "text": "If someone else built or manages your site, make sure you know where the backups are kept and that you can get to them with your own login. A backup only you know about is not much help to the person covering for you while you are away."
+   },
+   {
+    "type": "cta",
+    "title": "Give your site a safety net",
+    "text": "Choose hosting with automatic backups and keep your own copy too.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "Compare hosting"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-13",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1601737487795-dab272f52420?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A silver and black external hard drive on a light surface",
+  "credit": {
+   "name": "Nick",
+   "url": "https://unsplash.com/@nkend?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "choose-wordpress-plugins-safely",
+  "cat": "WordPress",
+  "title": "How to choose WordPress plugins without slowing down or breaking your site",
+  "excerpt": "Plugins add features in minutes, but each one is code you now depend on. Run through this short check before you click Install.",
+  "body": [
+   {
+    "type": "p",
+    "text": "There is a WordPress plugin for almost anything: contact forms, booking calendars, SEO, galleries, online payments. That is one of the best things about WordPress. It is also how many sites end up slow, buggy or exposed to security problems. A few minutes of checking before you install saves hours of cleanup later."
+   },
+   {
+    "type": "h",
+    "text": "Start with what you actually need"
+   },
+   {
+    "type": "p",
+    "text": "Write down the job in one sentence, such as \"let customers request a quote\". Then check whether your theme or WordPress itself already does it. The block editor handles columns, buttons and image galleries without extra plugins. Fewer plugins means fewer updates to manage and fewer things that can conflict."
+   },
+   {
+    "type": "h",
+    "text": "Read the plugin page before you install"
+   },
+   {
+    "type": "p",
+    "text": "In the official WordPress.org plugin directory, each plugin page shows details that tell you a lot about how well it is looked after."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Last updated: recent updates suggest the developer is still maintaining it.",
+     "Tested up to: this should match a recent WordPress version. If the plugin has not been tested with the latest three major releases, the page shows a yellow warning saying so.",
+     "Active installations: a widely used plugin is not guaranteed to be good, but problems tend to be found and fixed faster.",
+     "Support tab: look at whether recent questions get answers, not just at the star rating.",
+     "Closed notice: a plugin that has been closed shows a red notice and can no longer be downloaded. If one you already use gets closed, plan to replace it."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "WordPress hosting that keeps up",
+    "text": "Run your site on hosting set up for WordPress, with updates and backups taken care of.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "See WordPress hosting"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Be careful with downloads from elsewhere"
+   },
+   {
+    "type": "p",
+    "text": "Premium plugins sold by their developers can be excellent. But avoid \"free\" copies of paid plugins posted on other sites. These pirated versions are a common way malware gets onto WordPress sites, and they do not get security updates."
+   },
+   {
+    "type": "h",
+    "text": "Install one at a time and test"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Take a backup, or use a staging copy of your site if your host offers one.",
+     "Install and activate a single plugin.",
+     "Check your home page, a few inner pages, your forms and checkout on both a phone and a computer.",
+     "If something looks wrong, deactivate the plugin and check again before trying anything else."
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "Every few months, open the Plugins screen and ask of each one: do I still use this? Delete the ones you don't. A deactivated plugin still sits on your server, and an outdated one can still be a way in."
+   },
+   {
+    "type": "h",
+    "text": "Keep them updated"
+   },
+   {
+    "type": "p",
+    "text": "Many plugin updates fix security holes. Turn on automatic updates for plugins you trust, and check Tools, Site Health from time to time for anything it flags as out of date."
+   },
+   {
+    "type": "cta",
+    "title": "Build on a solid base",
+    "text": "Get a domain and WordPress hosting, then add only the plugins you need.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "Get WordPress hosting"
+     },
+     {
+      "to": "#top",
+      "label": "Find your domain"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-13",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1730804518415-75297e8d2a41?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A blue jigsaw puzzle with one piece missing",
+  "credit": {
+   "name": "Tanja Tepavac",
+   "url": "https://unsplash.com/@ttepavac?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "switch-email-providers",
+  "cat": "Email",
+  "title": "Switching email providers without losing a single message",
+  "excerpt": "Moving your business email to a new provider is mostly about timing. Here is the order to do things in so nothing bounces and your old mail comes with you.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Maybe you have outgrown a free mailbox, or your current email came bundled with hosting you are leaving. Either way, you can move to a new provider and keep the same address. The key is doing the steps in the right order, so mail keeps arriving the whole time."
+   },
+   {
+    "type": "h",
+    "text": "Before you change anything"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "List every address you use, including shared ones like info@ and billing@, plus any aliases and forwarding rules.",
+     "Make sure you can log in to where your domain's DNS is managed. That is where you will make the switch.",
+     "Create the same mailboxes and aliases at the new provider first, so they are ready to receive mail.",
+     "Find your new provider's MX, SPF and DKIM settings. They are usually on a setup page in your new account."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Lower the TTL a day ahead"
+   },
+   {
+    "type": "p",
+    "text": "Every DNS record has a TTL, the time other servers may keep a saved copy of it. If your MX records have a long TTL, such as several hours, lower it to something like 5 minutes at least a day before the move. Then, when you switch, the change spreads quickly instead of trickling in over hours."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Professional email at your domain",
+    "text": "Set up mailboxes at your own domain, with the records you need to reach the inbox.",
+    "links": [
+     {
+      "to": "#shop",
+      "label": "See email plans"
+     },
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Make the switch"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Replace your old MX records with the new provider's. Remove the old ones rather than leaving both, or mail may be split between two places.",
+     "Update your SPF record to include the new provider. Keep only one SPF record for your domain, and remove the old provider once you no longer send through it.",
+     "Add the new provider's DKIM record and turn on signing in its settings.",
+     "Send test messages to and from an outside address, and check that replies arrive in the new mailbox."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Bring your old messages along"
+   },
+   {
+    "type": "p",
+    "text": "Changing MX records only affects new mail. Your existing messages, folders and contacts stay with the old provider until you copy them. Many providers offer an import tool that connects to your old account over IMAP and copies everything across. If yours does not, you can add both accounts to a desktop email app and drag folders from one to the other. Export contacts and calendars separately, since IMAP only carries email."
+   },
+   {
+    "type": "tip",
+    "text": "Keep the old account open for a couple of weeks after the switch. Some mail can still land there while DNS changes finish spreading, and it gives you time to check the import before you cancel."
+   },
+   {
+    "type": "h",
+    "text": "Tidy up afterward"
+   },
+   {
+    "type": "p",
+    "text": "Update your phone and computer email apps to the new settings, and update any website forms, online stores or invoicing tools that send mail as your domain. Once everything works, raise the TTL back to its usual value."
+   },
+   {
+    "type": "cta",
+    "title": "Ready to move your email?",
+    "text": "Get professional email at your domain and switch over in an afternoon.",
+    "links": [
+     {
+      "to": "#shop",
+      "label": "Get professional email"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-13",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1784884513649-6c24a2ff95ef?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "Rows of old black mailboxes on wooden shelves",
+  "credit": {
+   "name": "Pauline Bernfeld",
+   "url": "https://unsplash.com/@pizbern?utm_source=dropline&utm_medium=referral"
+  }
  }
 ]
