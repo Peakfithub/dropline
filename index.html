@@ -431,7 +431,7 @@ a.adtext:hover b{color:var(--blue2)}
 </div></section>
 <section class="gut band alt" id="hosting"><div class="wrap">
 <div class="head"><div><span class="kick">Web hosting</span><h2>Web hosting that just works</h2><p class="lede">Get online today. Build a bundle with your domain, hosting and add-ons, then check out once. Plans and prices come straight from our store.</p></div>
-<div class="toggle" role="group" aria-label="Billing term"><button type="button" data-term="12" aria-pressed="false">1 year</button><button type="button" data-term="36" aria-pressed="true">3 years</button><button type="button" data-term="1" aria-pressed="false">Monthly</button></div></div>
+</div>
 <div data-kit="host"></div>
 <h3 class="kor">Or add a single plan</h3>
 
@@ -539,15 +539,16 @@ const CONFIG={
   phone:"(480) 624-2500",
   promo:"Search a domain, add hosting and email, and check out in one secure cart.",
   popular:[[".com","The most recognized"],[".us","For US people and businesses"],[".net","Tech and networks"],[".org","Nonprofits and communities"],[".co","Short and modern"],[".online","Fresh and easy to get"]],
-  /* Fallback plan cards, shown only if the live catalog can't load (prices are examples) */
+  /* Fallback plan cards, shown only if the live store feed can't load. Keep in step with the store (last matched Dec 2026). */
   hosting:[
-    {name:"Starter",tag:"One small site",price:{1:5.99,12:3.99,36:2.99},feat:["1 website","SSD storage","cPanel","Email accounts"]},
-    {name:"Plus",tag:"Growing sites",best:true,price:{1:8.99,12:5.99,36:4.49},feat:["Multiple websites","More storage","cPanel","Email accounts"]},
-    {name:"Pro",tag:"Business sites",price:{1:14.99,12:9.99,36:7.99},feat:["Multiple websites","Most storage and power","cPanel","Email accounts"]}],
+    {name:"cPanel Starter",tag:"One small site",price:{1:3.99},feat:["1 website","1 database","10 GB storage"]},
+    {name:"cPanel Economy",tag:"A site that's growing",price:{1:7.99},feat:["1 website","10 databases","25 GB storage"]},
+    {name:"cPanel Deluxe",tag:"Several sites",price:{1:10.99},feat:["10 websites","25 databases","50 GB storage","Free SSL for all your sites"]},
+    {name:"cPanel Ultimate",tag:"Many sites",price:{1:13.99},feat:["25 websites","50 databases","75 GB storage","Free SSL for all your sites"]}],
   wordpress:[
-    {name:"WP Launch",tag:"Blogs and portfolios",price:{1:7.99,12:4.99,36:3.99},feat:["1 WordPress site","Automatic updates","Caching built in"]},
-    {name:"WP Grow",tag:"Stores and busy blogs",best:true,price:{1:12.99,12:8.99,36:6.99},feat:["Several WordPress sites","Staging site","Malware scanning"]},
-    {name:"WP Fleet",tag:"Agencies and many sites",price:{1:24.99,12:17.99,36:14.99},feat:["Many WordPress sites","Staging sites","Priority support"]}]
+    {name:"WordPress Basic",tag:"Blogs and portfolios",price:{1:8.99},feat:["WordPress set up for you"]},
+    {name:"WordPress Deluxe",tag:"Growing sites",price:{1:11.99},feat:["WordPress set up for you"]},
+    {name:"WordPress Ultimate",tag:"Busy sites and stores",price:{1:15.99},feat:["WordPress set up for you"]}]
 };
 /* ============================================================ */
 const $=s=>document.querySelector(s);
@@ -582,7 +583,7 @@ const TIMG={dom:["https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto
 $("#tiles").innerHTML=tiles.map(t=>`<a class="tile" href="${esc(t.go)}">${TIMG[t.k]?`<div class="art ph"><img src="${TIMG[t.k][0]}" alt="${TIMG[t.k][1]}" loading="lazy" width="640" height="400"></div>`:`<div class="art" style="background:${t.bg}"><svg viewBox="0 0 120 110" aria-hidden="true">${art[t.k]}</svg></div>`}<div class="tx"><h3>${t.h}</h3><p>${t.p}</p><span class="go">${t.cta} →</span></div></a>`).join("");
 
 /* ---------- Live catalog (real products and prices from your reseller store) ---------- */
-let term=36,live=false;
+let term=1,live=false;
 const plainText=h=>{try{return (new DOMParser().parseFromString(String(h||""),"text/html").body.textContent||"").replace(/\s+/g," ").trim()}catch(e){return ""}};
 const clip=(s,n)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,"")+"…":s;
 const flatCats=p=>{const out=[];const walk=c=>{if(typeof c==="string")out.push(c);else if(c&&typeof c==="object")for(const k in c){out.push(k);[].concat(c[k]).forEach(walk)}};[].concat(p.categories||[]).forEach(walk);return out};
@@ -622,7 +623,7 @@ function renderFallback(){
   if(live)return;
   plans(CONFIG.hosting,$("#hostPlans"));plans(CONFIG.wordpress,$("#wpPlans"));
   $("#shopGrid").innerHTML=`<div class="plans">${storeCard("Professional email","Email that matches your domain.")}${storeCard("SSL certificates","Show the padlock on your site.")}${storeCard("Website security","Scanning and protection for your site.")}</div>`;
-  $("#sampleNote").textContent="Plan prices shown are examples; your price is confirmed at checkout.";
+  $("#sampleNote").textContent="Prices may have changed since this page was updated. Your price is confirmed in our secure cart before you pay.";
 }
 document.querySelectorAll(".toggle button").forEach(b=>b.addEventListener("click",()=>{term=+b.dataset.term;document.querySelectorAll(".toggle button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFallback()}));
 renderFallback();
