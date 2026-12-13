@@ -733,7 +733,7 @@ if(kf){
   if(dIn.value.trim()&&!K.dom){e.preventDefault();check().then(()=>{if(K.dom){upd();kf.submit()}});return}
   upd();if($("#kitItems").value==="[]")e.preventDefault()});
  document.addEventListener("dl:catalog",e=>{const d=e.detail||{};K.host=d.host||[];K.extras=[];K.adds.clear();
-  const rest=d.rest||[],em=rest.find(p=>/e-?mail/i.test(p.title)),ssl=rest.find(p=>/\bssl\b/i.test(p.title));
+  const rest=d.rest||[],em=rest.find(p=>/professional email/i.test(p.title))||rest.find(p=>/e-?mail/i.test(p.title)&&!/marketing/i.test(p.title)),ssl=rest.find(p=>/\bssl\b/i.test(p.title));
   [em,ssl].forEach(p=>{if(p)K.extras.push(p)});
   if(K.extras.length){$("#kitAddStep").hidden=false;$("#kitAdds").innerHTML=K.extras.map(p=>`<label class="kadd"><input type="checkbox" value="${esc(String(p.id))}"><span><b>${esc(p.title)}</b><em>${priceOf(p)}</em></span></label>`).join("");
    $("#kitAdds").querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{c.checked?K.adds.add(c.value):K.adds.delete(c.value);upd()}))}
