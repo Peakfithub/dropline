@@ -127,6 +127,9 @@ button.chip:hover{border-color:var(--blue)}
 .deal .btn{margin-top:auto}
 .deal.a .btn{background:#fff;color:#111}
 .deal.b .btn{background:#111;color:#fff}
+.deal-btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}.deal-btns .btn{margin-top:0}
+.deal.a .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.deal[hidden]{display:none}.deal-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:17px}.deal-list b{font-weight:800}
 .head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:28px}
 .toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
 .toggle button{border:0;background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
@@ -319,9 +322,19 @@ a.adtext:hover b{color:var(--blue2)}
 </div></section>
 
 <section class="gut band" id="deals"><div class="wrap deals">
-<div class="deal a"><span class="k">One cart</span><h3>Domain, hosting and email in one checkout.</h3><p>Search your domain, add a hosting plan and professional email, then pay once in our secure cart.</p><a class="btn" href="#hosting">Shop hosting</a></div>
-<div class="deal b"><span class="k">Email</span><h3>you@yourname.com</h3><p>Professional email that matches your domain, ready to add at checkout.</p><a class="btn" href="#shop">Shop email</a></div>
+<div class="deal a" id="dealSale" data-start="2026-12-26" data-end="2027-01-14"><span class="k" id="dealSaleTag">New Year sale · Dec 26 – Jan 14</span><h3>.com for $12.99 and WordPress hosting for $7.49/mo</h3><p>New customers save on a .com domain for the first year and on Basic WordPress hosting for terms up to 12 months. Your .com renews at $14.99/yr.</p><div class="deal-btns"><a class="btn" href="#top">Search a domain</a><a class="btn ghost" href="#wordpress">See WordPress hosting</a></div></div>
+<div class="deal a" id="dealCart" hidden><span class="k">One cart</span><h3>Domain, hosting and email in one checkout.</h3><p>Search your domain, add a hosting plan and professional email, then pay once in our secure cart.</p><a class="btn" href="#hosting">Shop hosting</a></div>
+<div class="deal b"><span class="k">Everyday low prices</span><h3>Fair prices, every day.</h3><ul class="deal-list"><li><b>Web hosting</b> from $3.99/mo</li><li><b>Professional email</b> from $1.99/mo</li><li><b>Website builder</b> from $4.99/mo</li><li><b>SSL certificate</b> from $36.99/yr</li></ul><a class="btn" href="#hosting">Shop hosting</a></div>
 </div></section>
+<script>
+(function(){
+  var s=document.getElementById("dealSale"),c=document.getElementById("dealCart");if(!s||!c)return;
+  var day=function(d){var p=d.split("-");return new Date(+p[0],p[1]-1,+p[2])};
+  var now=new Date(),start=day(s.dataset.start),end=day(s.dataset.end);end.setDate(end.getDate()+1);
+  if(now>=end){s.hidden=true;c.hidden=false;return}
+  if(now<start)document.getElementById("dealSaleTag").textContent="New Year sale · starts Dec 26";
+})();
+</script>
 
 <section class="gut band alt" id="hosting"><div class="wrap">
 <div class="head"><div><h2>Web hosting that just works</h2><p class="lede">Pick a plan and add it to your cart. Plans and prices come straight from our store, and you can add your domain and email at checkout.</p></div>
