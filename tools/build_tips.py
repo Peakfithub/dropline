@@ -124,11 +124,11 @@ def page(title, desc, canonical, body, head_extra="", og_type="website", image="
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="/" aria-label="Dropline home"><svg width="30" height="30" viewBox="20 20 60 60" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="22" y="22" width="34" height="34" rx="9" fill="url(#lg1)"/><rect x="44" y="44" width="34" height="34" rx="9" fill="#fff"/><rect x="44" y="44" width="12" height="12" fill="#2563eb"/></svg>DROPLINE</a>
-<nav><a href="/#domains">Domains</a><a href="/#hosting">Hosting</a><a href="/#wordpress">WordPress</a><a href="/#builder">Website Builder</a><a href="/tips/">Pro Tips</a></nav></div></header>
+<nav><a href="/#domains">Domains</a><a href="/#hosting">Hosting</a><a href="/#wordpress">WordPress</a><a href="/#builder">Website Builder</a><a href="/tips/">Pro Tips</a><a href="https://sso.dropline.us/">Sign in</a></nav></div></header>
 <main>
 {body}
 </main>
-<footer>© {datetime.date.today().year} Dropline · <a href="/">Home</a><a href="/tips/">Pro Tips</a><a href="/#top">Search a domain</a><a href="/#builder">Free website builder</a></footer>
+<footer>© {datetime.date.today().year} Dropline · <a href="/">Home</a><a href="/tips/">Pro Tips</a><a href="/#top">Search a domain</a><a href="/#builder">Free website builder</a><a href="https://sso.dropline.us/">My account</a></footer>
 </body>
 </html>
 """
