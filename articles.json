@@ -1310,5 +1310,318 @@
    "name": "Pauline Bernfeld",
    "url": "https://unsplash.com/@pizbern?utm_source=dropline&utm_medium=referral"
   }
+ },
+ {
+  "id": "two-factor-authentication-business-accounts",
+  "cat": "SSL & security",
+  "title": "Two-factor authentication: which business accounts to protect first",
+  "excerpt": "A stolen password is far less dangerous when it is not enough to log in. Here is how to turn on two-factor authentication, starting with the accounts that matter most.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Two-factor authentication, often called 2FA or multi-factor authentication, means logging in takes two things: your password plus something only you have, such as your phone or a small security key. If someone steals or guesses your password, they still cannot get in. For a small business it is one of the most effective security steps you can take, and it usually takes a few minutes per account."
+   },
+   {
+    "type": "h",
+    "text": "Start with the accounts that unlock everything else"
+   },
+   {
+    "type": "p",
+    "text": "You do not need to do every account today. Begin with the ones that could be used to take over the rest of your business online:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Your email. Password resets for almost every other service go to your inbox, so whoever controls your email can reset the rest.",
+     "Your domain registrar account. Anyone who gets in can change your DNS, redirect your website and email, or transfer the domain away.",
+     "Your hosting account and your website's admin login, such as WordPress.",
+     "Your bank, payment processor and accounting software.",
+     "Social media accounts and any password manager you use."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Choose the strongest option each account offers"
+   },
+   {
+    "type": "p",
+    "text": "Not all second factors are equally strong. From most to least protective:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Passkeys and hardware security keys. These are resistant to phishing, because they only work on the real website, not a look-alike page.",
+     "Authenticator apps that show a six-digit code that changes every 30 seconds, or push prompts that ask you to match a number shown on screen.",
+     "Codes sent by text message. Better than a password alone, but texts can be intercepted, and scammers sometimes talk phone companies into moving a number to a new SIM card."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "If an account only offers text codes, turn them on anyway. You can switch to something stronger later."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Secure the account behind your website",
+    "text": "Keep your domain, hosting and email in one place, so there are fewer logins to protect.",
+    "links": [
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     },
+     {
+      "to": "#hosting",
+      "label": "See hosting plans"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Save your backup codes before you need them"
+   },
+   {
+    "type": "p",
+    "text": "When you turn on 2FA, most services show a set of one-time backup codes. Save them somewhere safe that does not depend on your phone, such as a password manager or a printed copy kept with your business records. If your phone is lost or replaced, those codes are how you get back in without a long account recovery process."
+   },
+   {
+    "type": "tip",
+    "text": "Moving to a new phone? Transfer your authenticator app before you wipe the old one. Many apps have a transfer or backup option, but it only helps if you use it while you still have the old device."
+   },
+   {
+    "type": "h",
+    "text": "Watch out for codes you did not ask for"
+   },
+   {
+    "type": "p",
+    "text": "If a login code or approval prompt arrives when you are not signing in, someone may already have your password. Do not approve it, and never read a code to someone who calls or messages you, even if they say they are from your bank or your provider. Change that account's password, and check its recent sign-in activity if the service shows it."
+   },
+   {
+    "type": "h",
+    "text": "Bring your team along"
+   },
+   {
+    "type": "p",
+    "text": "If employees share access to accounts, give each person their own login where the service allows it, and ask everyone to turn on 2FA. Shared passwords make it hard to tell who did what, and hard to remove access when someone leaves."
+   },
+   {
+    "type": "cta",
+    "title": "Build on a secure foundation",
+    "text": "Pair strong logins with SSL on your site and professional email at your own domain.",
+    "links": [
+     {
+      "to": "#shop",
+      "label": "See security and email"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-14",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A red padlock resting on a black computer keyboard",
+  "credit": {
+   "name": "FlyD",
+   "url": "https://unsplash.com/@flyd2069?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "extra-domains-and-redirects",
+  "cat": "Domains",
+  "title": "Should you buy extra domains? Misspellings, other extensions and redirects",
+  "excerpt": "A second or third domain can protect your name and catch lost visitors, but only if it points somewhere useful. Here is when extra domains are worth it and how to set them up.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Once you have your main domain, it is natural to wonder about the others: the .net version, a common misspelling, or a shorter name you could put on a business card. Some of these are worth a few dollars a year. Others just add renewals to keep track of. Here is how to decide."
+   },
+   {
+    "type": "h",
+    "text": "When an extra domain is worth it"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Common misspellings of your name, especially if people hear it more often than they see it, such as on the radio or by word of mouth.",
+     "The .com version, if your main domain uses another extension. Many people type .com out of habit.",
+     "A short or memorable version for print, signs, vehicles or ads, that sends people to your main site.",
+     "Your name with and without a hyphen, if you chose one.",
+     "A domain for a specific product, location or campaign that you want to promote on its own."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "You do not need every extension. Buying dozens to block anyone else from using your name gets expensive and rarely stops a determined bad actor. If someone is using a name in a way that infringes your trademark, that is a question for a lawyer, not more registrations."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "See which versions are available",
+    "text": "Search your name and check the common extensions and spellings in one go.",
+    "links": [
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Point every extra domain to your main site"
+   },
+   {
+    "type": "p",
+    "text": "An extra domain should not show a copy of your website. Duplicate sites confuse visitors and search engines. Instead, set up a permanent redirect, also called a 301 redirect, so anyone who types the extra domain lands on your main one. Search engines then treat your main domain as the real address."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Decide which domain is your main one, and use it everywhere: your website, email address and listings.",
+     "In your domain or hosting settings, set each extra domain to forward to your main domain with a permanent (301) redirect.",
+     "Make sure the redirect works over https as well as http. Visitors who type https:// need a valid SSL certificate on the extra domain, or their browser will show a warning before the redirect happens.",
+     "Test each domain in a private browser window, with and without www, and check that you end up on the right page."
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "Turn on auto-renew for every extra domain, not just the main one. If a redirect domain you printed on flyers expires, someone else can register it and send your visitors anywhere they like."
+   },
+   {
+    "type": "h",
+    "text": "What about email on extra domains?"
+   },
+   {
+    "type": "p",
+    "text": "Keep one domain for sending email, usually your main one, so customers see a single consistent address. If you think people might email a misspelled address, you can set up forwarding on the extra domain so those messages still reach you."
+   },
+   {
+    "type": "cta",
+    "title": "Protect your name in a few clicks",
+    "text": "Register the versions that matter and forward them to your main site.",
+    "links": [
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-14",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1483213097419-365e22f0f258?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "Several black and white One Way street signs pointing in different directions",
+  "credit": {
+   "name": "Brendan Church",
+   "url": "https://unsplash.com/@bdchu614?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "pages-every-small-business-site-needs",
+  "cat": "Getting started",
+  "title": "The pages every small business website needs (and the ones you can skip)",
+  "excerpt": "You do not need a big website to look professional. Here are the few pages most small businesses need, what to put on each, and what can wait.",
+  "body": [
+   {
+    "type": "p",
+    "text": "When you start a website, it is easy to stall on a long list of pages you think you should have. Most small business sites work well with four or five pages that answer the questions customers actually ask: what do you do, can I trust you, how much is it, and how do I reach you. Start there and add more only when you have something to say."
+   },
+   {
+    "type": "h",
+    "text": "The core pages"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Home: say what you do, who it is for and where you work, in a sentence a visitor can read in a few seconds. Add one clear button, such as Call, Book or Get a quote.",
+     "Services or Products: list what you offer with a short description of each. Include prices or a starting price if you can. Visitors are more likely to get in touch when they have a rough idea of cost.",
+     "About: who is behind the business, how long you have been doing it, and what makes you different. A real photo of you, your team or your workspace helps.",
+     "Contact: phone, email, a simple form, your hours and, if customers visit you, your address with a map. Put your phone number in the header or footer of every page too."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Build these pages for free",
+    "text": "Our website builder has ready-made layouts for home, services, about and contact pages.",
+    "links": [
+     {
+      "to": "#builder",
+      "label": "Try the free builder"
+     },
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Pages that earn their place"
+   },
+   {
+    "type": "p",
+    "text": "Add these when they fit your business:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A Privacy Policy, if your site collects any personal information, such as a contact form, newsletter signup, analytics or online orders.",
+     "Frequently asked questions, once you notice customers asking the same things by phone or email.",
+     "Reviews, linking to or showing genuine reviews customers have left you.",
+     "A portfolio or gallery, for trades and creative work where photos of real jobs do the selling.",
+     "Booking or an online store, if customers can buy or schedule from you directly."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "What you can skip for now"
+   },
+   {
+    "type": "p",
+    "text": "A blog you will not update, a news page with one post from launch day, and separate pages for every small service all make a site feel neglected. It is better to have five complete pages than twelve half-finished ones."
+   },
+   {
+    "type": "tip",
+    "text": "Before you write anything, list the five questions customers ask most often. If each one is answered somewhere on your site, you have the pages you need."
+   },
+   {
+    "type": "h",
+    "text": "Keep the menu short"
+   },
+   {
+    "type": "p",
+    "text": "Use plain menu labels like Services, About and Contact rather than clever names, and keep the main menu to around five items. Visitors on a phone should be able to find your number or booking button without scrolling through a long list."
+   },
+   {
+    "type": "cta",
+    "title": "Ready to put your business online?",
+    "text": "Pick a domain, choose a layout and publish your first pages this week.",
+    "links": [
+     {
+      "to": "#builder",
+      "label": "Start with the free builder"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-14",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "Watercolor wireframe sketches of website page layouts on white paper",
+  "credit": {
+   "name": "Hal Gatewood",
+   "url": "https://unsplash.com/@halacious?utm_source=dropline&utm_medium=referral"
+  }
  }
 ]
