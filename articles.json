@@ -1623,5 +1623,307 @@
    "name": "Hal Gatewood",
    "url": "https://unsplash.com/@halacious?utm_source=dropline&utm_medium=referral"
   }
+ },
+ {
+  "id": "speed-up-a-slow-website",
+  "cat": "Hosting",
+  "title": "Why is my website slow? Practical fixes, from easiest to hardest",
+  "excerpt": "A slow site costs you visitors before they read a word. Here is how to find out what is holding your pages back and fix the common causes in a sensible order.",
+  "body": [
+   {
+    "type": "p",
+    "text": "When a page takes a long time to appear, many visitors simply give up and go back to the search results. The good news is that most small business sites are slow for a handful of ordinary reasons, and you can fix the biggest ones without touching any code. Work through them in this order, because the early fixes are free and often make the largest difference."
+   },
+   {
+    "type": "h",
+    "text": "Measure before you change anything"
+   },
+   {
+    "type": "p",
+    "text": "Run your home page and one or two busy inner pages through a free speed test such as Google PageSpeed Insights. Test the mobile result, since that is how many customers will see you. Write down the scores and the list of suggestions, so you can tell later whether a change actually helped. Run each test two or three times, because results vary a little from run to run."
+   },
+   {
+    "type": "h",
+    "text": "Shrink your images"
+   },
+   {
+    "type": "p",
+    "text": "Oversized photos are the most common cause of a slow page. A picture straight from a phone or camera can be several megabytes and thousands of pixels wide, while it is shown on screen at a fraction of that size."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Resize photos before you upload them. Around 1,600 to 2,000 pixels wide is plenty for a full-width banner, and much less for images inside text.",
+     "Save them in a modern format such as WebP, which current browsers support and which is usually much smaller than a JPEG of similar quality.",
+     "Make sure images further down the page load only when a visitor scrolls to them. WordPress does this for most images by default, and most website builders do too.",
+     "Replace autoplaying background videos with a still image, or at least keep the video short and compressed."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Hosting built for speed",
+    "text": "Start with a plan that fits your site today and upgrade when you need more room.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "Compare hosting plans"
+     },
+     {
+      "to": "#wordpress",
+      "label": "WordPress hosting"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Remove what you do not use"
+   },
+   {
+    "type": "p",
+    "text": "Every chat widget, social media feed, slider, font and tracking script adds something the browser has to download. Go through your site and remove anything that is not earning its place. On WordPress, deactivate and delete plugins you no longer need, and choose a lightweight theme rather than one packed with features you will never switch on."
+   },
+   {
+    "type": "h",
+    "text": "Turn on caching"
+   },
+   {
+    "type": "p",
+    "text": "Caching saves a ready-made copy of each page, so the server does not have to build it from scratch for every visitor. Many hosts offer it in the control panel, and on WordPress a single well-maintained caching plugin is usually enough. Do not run two caching plugins at once: they tend to conflict with each other."
+   },
+   {
+    "type": "tip",
+    "text": "After any change, test the site in a private browser window and run the speed test again. If something looks broken, undo that one change before trying the next."
+   },
+   {
+    "type": "h",
+    "text": "When it is time to upgrade your hosting"
+   },
+   {
+    "type": "p",
+    "text": "If your pages are lean and the speed test still reports a slow server response, the hosting itself may be the bottleneck. Signs include a site that slows down at busy times, an online store that has outgrown a basic shared plan, or regular warnings that you are hitting resource limits. Moving to [WordPress hosting](#wordpress) or a larger plan is the right fix then, and it is worth doing only after the free fixes above, so you are not paying to carry heavy pages around."
+   },
+   {
+    "type": "cta",
+    "title": "Give your site room to grow",
+    "text": "Pick a plan that fits the site you have today and upgrade when you need to.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "See hosting plans"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-15",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1517026575980-3e1e2dedeab4?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "Close-up of an analog tachometer gauge with a white needle on a dark blue dial",
+  "credit": {
+   "name": "Chris Liverani",
+   "url": "https://unsplash.com/@chrisliverani?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "mailboxes-aliases-shared-inboxes",
+  "cat": "Email",
+  "title": "Mailboxes, aliases and shared addresses: how to set up info@, sales@ and the rest",
+  "excerpt": "You probably need fewer email accounts than you think. Here is the difference between a mailbox and an alias, and a simple way to set up addresses for a small team.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Once you have email at your own domain, it is tempting to create a separate account for every address you can think of: info@, sales@, support@, billing@. Each one becomes another password to remember, another inbox to check, and often another monthly fee. Knowing the difference between a mailbox and an alias lets you set up the addresses customers expect without the clutter."
+   },
+   {
+    "type": "h",
+    "text": "Mailbox or alias?"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A mailbox is a real account with its own storage, password and login. Mail sent to it is stored there until someone reads or deletes it.",
+     "An alias is an extra address that delivers into an existing mailbox. It has no login or storage of its own, so it usually costs nothing extra.",
+     "A forwarder passes mail on to another address, which can be outside your domain. It is handy for a short time, but forwarded mail is more likely to run into spam filtering, so an alias is the better choice when the destination is one of your own mailboxes."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "A simple setup for a small business"
+   },
+   {
+    "type": "p",
+    "text": "Give each person who works in the business their own mailbox in a consistent format, such as firstname@ or firstname.lastname@. Then add role addresses as aliases that land in the right person's inbox. For example, info@ and sales@ might both deliver to the owner, while billing@ goes to whoever handles invoices."
+   },
+   {
+    "type": "p",
+    "text": "When a role is handled by a few people, you have two options. A group alias delivers a copy to each person, which is simple but can lead to two people answering the same customer. A shared mailbox, where your email service offers one, is a single inbox several people can open, so everyone can see what has already been answered."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Email at your own domain",
+    "text": "Set up mailboxes at your own domain in the same checkout as your domain.",
+    "links": [
+     {
+      "to": "#shop",
+      "label": "See email plans"
+     },
+     {
+      "to": "#top",
+      "label": "Find a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Replying from the right address"
+   },
+   {
+    "type": "p",
+    "text": "If a customer writes to support@ and the reply comes from a personal address, it can look confusing. Most email apps let you add an alias as a \"send as\" or \"from\" address, so replies go out from the address the customer wrote to. Set that up once for each alias you answer from regularly."
+   },
+   {
+    "type": "tip",
+    "text": "Use role addresses like info@ on your website, invoices and directory listings. If someone leaves the business, you point the alias to a new person and nothing printed needs to change."
+   },
+   {
+    "type": "h",
+    "text": "Keep the list tidy"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Write down every address you use and where it delivers.",
+     "Remove aliases nobody checks, so customer messages do not disappear into an unread inbox.",
+     "When someone leaves, keep their mailbox for a while or turn it into an alias pointing to a colleague, rather than deleting it outright.",
+     "Make sure at least two people can get into any mailbox the business depends on."
+    ]
+   },
+   {
+    "type": "cta",
+    "title": "Set up email that grows with you",
+    "text": "Start with a mailbox for each person, then add role addresses as the business grows.",
+    "links": [
+     {
+      "to": "#shop",
+      "label": "Get professional email"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-15",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1466096115517-bceecbfb6fde?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A row of six brightly painted mailboxes on posts beside a country road",
+  "credit": {
+   "name": "Mathyas Kurmann",
+   "url": "https://unsplash.com/@mathyaskurmann?utm_source=dropline&utm_medium=referral"
+  }
+ },
+ {
+  "id": "wordpress-user-roles",
+  "cat": "WordPress",
+  "title": "WordPress user roles: give everyone the access they need, and no more",
+  "excerpt": "Sharing one admin login is risky and hard to undo. Here is what each built-in WordPress role can do, and how to choose the right one for staff, writers and outside help.",
+  "body": [
+   {
+    "type": "p",
+    "text": "Sooner or later someone else will need to work on your WordPress site: an employee updating opening hours, a writer adding blog posts, or a developer fixing a problem. The quickest option is to hand over your own password, but then you cannot tell who changed what, and you cannot remove that person's access without changing your login. WordPress has built-in user roles for exactly this, and they take a minute to set up."
+   },
+   {
+    "type": "h",
+    "text": "The five built-in roles"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Administrator: full control, including installing plugins and themes, changing settings and managing other users. Keep this to the people responsible for the site.",
+     "Editor: can write, publish and edit any post or page, including other people's, and manage comments. A good fit for someone who runs your content day to day.",
+     "Author: can write, publish and edit their own posts and upload images, but cannot touch anyone else's posts or your pages.",
+     "Contributor: can write and edit their own posts but cannot publish them or upload images. Someone with more access reviews and publishes their work.",
+     "Subscriber: can log in and manage their own profile, and little else. Useful mainly for membership sites."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Some plugins, especially store and membership plugins, add roles of their own, such as a shop manager. Read what each one can do before you assign it."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "WordPress hosting, ready to go",
+    "text": "Get WordPress installed and ready, with updates and backups handled for you.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "See WordPress hosting"
+     },
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Add a user the right way"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "In the dashboard, go to Users, then Add New.",
+     "Enter the person's own email address, so password resets go to them and not to you.",
+     "Choose the lowest role that lets them do their job. You can always raise it later.",
+     "Ask them to set a strong password and, if you use a two-factor plugin, to turn it on for their account."
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "Give a developer or agency their own Administrator account while they work on the site, then change it to a lower role or delete it when the job is done."
+   },
+   {
+    "type": "h",
+    "text": "Review your users now and then"
+   },
+   {
+    "type": "p",
+    "text": "Every few months, open the Users screen and check the list. Remove people who no longer work with you and lower roles that are higher than needed. When you delete a user, WordPress asks what to do with their content: choose to attribute it to another user, so their posts and pages stay on the site."
+   },
+   {
+    "type": "p",
+    "text": "It is also worth making sure no account uses the username admin, since that is one of the first names automated login attempts try. You cannot rename a username in the dashboard, but you can create a new Administrator with a different name, log in as it, and delete the old account, attributing its content to the new one."
+   },
+   {
+    "type": "cta",
+    "title": "Build your site on WordPress",
+    "text": "Get a domain and WordPress hosting in one place, then invite your team.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "Start with WordPress"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ],
+  "date": "2026-12-15",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1735073282508-3c3a46f98b08?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A row of numbered metal hooks mounted on a wall, like a key rack",
+  "credit": {
+   "name": "maks_d",
+   "url": "https://unsplash.com/@maks_d?utm_source=dropline&utm_medium=referral"
+  }
  }
 ]
