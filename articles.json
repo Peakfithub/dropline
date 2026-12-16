@@ -1925,5 +1925,298 @@
    "name": "maks_d",
    "url": "https://unsplash.com/@maks_d?utm_source=dropline&utm_medium=referral"
   }
+ },
+ {
+  "id": "domain-privacy-whois",
+  "cat": "Domains",
+  "title": "Domain privacy: what the public can see about your domain, and how to limit it",
+  "excerpt": "Every domain has a registration record with contact details behind it. Here is what is shown publicly, how privacy protection works, and the exceptions to know about, including .us.",
+  "date": "2026-12-16",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1768215610082-2623c78aecd4?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A sheer curtain partly covering a window, with a building faintly visible behind it",
+  "credit": {
+   "name": "Cindy Bartillon",
+   "url": "https://unsplash.com/@cindybartillon?utm_source=dropline&utm_medium=referral"
+  },
+  "body": [
+   {
+    "type": "p",
+    "text": "When you register a domain, you give the registrar a name, postal address, phone number and email address. That information goes into the domain's registration record, which anyone can look up. How much of it the public actually sees depends on the extension you chose and on whether privacy protection is turned on."
+   },
+   {
+    "type": "h",
+    "text": "What a lookup shows today"
+   },
+   {
+    "type": "p",
+    "text": "Registration lookups used to be done with a tool called WHOIS. For .com, .net and other generic extensions, ICANN has replaced it with a newer system called RDAP, but the idea is the same: type in a domain and see who registered it and how to reach them. Since privacy rules such as Europe's GDPR came in, many registrars hide personal details by default and show only the registrar, the dates and the nameservers. Do not count on that, though: rules differ by extension and by registrar, so look up your own domain and see what comes back."
+   },
+   {
+    "type": "h",
+    "text": "What privacy protection does"
+   },
+   {
+    "type": "p",
+    "text": "A privacy or proxy service replaces your personal details in the public record with the service's own contact information. Mail and email sent to those details are forwarded to you, so people with a real reason to contact you still can. In practice it means:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Less spam and fewer sales calls from people who scrape registration records.",
+     "Fewer scam letters and fake renewal notices sent to your home address.",
+     "Your home address stays private if you run a business from home.",
+     "Your real details stay on file with the registrar, so you still own the domain and can prove it."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Find the right name first",
+    "text": "Search for an available domain and choose an extension that suits your business.",
+    "links": [
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     },
+     {
+      "to": "#transfer",
+      "label": "Transfer a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "The .us exception"
+   },
+   {
+    "type": "p",
+    "text": "If you register a .us domain, privacy and proxy services are not allowed. The rules for .us require the registrant's real contact details in the public record, and registrars cannot hide them. If keeping your home address private matters, consider a different extension for your main domain, or put a business address or a PO box in the record if your registrar accepts one."
+   },
+   {
+    "type": "h",
+    "text": "Keep the record accurate, even when it is hidden"
+   },
+   {
+    "type": "p",
+    "text": "Privacy hides your details from the public, not from your registrar. Your contact information still has to be correct. Registrars are required to check it, and a domain with false or outdated details can be suspended. The email address matters most, because renewal reminders, transfer approvals and verification requests all go there."
+   },
+   {
+    "type": "tip",
+    "text": "Use an email address on the record that does not depend on the domain itself. If the domain ever stops working, an address at that same domain stops working too, just when you need the registrar's messages most."
+   },
+   {
+    "type": "p",
+    "text": "Once a year, look up your own domain and log in to your registrar to check the contact details. It takes two minutes and makes sure the right person gets the messages that keep your site online."
+   },
+   {
+    "type": "cta",
+    "title": "Register your domain with Dropline",
+    "text": "Get a domain for your business, then add hosting and email when you are ready.",
+    "links": [
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fix-mixed-content-warnings",
+  "cat": "SSL & security",
+  "title": "Mixed content: why your padlock disappears after installing SSL, and how to fix it",
+  "excerpt": "Your certificate is installed, but the browser still says the page is not fully secure. The cause is usually a few old http:// links inside the page. Here is how to find and fix them.",
+  "date": "2026-12-16",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1763370356177-ea27caf4d485?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A metal padlock hanging on an old wooden door",
+  "credit": {
+   "name": "Zoshua Colah",
+   "url": "https://unsplash.com/@zoshuacolah?utm_source=dropline&utm_medium=referral"
+  },
+  "body": [
+   {
+    "type": "p",
+    "text": "You install an SSL certificate, load your site over https:// and expect to see a secure connection. Instead the browser shows a warning, some images are missing, or a menu or form stops working. In most cases the certificate is fine. The page is loading some of its pieces the old way, over plain http://. This is called mixed content."
+   },
+   {
+    "type": "h",
+    "text": "What mixed content is"
+   },
+   {
+    "type": "p",
+    "text": "A web page is made of many files: the page itself plus images, stylesheets, scripts, fonts and embedded videos. If the page arrives over HTTPS but even one of those files is requested over HTTP, that file travels unencrypted and could be read or changed on the way. Browsers deal with this in two ways."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Images, audio and video: browsers try to load them over HTTPS instead. If the file is not available that way, it may not load at all, and you see a broken image.",
+     "Scripts, stylesheets and embedded frames: browsers block these outright, because they can change what the whole page does. Blocked files are usually what break your layout, menus or forms."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "How to find the culprits"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Open the page in Chrome, Edge or Firefox and click the icon to the left of the address to see what the browser reports about the connection.",
+     "Open the developer tools (F12 on Windows, Option+Command+I on a Mac) and look at the Console or Issues tab. Mixed content warnings list the exact address of each file loaded over http://.",
+     "Check more than the home page. Test a blog post, your contact page and any page with a form or embedded map or video.",
+     "Note where each file comes from: your own domain, or another site such as an old image host or widget provider."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Hosting with SSL included",
+    "text": "Get hosting with a free certificate set up on your domain, so HTTPS works from day one.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "See hosting plans"
+     },
+     {
+      "to": "#builder",
+      "label": "Try the website builder"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "How to fix it"
+   },
+   {
+    "type": "p",
+    "text": "For files on your own domain, change each link from http:// to https://. Where these live depends on your site. In WordPress, check Settings, then General, and make sure both address fields start with https://. Then look in your theme settings, menus, widgets and page builder. A search-and-replace plugin can update old links in your posts in one pass; take a backup before you run it."
+   },
+   {
+    "type": "p",
+    "text": "For files from other sites, see whether that site offers the same file over HTTPS. Almost every current service does. If one does not, replace it with a provider that does, or download the file and host it yourself."
+   },
+   {
+    "type": "tip",
+    "text": "Once everything loads over HTTPS, set up a redirect from http:// to https:// for your whole site, so old links and bookmarks always land on the secure version. Many hosts offer this as a single setting."
+   },
+   {
+    "type": "p",
+    "text": "When you are done, reload each page you checked and confirm the console is clear. Then add the check to your routine: mixed content often comes back when someone pastes in an old image link or embed code."
+   },
+   {
+    "type": "cta",
+    "title": "Secure your site properly",
+    "text": "Get a domain, hosting and SSL in one place, then follow our other security guides.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "Get started"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "update-wordpress-safely",
+  "cat": "WordPress",
+  "title": "How to update WordPress, plugins and themes without breaking your site",
+  "excerpt": "Updates fix security holes, so skipping them is not an option. Here is what WordPress updates on its own, what to turn on, and a simple routine for the updates you do by hand.",
+  "date": "2026-12-16",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1671040690726-b78261eff126?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "Hand tools, including wrenches and screwdrivers, hanging neatly on a workshop wall",
+  "credit": {
+   "name": "Anton Savinov",
+   "url": "https://unsplash.com/@tonchik?utm_source=dropline&utm_medium=referral"
+  },
+  "body": [
+   {
+    "type": "p",
+    "text": "Most hacked WordPress sites are not broken into through some clever trick. They are running an old version of a plugin or theme with a known security hole. Updates close those holes, so keeping up with them is one of the most useful things you can do for your site. The fear, understandably, is that an update will break something. A little routine makes that unlikely and easy to undo."
+   },
+   {
+    "type": "h",
+    "text": "What WordPress updates by itself"
+   },
+   {
+    "type": "p",
+    "text": "By default, WordPress installs minor core releases automatically. These are the maintenance and security updates, such as going from 6.7.1 to 6.7.2. Major releases, plugins and themes are different: you choose whether they update automatically. Go to Dashboard, then Updates, to see what is waiting, and to Plugins or Appearance, then Themes, to turn on auto-updates item by item."
+   },
+   {
+    "type": "h",
+    "text": "What to auto-update and what to do by hand"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Turn on auto-updates for small, well-maintained plugins that do one simple job, such as a contact form or a sitemap.",
+     "Update by hand the plugins your site depends on most, such as a store, a page builder or a membership plugin, so you can check the site straight afterward.",
+     "Keep your theme updated, and put any custom code in a child theme so updates do not overwrite your changes.",
+     "Delete plugins and themes you no longer use. Deactivated code still sits on your server and still needs updates."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "WordPress hosting, ready to go",
+    "text": "Get WordPress installed and ready, with updates and backups handled for you.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "See WordPress hosting"
+     },
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "A safe routine for manual updates"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Make a fresh backup of your files and database, and make sure you know how to restore it.",
+     "Read the update notes for any major version jump, especially for store or payment plugins.",
+     "Update one item at a time, not everything at once, so you know which one caused a problem.",
+     "After each update, load your home page, a regular page, your contact form and, if you sell online, the cart and checkout.",
+     "If something breaks, deactivate that plugin or restore the backup, then contact the plugin's developer."
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "Pick a regular time for updates, such as Tuesday morning, rather than late on a Friday. If something does go wrong, you want to be around to fix it, and so does your host's support team."
+   },
+   {
+    "type": "p",
+    "text": "Recent versions of WordPress also help with automatic plugin updates: if an automatic update causes a fatal error, WordPress rolls that plugin back to the previous version. That is a safety net, not a replacement for backups, so keep both."
+   },
+   {
+    "type": "cta",
+    "title": "Build your site on WordPress",
+    "text": "Get a domain and WordPress hosting in one place, and keep your site up to date with less effort.",
+    "links": [
+     {
+      "to": "#wordpress",
+      "label": "Start with WordPress"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ]
  }
 ]
