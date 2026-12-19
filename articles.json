@@ -2218,5 +2218,320 @@
     ]
    }
   ]
+ },
+ {
+  "id": "website-down-what-to-check",
+  "cat": "Hosting",
+  "title": "Is my website down? What to check, in order",
+  "excerpt": "A site that will not load is stressful, but the cause is usually one of a handful of things. Work through these checks from quickest to slowest and you will often find it in minutes.",
+  "date": "2026-12-19",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "Blue network cables plugged into a row of ports on a patch panel",
+  "credit": {
+   "name": "Jordan Harrison",
+   "url": "https://unsplash.com/@jouwdan?utm_source=dropline&utm_medium=referral"
+  },
+  "body": [
+   {
+    "type": "p",
+    "text": "Someone texts you that your website is not loading. Before you start changing settings, take a breath and check things in a sensible order. Most outages come down to a few common causes, and the quick checks rule out most of them."
+   },
+   {
+    "type": "h",
+    "text": "First, is it down for everyone or just you?"
+   },
+   {
+    "type": "p",
+    "text": "Try the site on your phone with Wi-Fi turned off, so you are on a different network. Then try a free \"is it down for everyone\" checker website. If the site loads elsewhere, the problem is probably your own computer, browser cache or office network, not your website. Clearing your browser cache or restarting your router often fixes it."
+   },
+   {
+    "type": "h",
+    "text": "Read the error message"
+   },
+   {
+    "type": "p",
+    "text": "The message you see is your best clue. Write it down exactly, or take a screenshot, before you try anything else."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "\"This site can't be reached\" or \"server not found\" usually points to the domain or DNS: the browser cannot find where your site lives.",
+     "A security warning such as \"Your connection is not private\" usually means the SSL certificate has expired or does not match the domain.",
+     "\"500 Internal Server Error\" means something broke on the server, often a faulty plugin, theme or configuration file.",
+     "\"503 Service Unavailable\" often means the site is overloaded, in maintenance mode, or has hit its resource limits.",
+     "On WordPress, \"There has been a critical error on this website\" means a plugin or theme failed. WordPress usually emails the site admin a link to log in using recovery mode."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Hosting you can count on",
+    "text": "Choose a plan with room for your traffic and support that can help when something goes wrong.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "Compare hosting plans"
+     },
+     {
+      "to": "#wordpress",
+      "label": "WordPress hosting"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Work through the usual suspects"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Check that your domain has not expired. Look at its renewal date in your account, and make sure the card on file is still valid.",
+     "Check your hosting account for an unpaid invoice, a suspension notice or an email about using too many resources.",
+     "Think about what changed recently: a new plugin, an update, edited DNS records or a moved site. Undoing the latest change fixes a lot of outages.",
+     "If you changed nameservers or DNS records in the last day or two, give the change time to spread before changing anything else.",
+     "If nothing obvious turns up, restore your most recent backup from before the problem started, or contact your host with the exact error and the time it began."
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "Set up a free uptime monitor that checks your home page every few minutes and emails or texts you when it stops responding. You will hear about problems before your customers do, and you will know exactly when they started."
+   },
+   {
+    "type": "h",
+    "text": "After it is back up"
+   },
+   {
+    "type": "p",
+    "text": "Once things are working, note what happened and what fixed it. Turn on auto-renew for your domain, keep your payment details current, and make sure regular backups are running. Those three habits prevent most of the outages small business sites run into."
+   },
+   {
+    "type": "cta",
+    "title": "Keep your site online",
+    "text": "Get your domain, hosting and backups in one place, so there is one account to check when something goes wrong.",
+    "links": [
+     {
+      "to": "#hosting",
+      "label": "See hosting plans"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "business-email-on-phone-and-computer",
+  "cat": "Email",
+  "title": "Setting up business email on your phone and computer: IMAP, POP and SMTP made simple",
+  "excerpt": "Adding your new address to your phone or desktop mail app takes a few settings. Here is what each one means, which to choose, and how to fix the most common setup errors.",
+  "date": "2026-12-19",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1552572748-cb23c32145e6?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A smartphone in a charging stand next to an open laptop on a white desk",
+  "credit": {
+   "name": "Tech Style Club",
+   "url": "https://unsplash.com/@tech_style_club?utm_source=dropline&utm_medium=referral"
+  },
+  "body": [
+   {
+    "type": "p",
+    "text": "You have a professional email address at your own domain. Now you want it on your phone, your laptop and maybe a tablet, all showing the same messages. Most mail apps can do this, but they ask for a few settings that can look confusing the first time. Here is what they mean."
+   },
+   {
+    "type": "h",
+    "text": "IMAP or POP: choose IMAP"
+   },
+   {
+    "type": "p",
+    "text": "IMAP and POP are two ways your mail app can collect messages. IMAP keeps your mail on the server and syncs it, so a message you read or delete on your phone shows as read or deleted on your laptop too. POP downloads messages to one device and, depending on its settings, may remove them from the server. For almost everyone with more than one device, IMAP is the right choice. POP mostly makes sense if you deliberately want mail stored on a single computer."
+   },
+   {
+    "type": "h",
+    "text": "SMTP sends your mail"
+   },
+   {
+    "type": "p",
+    "text": "IMAP and POP only receive. Sending uses a separate setting called SMTP, or the outgoing server. If you can receive messages but cannot send them, the SMTP settings are almost always the culprit."
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Email at your own domain",
+    "text": "Get professional mailboxes that work on your phone, your computer and the web.",
+    "links": [
+     {
+      "to": "#shop",
+      "label": "See email plans"
+     },
+     {
+      "to": "#top",
+      "label": "Find a domain"
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "The settings you will need"
+   },
+   {
+    "type": "p",
+    "text": "Your email provider lists the exact values in its help pages or your account dashboard. They usually look like this:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Username: your full email address, such as jane@yourbusiness.com, not just \"jane\".",
+     "Password: your mailbox password, or an app password if your provider uses two-factor sign-in.",
+     "Incoming server (IMAP): an address your provider gives you, usually with port 993 and SSL/TLS turned on.",
+     "Outgoing server (SMTP): usually port 465 with SSL/TLS, or port 587 with STARTTLS. Make sure \"my outgoing server requires authentication\" is turned on, using the same username and password.",
+     "Encryption: always on. Avoid any option that sends your password without encryption."
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "Try the automatic setup first. On most phones and in most desktop mail apps, entering just your address and password is enough, because the app looks up the server settings for you. Only enter servers and ports by hand if automatic setup fails."
+   },
+   {
+    "type": "h",
+    "text": "When it does not work"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Log in to your provider's webmail with the same address and password. If that fails too, the password is the problem, not the app.",
+     "Check that the username is your full email address.",
+     "Compare the server names and ports with your provider's instructions, character by character.",
+     "If receiving works but sending does not, recheck the SMTP port, encryption and authentication settings.",
+     "Remove the account from the app and add it again. A fresh start clears out old, half-saved settings."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Once your mailbox is set up on one device, adding the next one takes only a minute. Every device then shows the same inbox, sent folder and archive."
+   },
+   {
+    "type": "cta",
+    "title": "Ready for a professional address?",
+    "text": "Add email at your domain and have it on every device in an afternoon.",
+    "links": [
+     {
+      "to": "#shop",
+      "label": "Get professional email"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "get-your-new-site-on-google",
+  "cat": "Getting started",
+  "title": "Getting your new website onto Google: Search Console, sitemaps and patience",
+  "excerpt": "A new site does not appear in Google search the moment it goes live. Here is how to tell Google it exists, check that it can be found, and avoid the settings that keep it hidden.",
+  "date": "2026-12-19",
+  "mins": 3,
+  "img": "https://images.unsplash.com/photo-1519992599773-1e1d4029929d?auto=format&fit=crop&w=1200&q=80",
+  "img_alt": "A clear baseplate compass resting on a topographic map",
+  "credit": {
+   "name": "Hendrik Morkel",
+   "url": "https://unsplash.com/@hendrikmorkel?utm_source=dropline&utm_medium=referral"
+  },
+  "body": [
+   {
+    "type": "p",
+    "text": "You launched your website, searched for your business name, and nothing came up. That is normal. Google has to discover a new site, crawl its pages and add them to its index before they can show in results. You cannot pay to speed that up, but you can make sure nothing is in the way and point Google in the right direction."
+   },
+   {
+    "type": "h",
+    "text": "Check that your site is not hiding"
+   },
+   {
+    "type": "p",
+    "text": "Many sites are built with search engines blocked, so half-finished pages do not show up. That setting is easy to forget at launch."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "On WordPress, go to Settings, then Reading, and make sure \"Discourage search engines from indexing this site\" is not checked.",
+     "In a website builder, look for a search engine or SEO setting and make sure your site is set to be visible.",
+     "Remove any \"coming soon\" or maintenance mode page once you go live.",
+     "Make sure your site loads at https:// without a security warning."
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Add your site to Google Search Console"
+   },
+   {
+    "type": "p",
+    "text": "Google Search Console is a free tool that shows how Google sees your site. Here is how to get started:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Sign in to Search Console with a Google account and add a property. Choose \"Domain\" to cover every version of your site, including www and non-www.",
+     "Google gives you a TXT record to prove you own the domain. Add it in your domain's DNS settings, then click Verify. DNS changes can take a little while to be seen, so try again later if it does not verify straight away.",
+     "Submit your sitemap under Sitemaps. WordPress creates one for you at yourdomain.com/wp-sitemap.xml, and SEO plugins and website builders usually make their own and tell you its address.",
+     "Use the URL Inspection tool on your home page and click \"Request indexing\". You only need to do this once per page."
+    ]
+   },
+   {
+    "type": "cta",
+    "mid": true,
+    "title": "Need a site to put on Google?",
+    "text": "Build one with the free website builder, or pick hosting for WordPress or your own design.",
+    "links": [
+     {
+      "to": "#builder",
+      "label": "Try the free builder"
+     },
+     {
+      "to": "#wordpress",
+      "label": "WordPress hosting"
+     }
+    ]
+   },
+   {
+    "type": "tip",
+    "text": "To see which of your pages Google has indexed, search for site:yourdomain.com. If nothing shows yet, give it time. New sites often take anywhere from a few days to a few weeks to appear."
+   },
+   {
+    "type": "h",
+    "text": "Help people find you locally"
+   },
+   {
+    "type": "p",
+    "text": "If customers visit you or you serve a local area, create a free Google Business Profile as well. It is what puts your business on Google Maps and in the local results with your hours, phone number and reviews. Link it to your new website so the two support each other."
+   },
+   {
+    "type": "h",
+    "text": "Then give it time"
+   },
+   {
+    "type": "p",
+    "text": "Once your site is verified and your sitemap is submitted, the most useful thing you can do is add helpful pages that answer what your customers search for, and check Search Console now and then for errors. Ranking well takes longer than being indexed, and clear, useful content is what gets you there."
+   },
+   {
+    "type": "cta",
+    "title": "Get your business online",
+    "text": "Start with a domain that matches your business name, then add a site that people can find.",
+    "links": [
+     {
+      "to": "#top",
+      "label": "Search a domain"
+     },
+     {
+      "to": "#learn",
+      "label": "More Pro Tips"
+     }
+    ]
+   }
+  ]
  }
 ]
